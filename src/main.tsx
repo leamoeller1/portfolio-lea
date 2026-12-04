@@ -1,28 +1,28 @@
 /**
- * THIS IS WHERE MY WHOLE SITE STARTS!
- * INDEX.HTML LOADS THIS FILE, AND THIS FILE PUTS MY REACT APP
- * INTO THE EMPTY <DIV ID="ROOT"> BOX IN INDEX.HTML.
+ * This is where my whole site starts!
+ * index.html loads this file, and this file puts my react app
+ * into the empty <div id="root"> box in index.html.
  */
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-// BROWSERROUTER IS WHAT LETS THE SITE HAVE DIFFERENT PAGES (/ABOUT, /PROJECTS...)
-// WITHOUT ACTUALLY LOADING NEW HTML FILES
+// BrowserRouter is what lets the site have different pages (/about, /projects...)
+// without actually loading new html files
 import { BrowserRouter } from "react-router-dom";
-// ALL MY STYLING. INDEX.CSS PULLS IN EVERY OTHER CSS FILE
+// all my styling. index.css pulls in every other css file
 import "./styles/index.css";
-// APP IS THE MAIN LAYOUT WITH ALL THE PAGES (SEE APP.TSX)
+// App is the main layout with all the pages (see App.tsx)
 import App from "./App";
 
-// FIND THE ROOT BOX IN INDEX.HTML (THE ! MEANS "TRUST ME, IT'S THERE")
-// AND DRAW THE APP INSIDE IT
+// find the root box in index.html (the ! means "trust me, it's there")
+// and draw the app inside it
 createRoot(document.getElementById("root")!).render(
-  // STRICTMODE ONLY DOES SOMETHING WHILE I'M WORKING LOCALLY:
-  // IT DOUBLE CHECKS MY COMPONENTS AND WARNS ME ABOUT PROBLEMS. VISITORS NEVER SEE IT
+  // StrictMode only does something while I'm working locally:
+  // it double checks my components and warns me about problems. visitors never see it
   <StrictMode>
-    {/* BASENAME MAKES THE PAGE LINKS WORK UNDER /PORTFOLIO-LEA/ ON GITHUB PAGES.
-        BASE_URL COMES FROM THE "BASE" SETTING IN VITE.CONFIG.TS */}
+    {/* basename makes the page links work under /portfolio-lea/ on GitHub Pages.
+        BASE_URL comes from the "base" setting in vite.config.ts */}
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <App />
-    </BrowserRouter>
+  </BrowserRouter>
   </StrictMode>
 );

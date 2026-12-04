@@ -41,7 +41,7 @@
   letter-spacing: -0.03em;
 }
 
-/* THE PAGE LINKS, SIDE BY SIDE IN A ROW */
+/* THE PAGE LINKS SIDE BY SIDE IN A ROW */
 .nav-links {
   display: flex;
   align-items: center;
@@ -88,7 +88,7 @@
   transform: scaleX(1);
 }
 
-/* AND ON THE PAGE YOU'RE ON IT'S ALWAYS FULL WIDTH */
+/* AND ON THE PAGE YOU'RE ON ITS ALWAYS FULL WIDTH */
 .nav-links a[aria-current="page"]::after {
   transform: scaleX(1);
 }

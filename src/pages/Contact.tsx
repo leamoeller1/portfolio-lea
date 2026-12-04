@@ -43,7 +43,7 @@ function Contact() {
           <p className="eyebrow">EMAIL</p>
 
           {/* MAILTO: OPENS THE VISITOR'S EMAIL APP WITH MY ADDRESS FILLED IN */}
-          <a href={`mailto:${site.email}`}>
+         <a href={`mailto:${site.email}`}>
             {site.email}
           </a>
         </div>

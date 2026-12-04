@@ -1,6 +1,6 @@
 # notes on package.json
 
-package.json and package-lock.json are json so they can't have comments (npm breaks). so notes are here instead. tsconfig.json is fine with comments so that one's explained inside the file.
+package.json and package-lock.json cant have comments (npm breaks). so notes are here instead. tsconfig.json is fine with comments so that one's explained inside the file.
 
 ## package.json
 
@@ -34,7 +34,7 @@ the packages the site actually uses
 
 ### devDependencies
 
-only needed while working on it, visitors never get these
+only needed while working on it, users never get these
 
 - `vite` - runs and builds the site
 - `@vitejs/plugin-react` - lets vite read react code

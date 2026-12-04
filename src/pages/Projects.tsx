@@ -22,7 +22,7 @@ function Projects() {
 
           {projects.map((project) => (
             <Link
-              // THE LINK GOES TO THAT PROJECT'S OWN PAGE, LIKE /PROJECTS/2
+              // THE LINK GOES TO THAT PROJECTS OWN PAGE, LIKE /PROJECTS/2
               to={`/projects/${project.id}`}
               className="large-project-card"
               key={project.id}

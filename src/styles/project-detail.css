@@ -12,7 +12,7 @@
   padding: 80px 0 120px;
 }
 
-/* THE "← BACK TO PROJECTS" LINK */
+/* THE "BACK TO PROJECTS" LINK */
 .back-link {
   display: inline-block;
   margin-bottom: 70px;
@@ -78,7 +78,7 @@
   filter: brightness(0.85);
 }
 
-/* THE "VIEW FULL SIZE ↗" TAG, HIDDEN UNTIL YOU HOVER */
+/* THE "VIEW FULL SIZE" TAG, HIDDEN UNTIL YOU HOVER */
 .project-photo-zoom {
   position: absolute;
   right: 12px;
@@ -338,7 +338,7 @@
   vertical-align: middle;
 }
 
-/* THE DASHED "COMING SOON" BOX FOR THINGS I HAVEN'T ADDED YET */
+/* THE DASHED "COMING SOON" BOX FOR THINGS I HAVENT ADDED YET */
 .project-part-placeholder {
   display: flex;
   align-items: center;

@@ -89,7 +89,7 @@
   border-color: #d8c6e8;
 }
 
-/* THE × IN THE TOP RIGHT CORNER */
+/* THE X IN THE TOP RIGHT CORNER */
 .lightbox-close {
   top: 20px;
   right: 20px;
@@ -110,7 +110,7 @@
   right: 16px;
 }
 
-/* ON PHONES: LESS PADDING, AND THE ARROWS MOVE DOWN TO THE BOTTOM SO THEY DON'T COVER THE PHOTO */
+/* ON PHONES: LESS PADDING, AND THE ARROWS MOVE DOWN TO THE BOTTOM SO THEY DONT COVER THE PHOTO */
 @media (max-width: 600px) {
   .lightbox {
     padding: 64px 12px;

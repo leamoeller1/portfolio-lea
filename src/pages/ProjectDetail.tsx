@@ -6,7 +6,7 @@
  *   3. "ABOUT THE PROJECT": DESCRIPTION, TAGS AND DOCUMENT LINKS
  *   4. ANY EXTRA CONTENT BLOCKS THE PROJECT HAS: PARTS, PHOTO BLOG, VIDEO BLOG
  * EACH BLOCK IS ITS OWN COMPONENT IN COMPONENTS/PROJECT/.
- * A BLOCK ONLY SHOWS UP IF THE PROJECT'S DATA FILE ACTUALLY HAS IT,
+ * A BLOCK ONLY SHOWS UP IF THE PROJECTS DATA FILE ACTUALLY HAS IT
  * SO EVERY PROJECT PAGE CAN LOOK A BIT DIFFERENT.
  */
 // USEPARAMS READS THE CHANGING BITS OF THE URL, HERE THE :ID
@@ -24,7 +24,7 @@ function ProjectDetail() {
   // FIND THE PROJECT WITH THAT ID IN MY PROJECT LIST (DATA/PROJECTS/INDEX.TS)
   const project = findProject(id);
 
-  // IF THERE'S NO PROJECT WITH THAT ID (LIKE A TYPO IN THE URL),
+  // IF THERES NO PROJECT WITH THAT ID (LIKE A TYPO IN THE URL),
   // SHOW A "NOT FOUND" MESSAGE INSTEAD AND STOP HERE
   if (!project) {
     return (
@@ -57,7 +57,7 @@ function ProjectDetail() {
         </h1>
 
         {/* THE VIDEO, ONLY IF THE PROJECT HAS ONE.
-            CONTROLS = SHOW PLAY/PAUSE ETC, PLAYSINLINE = DON'T FORCE FULLSCREEN ON IPHONES,
+            CONTROLS = SHOW PLAY/PAUSE ETC, PLAYSINLINE = DONT FORCE FULLSCREEN ON IPHONES,
             PRELOAD="METADATA" = ONLY LOAD THE LENGTH AND FIRST FRAME UNTIL SOMEONE PRESSES PLAY (SAVES DATA) */}
         {project.video && (
           <video
@@ -68,7 +68,7 @@ function ProjectDetail() {
             aria-label={`${project.title} project video`}
           >
             <source src={project.video} type="video/mp4" />
-            {/* THIS TEXT ONLY SHOWS IN REALLY OLD BROWSERS THAT CAN'T PLAY VIDEO */}
+            {/* THIS TEXT ONLY SHOWS IN REALLY OLD BROWSERS THAT CANT PLAY VIDEO */}
             Your browser does not support embedded videos.
           </video>
         )}
@@ -92,7 +92,7 @@ function ProjectDetail() {
               ))}
             </div>
 
-            {/* THE PDF LINKS, THEY OPEN IN A NEW TAB. THE ↗ ARROW IS JUST DECORATION SO IT'S HIDDEN FROM SCREEN READERS */}
+            {/* THE PDF LINKS, THEY OPEN IN A NEW TAB. THE ARROW IS JUST DECORATION SO ITS HIDDEN FROM SCREEN READERS */}
             {project.documents && (
               <div className="project-documents">
                 {project.documents.map((document) => (

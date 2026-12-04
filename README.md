@@ -28,15 +28,15 @@ npm run lint       # checks the code for common mistakes
 
 ```
 index.html                    Page shell; loads fonts and src/main.tsx
-vite.config.ts                Build settings (base path /portfolio-lea/ for GitHub Pages)
+vite.config.ts                 Build settings (base path /portfolio-lea/ for GitHub Pages)
 eslint.config.js              Code checks (npm run lint)
 .github/workflows/deploy.yml  Builds and deploys to GitHub Pages on every push to main
 
 src/
-  main.tsx                    Entry point: mounts <App> inside a BrowserRouter
+  main.tsx                    entry point: mounts <App> inside a BrowserRouter
   App.tsx                     Layout (navbar, page, footer) and the list of routes
 
-  pages/                      One component per URL
+  pages/                      one component per URL
     Home.tsx                  /                hero banner, welcome, featured project banners
     About.tsx                 /about
     Projects.tsx              /projects        list of all projects
@@ -46,7 +46,7 @@ src/
 
   components/
     layout/                   Parts shown on every page
-      Navbar.tsx              Top navigation; highlights the current page
+      Navbar.tsx              top navigation; highlights the current page
       Footer.tsx              Copyright and contact icons
       ScrollToTop.tsx         Resets scroll position on page change
     project/                  Content blocks used by ProjectDetail
@@ -62,7 +62,7 @@ src/
   data/
     site.ts                   Name, email and LinkedIn (used by Footer and Contact)
     projects/                 One file per project with all its text, images and documents
-      index.ts                The ordered list of projects, plus findProject(id)
+      index.ts                The ordered list of projects plus findProject(id)
 
   types/project.ts            TypeScript types describing what a project can contain
   utils/formatText.tsx        Turns *asterisks* in blog text into italics
