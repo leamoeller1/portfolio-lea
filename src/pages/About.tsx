@@ -18,7 +18,7 @@ const experience = [
     title: "Division I Swimming & Diving Student-Athlete",
     meta: "Seton Hall University",
     text:
-      "Balanced a full course load with Division I athletics, setting goals together with teammates and coaches. Named to the Big East All-Academic Team four times.",
+      "Four-time Big East All-Academic Team honoree while competing in Division I swimming and diving, balancing 20+ hours of weekly training with a full course load.",
   },
   {
     title: "Lifeguard and Swimming Coach",
