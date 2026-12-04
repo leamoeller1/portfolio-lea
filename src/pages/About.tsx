@@ -9,7 +9,7 @@ import resumePdf from "../assets/site/Lea_Moeller_Resume.pdf?url";
 /**
  * SHORT SUMMARIES OF MY WORK AND PROJECT EXPERIENCE, SHOWN IN THE EXPERIENCE SECTION.
  * EACH { } IS ONE JOB OR EXPERIENCE. TO ADD ONE, COPY A BLOCK AND CHANGE THE TEXT.
- * TITLE = THE BOLD HEADING, META = THE SMALL GREY LINE (WHERE + WHEN), TEXT = THE DESCRIPTION.
+ * TITLE = THE BOLD HEADING, META = THE SMALL GRAY LINE (WHERE + WHEN), TEXT = THE DESCRIPTION.
  * THEY SHOW UP ON THE PAGE IN THIS SAME ORDER.
  */
 const experience = [
@@ -23,7 +23,7 @@ const experience = [
     title: "Youth Resource Center Intern",
     meta: "Bergen County Division of Family Guidance · Summer 2024",
     text:
-      "Mediated conflicts between teens and worked with young people from diverse backgrounds, alongside staff, to create personalised strategies for success.",
+      "Mediated conflicts between teens and worked with young people from diverse backgrounds, alongside staff, to create personalized strategies for success.",
   },
   {
     title: "Division I Swimming & Diving Student-Athlete",

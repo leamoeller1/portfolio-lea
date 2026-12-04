@@ -29,7 +29,7 @@ export const photography: Project = {
   // THE ONE LINER ON THE PROJECTS LIST
   shortDescription: "Three final images exploring portraiture, visual atmosphere, and the personal meaning of reading.",
   // THE "ABOUT THE PROJECT" PARAGRAPH ON THE PROJECT PAGE
-  description: "This photography assignment brings together three final images: an approachable professional headshot, a church tower framed by trees and textured sky, and a bookshelf that represents a personal love of reading. The accompanying essay reflects on how composition, available light, aperture, shutter speed, and ISO shape each image, then explains the crops and tonal and colour edits used to guide attention while keeping the photographs natural and recognizable.",
+  description: "This photography assignment brings together three final images: an approachable professional headshot, a church tower framed by trees and textured sky, and a bookshelf that represents a personal love of reading. The accompanying essay reflects on how composition, available light, aperture, shutter speed, and ISO shape each image, then explains the crops and tonal and color edits used to guide attention while keeping the photographs natural and recognizable.",
   // THE LITTLE TAGS FOR THE SKILLS AND TOOLS I USED
   technologies: ["Photography", "Portraiture", "Visual composition", "Image editing"],
   // THE PDF DOWNLOAD BUTTONS UNDER THE DESCRIPTION

@@ -68,7 +68,7 @@ src/
   utils/formatText.tsx        Turns *asterisks* in blog text into italics
 
   styles/                     All CSS, one file per area, imported in order by styles/index.css
-    global.css                Colour variables, reset, body font
+    global.css                Color variables, reset, body font
     base.css                  Background, containers, headings, buttons, links
     navbar.css, footer.css, home.css, pages.css, about.css,
     projects.css, project-detail.css, contact.css, lightbox.css

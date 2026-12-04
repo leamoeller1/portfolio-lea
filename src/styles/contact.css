@@ -43,7 +43,7 @@
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.62) 36%, rgba(0, 0, 0, 0.16) 72%, rgba(0, 0, 0, 0.04) 100%);
 }
 
-/* THE TEXT ON TOP OF THE PHOTO, CENTRED TOP TO BOTTOM */
+/* THE TEXT ON TOP OF THE PHOTO, CENTERED TOP TO BOTTOM */
 .contact-banner-content {
   position: relative;
   display: flex;
@@ -118,7 +118,7 @@
    CONTACT LINK HOVER
 ===================================================== */
 
-/* MAKES THE COLOUR CHANGE ON HOVER SMOOTH */
+/* MAKES THE COLOR CHANGE ON HOVER SMOOTH */
 .contact-item a {
   transition: color 0.2s ease;
 }

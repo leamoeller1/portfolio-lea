@@ -19,7 +19,7 @@ permissions:
   id-token: write
 
 # IF I PUSH TWICE REALLY FAST, ONLY ONE DEPLOY RUNS AT A TIME
-# AND THE OLDER ONE GETS CANCELLED SO THE NEWEST VERSION WINS
+# AND THE OLDER ONE GETS CANCELED SO THE NEWEST VERSION WINS
 concurrency:
   group: pages
   cancel-in-progress: true

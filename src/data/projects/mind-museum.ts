@@ -37,12 +37,12 @@ export const mindMuseum: Project = {
     {
       src: brainModel,
       alt: "Photograph of a labeled 3D brain model",
-      caption: "Reference: labelled 3D brain model",
+      caption: "Reference: labeled 3D brain model",
       wide: true,
     },
     {
       src: unityBrain,
-      alt: "Screenshot of a colour-coded 3D brain model with labelled regions in the Unity editor",
+      alt: "Screenshot of a color-coded 3D brain model with labeled regions in the Unity editor",
       caption: "Exploring a downloadable 3D brain model in Unity",
       wide: true,
     },

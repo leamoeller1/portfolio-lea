@@ -140,7 +140,7 @@ h3 {
   border-color: var(--accent-hover);
 }
 
-/* UNDERLINED TEXT LINKS LIKE "MORE ABOUT ME →". CURRENTCOLOR = THE UNDERLINE IS THE SAME COLOUR AS THE TEXT */
+/* UNDERLINED TEXT LINKS LIKE "MORE ABOUT ME →". CURRENTCOLOR = THE UNDERLINE IS THE SAME COLOR AS THE TEXT */
 .text-link {
   display: inline-block;
   margin-top: 24px;
