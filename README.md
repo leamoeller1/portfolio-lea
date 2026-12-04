@@ -103,7 +103,7 @@ In the repository settings, **Pages → Source** must be set to **GitHub Actions
 
 ## Notes for future me
 
-Every code file has comments in it explaining what each part does and why. `package.json` can't have comments (JSON doesn't allow them), so it's explained in [CODE-NOTES.md](CODE-NOTES.md) instead.
+all the code files have comments explaining what stuff does. package.json can't have comments so it's in [CODE-NOTES.md](CODE-NOTES.md)
 
 ## Accessibility notes
 

@@ -1,9 +1,7 @@
 /**
- * The "shapes" (types) of my project data.
- * Think of these like templates or forms: they list which info a project has to have
- * and which bits are optional. Every project lives in its own file in src/data/projects/
- * and has to follow the Project template at the bottom. If I forget something
- * or spell a field wrong, TypeScript tells me straight away.
+ * types for my project data. they list what info a project needs and what's optional.
+ * every project file in src/data/projects/ has to match the Project type at the bottom,
+ * if I forget something or misspell a field TypeScript tells me
  *
  * Quick key: a ? after a name means it's optional.
  * string = text, boolean = true or false, string[] = a list of texts.

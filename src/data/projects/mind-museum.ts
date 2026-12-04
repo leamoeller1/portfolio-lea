@@ -10,7 +10,7 @@ import banner from "../../assets/projects/mind-museum/banner.webp?url";
 import brainModel from "../../assets/projects/mind-museum/brain-model.jpg?url";
 import unityBrain from "../../assets/projects/mind-museum/unity-brain.jpg?url";
 
-// the Project template from types/project.ts. it makes sure I don't forget anything
+// the Project type from types/project.ts, makes sure I don't forget anything
 import type { Project } from "../../types/project";
 
 // "export" means other files can use this. it gets imported in data/projects/index.ts

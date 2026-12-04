@@ -14,7 +14,7 @@ import aestheticThumb from "../../assets/projects/photography/aesthetic-thumb.jp
 import aesthetic from "../../assets/projects/photography/aesthetic.jpg?url";
 import reading from "../../assets/projects/photography/reading.jpg?url";
 
-// the Project template from types/project.ts. it makes sure I don't forget anything
+// the Project type from types/project.ts, makes sure I don't forget anything
 import type { Project } from "../../types/project";
 
 // "export" means other files can use this. it gets imported in data/projects/index.ts

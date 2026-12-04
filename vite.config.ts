@@ -19,7 +19,7 @@ export default defineConfig({
   plugins: [react()],
 
   // when Vite starts, it scans my code for packages to pre-bundle so dev mode is fast.
-  // this tells it to start looking from index.html (the front door of the site)
+  // start looking from index.html
   optimizeDeps: {
     entries: ["index.html"],
   },

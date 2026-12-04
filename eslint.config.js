@@ -1,5 +1,4 @@
-// ESLint is like a spell checker for code. It reads everything and points out
-// common mistakes and bad habits. I run it with: npm run lint
+// ESLint checks my code for common mistakes. run it with: npm run lint
 
 // these are the rule packs I'm using
 import js from "@eslint/js"; // basic JavaScript rules

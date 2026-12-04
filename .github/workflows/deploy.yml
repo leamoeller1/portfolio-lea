@@ -1,7 +1,5 @@
-# This file is the little robot that puts my site online.
-# Every time I push to the main branch on GitHub, GitHub Actions reads this file,
-# builds my site on one of their computers and publishes it to GitHub Pages
-# (https://leamoeller1.github.io/portfolio-lea/). I never have to upload anything by hand.
+# this puts my site online. every time I push to main, GitHub builds the site
+# and publishes it to https://leamoeller1.github.io/portfolio-lea/
 
 name: Deploy to GitHub Pages
 
@@ -13,7 +11,7 @@ on:
   # 2) or manually, with the "Run workflow" button in the Actions tab on GitHub
   workflow_dispatch:
 
-# what the robot is allowed to do: read my code, write to Pages,
+# what this is allowed to do: read my code, write to Pages,
 # and get a special token (id-token) that proves to Pages it's really my repo
 permissions:
   contents: read

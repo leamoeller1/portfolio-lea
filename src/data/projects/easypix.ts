@@ -14,7 +14,7 @@ import btsTripod from "../../assets/projects/easypix/bts-tripod.jpg?url";
 import btsBRoll from "../../assets/projects/easypix/bts-b-roll.jpg?url";
 import btsTransition from "../../assets/projects/easypix/bts-transition.jpg?url";
 
-// the Project template from types/project.ts. it makes sure I don't forget anything
+// the Project type from types/project.ts, makes sure I don't forget anything
 import type { Project } from "../../types/project";
 
 // "export" means other files can use this. it gets imported in data/projects/index.ts
