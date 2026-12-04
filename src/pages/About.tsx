@@ -1,4 +1,34 @@
-/** About page: short introduction and areas of interest. Background image is set in styles/about.css. */
+import resumePdf from "../assets/site/Lea_Moeller_Resume.pdf?url";
+
+/** Short summaries of work and project experience shown in the Experience section. */
+const experience = [
+  {
+    title: "Design projects",
+    meta: "MSc Interaction and Experience Design, University of Limerick",
+    text:
+      "Built this portfolio site in React and TypeScript, co-created the Easypix promotional film, and I'm currently designing DORA (a shared dish-dryer app) and Mind Museum (a VR study tool for psychology students).",
+  },
+  {
+    title: "Youth Resource Center Intern",
+    meta: "Bergen County Division of Family Guidance · Summer 2024",
+    text:
+      "Mediated conflicts between teens and worked with young people from diverse backgrounds, alongside staff, to create personalised strategies for success.",
+  },
+  {
+    title: "Division I Swimming & Diving Student-Athlete",
+    meta: "Seton Hall University",
+    text:
+      "Balanced a full course load with Division I athletics, setting goals together with teammates and coaches. Named to the Big East All-Academic Team four times.",
+  },
+  {
+    title: "Lifeguard and Swimming Coach",
+    meta: "Seton Hall Recreation Center · Olympia Fields Country Club",
+    text:
+      "Kept swimmers safe and coached young swimmers, building responsibility, clear communication and patience.",
+  },
+];
+
+/** About page: short introduction, areas of interest, experience and a resume download. Background image is set in styles/about.css. */
 function About() {
   return (
     <section className="page-section about-page">
@@ -44,6 +74,28 @@ function About() {
             <span>Psychology</span>
             <span>HCI</span>
           </div>
+        </div>
+
+        <div className="experience-section">
+          <p className="eyebrow">EXPERIENCE</p>
+
+          <div className="experience-list">
+            {experience.map((item) => (
+              <article className="experience-item" key={item.title}>
+                <h3>{item.title}</h3>
+                <p className="experience-meta">{item.meta}</p>
+                <p>{item.text}</p>
+              </article>
+            ))}
+          </div>
+
+          <a
+            className="button button-dark resume-button"
+            href={resumePdf}
+            download="Lea_Moeller_Resume.pdf"
+          >
+            Download full resume
+          </a>
         </div>
 
       </div>
