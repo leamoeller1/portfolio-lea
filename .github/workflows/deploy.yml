@@ -1,62 +1,62 @@
-# this puts my site online. every time I push to main, GitHub builds the site
-# and publishes it to https://leamoeller1.github.io/portfolio-lea/
+# THIS PUTS MY SITE ONLINE. EVERY TIME I PUSH TO MAIN, GITHUB BUILDS THE SITE
+# AND PUBLISHES IT TO HTTPS://LEAMOELLER1.GITHUB.IO/PORTFOLIO-LEA/
 
 name: Deploy to GitHub Pages
 
-# "on" = when should this run?
+# "ON" = WHEN SHOULD THIS RUN?
 on:
-  # 1) automatically whenever I push to main
+  # 1) AUTOMATICALLY WHENEVER I PUSH TO MAIN
   push:
     branches: [main]
-  # 2) or manually, with the "Run workflow" button in the Actions tab on GitHub
+  # 2) OR MANUALLY, WITH THE "RUN WORKFLOW" BUTTON IN THE ACTIONS TAB ON GITHUB
   workflow_dispatch:
 
-# what this is allowed to do: read my code, write to Pages,
-# and get a special token (id-token) that proves to Pages it's really my repo
+# WHAT THIS IS ALLOWED TO DO: READ MY CODE, WRITE TO PAGES,
+# AND GET A SPECIAL TOKEN (ID-TOKEN) THAT PROVES TO PAGES IT'S REALLY MY REPO
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# if I push twice really fast, only one deploy runs at a time
-# and the older one gets cancelled so the newest version wins
+# IF I PUSH TWICE REALLY FAST, ONLY ONE DEPLOY RUNS AT A TIME
+# AND THE OLDER ONE GETS CANCELLED SO THE NEWEST VERSION WINS
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  # job 1: turn my code into the finished website files (the dist folder)
+  # JOB 1: TURN MY CODE INTO THE FINISHED WEBSITE FILES (THE DIST FOLDER)
   build:
-    runs-on: ubuntu-latest # a fresh linux computer from GitHub
+    runs-on: ubuntu-latest # A FRESH LINUX COMPUTER FROM GITHUB
     steps:
-      # download my code onto that computer
+      # DOWNLOAD MY CODE ONTO THAT COMPUTER
       - uses: actions/checkout@v5
-      # install Node (the thing that runs JavaScript tools) and remember
-      # downloaded packages so the next run is quicker
+      # INSTALL NODE (THE THING THAT RUNS JAVASCRIPT TOOLS) AND REMEMBER
+      # DOWNLOADED PACKAGES SO THE NEXT RUN IS QUICKER
       - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
-      # install all the packages listed in package.json
+      # INSTALL ALL THE PACKAGES LISTED IN PACKAGE.JSON
       - run: npm install
-      # build the site (same as running npm run build on my laptop)
+      # BUILD THE SITE (SAME AS RUNNING NPM RUN BUILD ON MY LAPTOP)
       - run: npm run build
-      # get GitHub Pages ready
+      # GET GITHUB PAGES READY
       - uses: actions/configure-pages@v5
-      # pack up the dist folder so the deploy job can grab it
+      # PACK UP THE DIST FOLDER SO THE DEPLOY JOB CAN GRAB IT
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
-  # job 2: actually publish it. "needs: build" means it waits for job 1 to finish ok
+  # JOB 2: ACTUALLY PUBLISH IT. "NEEDS: BUILD" MEANS IT WAITS FOR JOB 1 TO FINISH OK
   deploy:
     needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      # the live link shows up on the run page in the Actions tab
+      # THE LIVE LINK SHOWS UP ON THE RUN PAGE IN THE ACTIONS TAB
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      # this is the step that makes the new version go live
+      # THIS IS THE STEP THAT MAKES THE NEW VERSION GO LIVE
       - id: deployment
         uses: actions/deploy-pages@v5

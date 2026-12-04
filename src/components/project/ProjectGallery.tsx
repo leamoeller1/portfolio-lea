@@ -1,6 +1,6 @@
 /**
- * The grid of photos at the top of a project page.
- * Each photo opens big in the lightbox when you click it.
+ * THE GRID OF PHOTOS AT THE TOP OF A PROJECT PAGE.
+ * EACH PHOTO OPENS BIG IN THE LIGHTBOX WHEN YOU CLICK IT.
  */
 import { useState } from "react";
 import type { Photo } from "../../types/project";
@@ -8,18 +8,18 @@ import Lightbox from "../ui/Lightbox";
 import ZoomablePhoto from "../ui/ZoomablePhoto";
 
 function ProjectGallery({ photos }: { photos: Photo[] }) {
-  // which photo is open in the lightbox (null = closed)
+  // WHICH PHOTO IS OPEN IN THE LIGHTBOX (NULL = CLOSED)
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    // <> </> is an invisible wrapper, React needs one parent around everything it returns
+    // <> </> IS AN INVISIBLE WRAPPER, REACT NEEDS ONE PARENT AROUND EVERYTHING IT RETURNS
     <>
       <div className="project-photo-gallery">
-        {/* draw every photo in the list */}
+        {/* DRAW EVERY PHOTO IN THE LIST */}
         {photos.map((photo, index) => (
           <figure
-            // photos marked wide: true in the data get an extra class
-            // that makes them stretch across the whole grid (see project-detail.css)
+            // PHOTOS MARKED WIDE: TRUE IN THE DATA GET AN EXTRA CLASS
+            // THAT MAKES THEM STRETCH ACROSS THE WHOLE GRID (SEE PROJECT-DETAIL.CSS)
             className={`project-photo-item${photo.wide ? " project-photo-item-wide" : ""}`}
             key={photo.src}
           >
@@ -29,7 +29,7 @@ function ProjectGallery({ photos }: { photos: Photo[] }) {
         ))}
       </div>
 
-      {/* the big image viewer, hidden until a photo is clicked */}
+      {/* THE BIG IMAGE VIEWER, HIDDEN UNTIL A PHOTO IS CLICKED */}
       <Lightbox
         photos={photos}
         index={openIndex}

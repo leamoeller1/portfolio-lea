@@ -1,21 +1,21 @@
 /*
- * Fixes for tablets and phones. It's the last css file loaded on purpose so these rules win over the ones before.
- * @media (max-width: 900px) means "only use these rules when the screen is 900px wide or smaller".
+ * FIXES FOR TABLETS AND PHONES. IT'S THE LAST CSS FILE LOADED ON PURPOSE SO THESE RULES WIN OVER THE ONES BEFORE.
+ * @MEDIA (MAX-WIDTH: 900PX) MEANS "ONLY USE THESE RULES WHEN THE SCREEN IS 900PX WIDE OR SMALLER".
  */
 
 /* =====================================================
-   tablet
+   TABLET
 ===================================================== */
 
 @media (max-width: 900px) {
 
-  /* the home welcome section goes from two columns to one */
+  /* THE HOME WELCOME SECTION GOES FROM TWO COLUMNS TO ONE */
   .intro-grid {
     grid-template-columns: 1fr;
     gap: 50px;
   }
 
-  /* the "About the project" label goes above the text instead of next to it */
+  /* THE "ABOUT THE PROJECT" LABEL GOES ABOVE THE TEXT INSTEAD OF NEXT TO IT */
   .project-detail-content {
     grid-template-columns: 1fr;
     gap: 30px;
@@ -24,20 +24,20 @@
 
 
 /* =====================================================
-   iPhone / mobile
+   IPHONE / MOBILE
 ===================================================== */
 
 @media (max-width: 600px) {
 
-  /* a bit less space at the sides on phones (16px each side instead of 24px) */
+  /* A BIT LESS SPACE AT THE SIDES ON PHONES (16PX EACH SIDE INSTEAD OF 24PX) */
   .container,
   .narrow-container,
-  /* my name goes on top and the links go underneath it */
+  /* MY NAME GOES ON TOP AND THE LINKS GO UNDERNEATH IT */
   .nav-container {
     width: min(100% - 32px, 1120px);
   }
 
-  /* keep the navbar stuck to the top on phones too */
+  /* KEEP THE NAVBAR STUCK TO THE TOP ON PHONES TOO */
   .navbar {
     position: sticky;
   }
@@ -53,7 +53,7 @@
     gap: 15px;
   }
 
-  /* the links spread out across the full width */
+  /* THE LINKS SPREAD OUT ACROSS THE FULL WIDTH */
   .nav-links {
     width: 100%;
 
@@ -62,105 +62,105 @@
     gap: 10px;
   }
 
-  /* smaller link text so they all fit */
+  /* SMALLER LINK TEXT SO THEY ALL FIT */
   .nav-links a {
     font-size: 0.75rem;
   }
 
-  /* buttons go full width so they're easy to tap */
+  /* BUTTONS GO FULL WIDTH SO THEY'RE EASY TO TAP */
   .button {
     width: 100%;
   }
 
-  /* the contact banner gets a bit taller */
+  /* THE CONTACT BANNER GETS A BIT TALLER */
   .contact-banner {
     height: 620px;
   }
 
-  /* move the photo a little so I'm still in the visible part */
+  /* MOVE THE PHOTO A LITTLE SO I'M STILL IN THE VISIBLE PART */
   .contact-banner-image {
     object-position: 70% 72%;
   }
 
-  /* the dark shade now goes from the bottom up, because the text moves to the bottom */
+  /* THE DARK SHADE NOW GOES FROM THE BOTTOM UP, BECAUSE THE TEXT MOVES TO THE BOTTOM */
   .contact-banner-shade {
     background: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.58) 48%, rgba(0, 0, 0, 0.12) 100%);
   }
 
-  /* text sits at the bottom of the banner */
+  /* TEXT SITS AT THE BOTTOM OF THE BANNER */
   .contact-banner-content {
     align-items: flex-end;
     padding-bottom: 52px;
   }
 
-  /* slightly narrower text */
+  /* SLIGHTLY NARROWER TEXT */
   .contact-banner-copy {
     max-width: 440px;
   }
 
-  /* smaller heading */
+  /* SMALLER HEADING */
   .contact-banner .page-title {
     font-size: 2.5rem;
   }
 
-  /* less space above and below sections */
+  /* LESS SPACE ABOVE AND BELOW SECTIONS */
   .section,
   .page-section {
     padding: 80px 0;
   }
 
-  /* less space at the bottom of the contact page */
+  /* LESS SPACE AT THE BOTTOM OF THE CONTACT PAGE */
   .contact-page {
     padding: 0 0 80px;
   }
 
-  /* smaller headings on the home page */
+  /* SMALLER HEADINGS ON THE HOME PAGE */
   .intro h2,
   .section-heading h2 {
     font-size: 2.7rem;
   }
 
-  /* the project cards get narrower columns and less padding */
+  /* THE PROJECT CARDS GET NARROWER COLUMNS AND LESS PADDING */
   .large-project-card {
     grid-template-columns: 45px 1fr 25px;
     gap: 15px;
     padding: 25px 0;
   }
 
-  /* smaller project titles */
+  /* SMALLER PROJECT TITLES */
   .large-project-card h2 {
     font-size: 1.4rem;
   }
 
-  /* smaller description text */
+  /* SMALLER DESCRIPTION TEXT */
   .large-project-card p {
     font-size: 0.9rem;
   }
 
-  /* less space on the project pages */
+  /* LESS SPACE ON THE PROJECT PAGES */
   .project-detail {
     padding: 60px 0 80px;
   }
 
-  /* the gallery goes to one photo per row */
+  /* THE GALLERY GOES TO ONE PHOTO PER ROW */
   .project-photo-gallery {
     grid-template-columns: 1fr;
     gap: 24px;
     margin: 50px 0;
   }
 
-  /* and the photos can be taller since they have the whole width */
+  /* AND THE PHOTOS CAN BE TALLER SINCE THEY HAVE THE WHOLE WIDTH */
   .project-photo-item img,
   .project-photo-item-wide img {
     height: min(68vh, 560px);
   }
 
-  /* less gap in the about section */
+  /* LESS GAP IN THE ABOUT SECTION */
   .project-detail-content {
     gap: 20px;
   }
 
-  /* smaller contact links, and long emails can break onto a new line instead of sticking out */
+  /* SMALLER CONTACT LINKS, AND LONG EMAILS CAN BREAK ONTO A NEW LINE INSTEAD OF STICKING OUT */
   .contact-item a {
     font-size: 1rem;
     overflow-wrap: anywhere;
@@ -169,17 +169,17 @@
 
 
 /* =====================================================
-   very small phones
+   VERY SMALL PHONES
 ===================================================== */
 
 @media (max-width: 380px) {
 
-  /* on really small phones: even less space between the links */
+  /* ON REALLY SMALL PHONES: EVEN LESS SPACE BETWEEN THE LINKS */
   .nav-links {
     gap: 6px;
   }
 
-  /* and even smaller link text */
+  /* AND EVEN SMALLER LINK TEXT */
   .nav-links a {
     font-size: 0.7rem;
   }

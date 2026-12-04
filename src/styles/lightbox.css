@@ -1,12 +1,12 @@
 /*
- * The big image viewer that pops up when you click a photo (components/ui/Lightbox.tsx).
+ * THE BIG IMAGE VIEWER THAT POPS UP WHEN YOU CLICK A PHOTO (COMPONENTS/UI/LIGHTBOX.TSX).
  */
 
 /* =====================================================
-   lightbox (full-size image viewer)
+   LIGHTBOX (FULL-SIZE IMAGE VIEWER)
 ===================================================== */
 
-/* it covers the whole screen (100vw = full screen width, 100vh = full screen height) with a nearly black background */
+/* IT COVERS THE WHOLE SCREEN (100VW = FULL SCREEN WIDTH, 100VH = FULL SCREEN HEIGHT) WITH A NEARLY BLACK BACKGROUND */
 .lightbox {
   width: 100vw;
   max-width: 100vw;
@@ -19,8 +19,8 @@
   color: #ffffff;
 }
 
-/* only when it's open: centre the photo in the middle and fade it in (reuses the page-fade-in animation
-   from animations.css). it has to be [open] so the closed dialog stays hidden */
+/* ONLY WHEN IT'S OPEN: CENTRE THE PHOTO IN THE MIDDLE AND FADE IT IN (REUSES THE PAGE-FADE-IN ANIMATION
+   FROM ANIMATIONS.CSS). IT HAS TO BE [OPEN] SO THE CLOSED DIALOG STAYS HIDDEN */
 .lightbox[open] {
   display: flex;
   align-items: center;
@@ -28,12 +28,12 @@
   animation: page-fade-in 0.25s ease both;
 }
 
-/* the dark layer the browser puts behind the dialog */
+/* THE DARK LAYER THE BROWSER PUTS BEHIND THE DIALOG */
 .lightbox::backdrop {
   background: rgba(0, 0, 0, 0.6);
 }
 
-/* the photo and its caption stacked on top of each other */
+/* THE PHOTO AND ITS CAPTION STACKED ON TOP OF EACH OTHER */
 .lightbox-figure {
   margin: 0;
   max-width: 100%;
@@ -43,15 +43,15 @@
   align-items: center;
 }
 
-/* the photo can't be bigger than the screen (minus 140px to leave space for the caption).
-   object-fit: contain = the whole photo always fits, nothing gets cut off */
+/* THE PHOTO CAN'T BE BIGGER THAN THE SCREEN (MINUS 140PX TO LEAVE SPACE FOR THE CAPTION).
+   OBJECT-FIT: CONTAIN = THE WHOLE PHOTO ALWAYS FITS, NOTHING GETS CUT OFF */
 .lightbox-figure img {
   max-width: 100%;
   max-height: calc(100vh - 140px);
   object-fit: contain;
 }
 
-/* the caption under the photo */
+/* THE CAPTION UNDER THE PHOTO */
 .lightbox-figure figcaption {
   margin-top: 14px;
   font-size: 0.9rem;
@@ -60,14 +60,14 @@
   gap: 16px;
 }
 
-/* the "2 / 5" counter in faded white */
+/* THE "2 / 5" COUNTER IN FADED WHITE */
 .lightbox-count {
   color: rgba(255, 255, 255, 0.55);
 }
 
-/* the round see through buttons (close and the arrows). position: absolute lets me place them anywhere on top */
+/* THE ROUND SEE THROUGH BUTTONS (CLOSE AND THE ARROWS). POSITION: ABSOLUTE LETS ME PLACE THEM ANYWHERE ON TOP */
 .lightbox-close,
-/* the arrows sit halfway down the screen. translateY(-50%) pulls them up by half their own height so they're exactly in the middle */
+/* THE ARROWS SIT HALFWAY DOWN THE SCREEN. TRANSLATEY(-50%) PULLS THEM UP BY HALF THEIR OWN HEIGHT SO THEY'RE EXACTLY IN THE MIDDLE */
 .lightbox-arrow {
   position: absolute;
   width: 44px;
@@ -82,14 +82,14 @@
   transition: background 0.2s ease, border-color 0.2s ease;
 }
 
-/* lilac when you hover them */
+/* LILAC WHEN YOU HOVER THEM */
 .lightbox-close:hover,
 .lightbox-arrow:hover {
   background: rgba(216, 198, 232, 0.25);
   border-color: #d8c6e8;
 }
 
-/* the × in the top right corner */
+/* THE × IN THE TOP RIGHT CORNER */
 .lightbox-close {
   top: 20px;
   right: 20px;
@@ -100,17 +100,17 @@
   transform: translateY(-50%);
 }
 
-/* left arrow on the left side */
+/* LEFT ARROW ON THE LEFT SIDE */
 .lightbox-prev {
   left: 16px;
 }
 
-/* right arrow on the right side */
+/* RIGHT ARROW ON THE RIGHT SIDE */
 .lightbox-next {
   right: 16px;
 }
 
-/* on phones: less padding, and the arrows move down to the bottom so they don't cover the photo */
+/* ON PHONES: LESS PADDING, AND THE ARROWS MOVE DOWN TO THE BOTTOM SO THEY DON'T COVER THE PHOTO */
 @media (max-width: 600px) {
   .lightbox {
     padding: 64px 12px;

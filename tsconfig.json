@@ -1,42 +1,42 @@
-// Settings for TypeScript.
-// TypeScript is JavaScript with "types", so it can warn me when I mix things up
-// (like giving a number where text is expected) before the site even runs.
-// It only checks my code here, Vite is the one that actually builds it.
-// (this file is allowed to have comments even though it's .json, TypeScript is fine with it)
+// SETTINGS FOR TYPESCRIPT.
+// TYPESCRIPT IS JAVASCRIPT WITH "TYPES", SO IT CAN WARN ME WHEN I MIX THINGS UP
+// (LIKE GIVING A NUMBER WHERE TEXT IS EXPECTED) BEFORE THE SITE EVEN RUNS.
+// IT ONLY CHECKS MY CODE HERE, VITE IS THE ONE THAT ACTUALLY BUILDS IT.
+// (THIS FILE IS ALLOWED TO HAVE COMMENTS EVEN THOUGH IT'S .JSON, TYPESCRIPT IS FINE WITH IT)
 {
   "compilerOptions": {
-    // which version of JavaScript to aim for. ES2022 is modern and every current browser gets it
+    // WHICH VERSION OF JAVASCRIPT TO AIM FOR. ES2022 IS MODERN AND EVERY CURRENT BROWSER GETS IT
     "target": "ES2022",
-    // which built in stuff TypeScript should know about:
-    // ES2022 = normal JavaScript things, DOM = browser things like document and window
+    // WHICH BUILT IN STUFF TYPESCRIPT SHOULD KNOW ABOUT:
+    // ES2022 = NORMAL JAVASCRIPT THINGS, DOM = BROWSER THINGS LIKE DOCUMENT AND WINDOW
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
-    // use modern import / export between files
+    // USE MODERN IMPORT / EXPORT BETWEEN FILES
     "module": "ESNext",
-    // find imported files the same way Vite does
+    // FIND IMPORTED FILES THE SAME WAY VITE DOES
     "moduleResolution": "bundler",
-    // don't double check all the packages in node_modules, just my own code (much faster)
+    // DON'T DOUBLE CHECK ALL THE PACKAGES IN NODE_MODULES, JUST MY OWN CODE (MUCH FASTER)
     "skipLibCheck": true,
-    // lets me write imports with .ts at the end if I want to
+    // LETS ME WRITE IMPORTS WITH .TS AT THE END IF I WANT TO
     "allowImportingTsExtensions": true,
-    // makes me write "import type" when I only import a type (keeps things tidy)
+    // MAKES ME WRITE "IMPORT TYPE" WHEN I ONLY IMPORT A TYPE (KEEPS THINGS TIDY)
     "verbatimModuleSyntax": true,
-    // treat every file as its own module so names don't clash between files
+    // TREAT EVERY FILE AS ITS OWN MODULE SO NAMES DON'T CLASH BETWEEN FILES
     "moduleDetection": "force",
-    // TypeScript only checks, it doesn't create any files. Vite makes the real output
+    // TYPESCRIPT ONLY CHECKS, IT DOESN'T CREATE ANY FILES. VITE MAKES THE REAL OUTPUT
     "noEmit": true,
-    // understand the html looking bits inside .tsx files (that's called JSX), React style
+    // UNDERSTAND THE HTML LOOKING BITS INSIDE .TSX FILES (THAT'S CALLED JSX), REACT STYLE
     "jsx": "react-jsx",
 
-    // strict mode = TypeScript is extra careful and catches more mistakes
+    // STRICT MODE = TYPESCRIPT IS EXTRA CAREFUL AND CATCHES MORE MISTAKES
     "strict": true,
-    // know about Vite extras, like importing images and import.meta.env
+    // KNOW ABOUT VITE EXTRAS, LIKE IMPORTING IMAGES AND IMPORT.META.ENV
     "types": ["vite/client"],
-    // complain if I make a variable or a function input and never use it
+    // COMPLAIN IF I MAKE A VARIABLE OR A FUNCTION INPUT AND NEVER USE IT
     "noUnusedLocals": true,
     "noUnusedParameters": true,
-    // complain if a "switch" case accidentally runs into the next one
+    // COMPLAIN IF A "SWITCH" CASE ACCIDENTALLY RUNS INTO THE NEXT ONE
     "noFallthroughCasesInSwitch": true
   },
-  // only check the files in my src folder
+  // ONLY CHECK THE FILES IN MY SRC FOLDER
   "include": ["src"]
 }

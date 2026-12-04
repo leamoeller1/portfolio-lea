@@ -1,18 +1,18 @@
 /*
- * The Projects list page (pages/Projects.tsx).
+ * THE PROJECTS LIST PAGE (PAGES/PROJECTS.TSX).
  */
 
 /* =====================================================
-   all projects
+   ALL PROJECTS
 ===================================================== */
 
-/* space between the intro text and the project cards */
+/* SPACE BETWEEN THE INTRO TEXT AND THE PROJECT CARDS */
 .all-projects {
   margin-top: 70px;
 }
 
-/* each project card is a grid with 3 columns: 80px for the number, 1fr (all the leftover space) for
-   the title and text, and 50px for the arrow. light grey see through background and rounded corners */
+/* EACH PROJECT CARD IS A GRID WITH 3 COLUMNS: 80PX FOR THE NUMBER, 1FR (ALL THE LEFTOVER SPACE) FOR
+   THE TITLE AND TEXT, AND 50PX FOR THE ARROW. LIGHT GREY SEE THROUGH BACKGROUND AND ROUNDED CORNERS */
 .large-project-card {
   display: grid;
   grid-template-columns: 80px 1fr 50px;
@@ -29,28 +29,28 @@
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-/* on hover the card lifts up a bit and the border turns slightly purple */
+/* ON HOVER THE CARD LIFTS UP A BIT AND THE BORDER TURNS SLIGHTLY PURPLE */
 .large-project-card:hover {
   transform: translateY(-2px);
   background: rgba(236, 236, 236, 0.78);
   border-color: rgba(75, 46, 101, 0.4);
 }
 
-/* the small purple number (01, 02...) */
+/* THE SMALL PURPLE NUMBER (01, 02...) */
 .large-project-number {
   color: var(--accent);
   font-size: 0.85rem;
   font-weight: 700;
 }
 
-/* the project title. clamp(smallest, preferred, biggest) makes the size grow with the screen but
-   never smaller than 1.5rem or bigger than 2.5rem */
+/* THE PROJECT TITLE. CLAMP(SMALLEST, PREFERRED, BIGGEST) MAKES THE SIZE GROW WITH THE SCREEN BUT
+   NEVER SMALLER THAN 1.5REM OR BIGGER THAN 2.5REM */
 .large-project-card h2 {
   font-size: clamp(1.5rem, 3vw, 2.5rem);
   letter-spacing: -0.04em;
 }
 
-/* the one line description in grey */
+/* THE ONE LINE DESCRIPTION IN GREY */
 .large-project-card p {
   max-width: 650px;
   margin-top: 8px;
@@ -58,14 +58,14 @@
   color: #777777;
 }
 
-/* the purple arrow on the right */
+/* THE PURPLE ARROW ON THE RIGHT */
 .large-project-arrow {
   color: var(--accent);
   font-size: 1.5rem;
   transition: transform 0.25s ease;
 }
 
-/* when you hover the card, the arrow slides 8px to the right */
+/* WHEN YOU HOVER THE CARD, THE ARROW SLIDES 8PX TO THE RIGHT */
 .large-project-card:hover .large-project-arrow {
   transform: translateX(8px);
 }

@@ -1,14 +1,14 @@
 /*
- * The base layout that every page shares: the background, the containers that keep content
- * in the middle, spacing between sections, headings, the small "eyebrow" labels, buttons and text links.
+ * THE BASE LAYOUT THAT EVERY PAGE SHARES: THE BACKGROUND, THE CONTAINERS THAT KEEP CONTENT
+ * IN THE MIDDLE, SPACING BETWEEN SECTIONS, HEADINGS, THE SMALL "EYEBROW" LABELS, BUTTONS AND TEXT LINKS.
  */
 
 /* =====================================================
-   general
+   GENERAL
 ===================================================== */
 
-/* the box around the whole site (from App.tsx). warm off white background.
-   isolation: isolate keeps the background photo below stuck behind this box and not behind the whole page */
+/* THE BOX AROUND THE WHOLE SITE (FROM APP.TSX). WARM OFF WHITE BACKGROUND.
+   ISOLATION: ISOLATE KEEPS THE BACKGROUND PHOTO BELOW STUCK BEHIND THIS BOX AND NOT BEHIND THE WHOLE PAGE */
 .site {
   position: relative;
   min-height: 100vh;
@@ -17,9 +17,9 @@
   isolation: isolate;
 }
 
-/* the faded background photo. ::before makes an extra invisible layer I can style without adding html.
-   position: fixed + inset: 0 = it covers the whole screen and stays put when you scroll.
-   z-index: -1 puts it behind everything, opacity 0.35 fades it, pointer-events: none means it can't be clicked */
+/* THE FADED BACKGROUND PHOTO. ::BEFORE MAKES AN EXTRA INVISIBLE LAYER I CAN STYLE WITHOUT ADDING HTML.
+   POSITION: FIXED + INSET: 0 = IT COVERS THE WHOLE SCREEN AND STAYS PUT WHEN YOU SCROLL.
+   Z-INDEX: -1 PUTS IT BEHIND EVERYTHING, OPACITY 0.35 FADES IT, POINTER-EVENTS: NONE MEANS IT CAN'T BE CLICKED */
 .site::before {
   content: "";
   position: fixed;
@@ -30,36 +30,36 @@
   pointer-events: none;
 }
 
-/* on the project pages the background photo is hidden (App.tsx adds site-projects there) */
+/* ON THE PROJECT PAGES THE BACKGROUND PHOTO IS HIDDEN (APP.TSX ADDS SITE-PROJECTS THERE) */
 .site-projects::before {
   display: none;
 }
 
-/* makes sure everything inside the site sits on top of the background photo */
+/* MAKES SURE EVERYTHING INSIDE THE SITE SITS ON TOP OF THE BACKGROUND PHOTO */
 .site > * {
   position: relative;
   z-index: 1;
 }
 
-/* keeps content in the middle of the page. it's 1120px wide max, and on smaller screens
-   it's the screen width minus 48px so there's always some space at the sides */
+/* KEEPS CONTENT IN THE MIDDLE OF THE PAGE. IT'S 1120PX WIDE MAX, AND ON SMALLER SCREENS
+   IT'S THE SCREEN WIDTH MINUS 48PX SO THERE'S ALWAYS SOME SPACE AT THE SIDES */
 .container {
   width: min(1120px, calc(100% - 48px));
   margin: 0 auto;
 }
 
-/* same idea but narrower, for pages that are mostly text (easier to read) */
+/* SAME IDEA BUT NARROWER, FOR PAGES THAT ARE MOSTLY TEXT (EASIER TO READ) */
 .narrow-container {
   width: min(850px, calc(100% - 48px));
   margin: 0 auto;
 }
 
-/* space above and below each big section */
+/* SPACE ABOVE AND BELOW EACH BIG SECTION */
 .section {
   padding: 110px 0;
 }
 
-/* the small purple label above headings, like "welcome" or "about me" (they show up in capitals on the site). letter-spacing spreads the letters out */
+/* THE SMALL PURPLE LABEL ABOVE HEADINGS, LIKE "WELCOME" OR "ABOUT ME" (THEY SHOW UP IN CAPITALS ON THE SITE). LETTER-SPACING SPREADS THE LETTERS OUT */
 .eyebrow {
   margin-bottom: 18px;
   color: var(--accent);
@@ -68,7 +68,7 @@
   letter-spacing: 0.15em;
 }
 
-/* headings and paragraphs don't get extra space on top */
+/* HEADINGS AND PARAGRAPHS DON'T GET EXTRA SPACE ON TOP */
 h1,
 h2,
 h3,
@@ -76,8 +76,8 @@ p {
   margin-top: 0;
 }
 
-/* all headings use Cormorant Garamond (my serif font). Georgia is the backup if it hasn't loaded.
-   the negative letter-spacing pulls the letters a bit closer which looks nicer at big sizes */
+/* ALL HEADINGS USE CORMORANT GARAMOND (MY SERIF FONT). GEORGIA IS THE BACKUP IF IT HASN'T LOADED.
+   THE NEGATIVE LETTER-SPACING PULLS THE LETTERS A BIT CLOSER WHICH LOOKS NICER AT BIG SIZES */
 h1,
 h2,
 h3 {
@@ -89,12 +89,12 @@ h3 {
 
 
 /* =====================================================
-   buttons and text links
+   BUTTONS AND TEXT LINKS
 ===================================================== */
 
-/* the basic button look. inline-flex + align/justify puts the text right in the middle.
-   min-height 48px makes it big enough to tap easily on a phone.
-   transition makes the hover changes fade in smoothly instead of snapping */
+/* THE BASIC BUTTON LOOK. INLINE-FLEX + ALIGN/JUSTIFY PUTS THE TEXT RIGHT IN THE MIDDLE.
+   MIN-HEIGHT 48PX MAKES IT BIG ENOUGH TO TAP EASILY ON A PHONE.
+   TRANSITION MAKES THE HOVER CHANGES FADE IN SMOOTHLY INSTEAD OF SNAPPING */
 .button {
   display: inline-flex;
   align-items: center;
@@ -115,32 +115,32 @@ h3 {
     box-shadow 0.2s ease;
 }
 
-/* on hover the button lifts up 2px and gets a soft purple shadow */
+/* ON HOVER THE BUTTON LIFTS UP 2PX AND GETS A SOFT PURPLE SHADOW */
 .button:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(75, 46, 101, 0.25);
 }
 
-/* while you're clicking it goes back down, so it feels like pressing a real button */
+/* WHILE YOU'RE CLICKING IT GOES BACK DOWN, SO IT FEELS LIKE PRESSING A REAL BUTTON */
 .button:active {
   transform: translateY(0);
   box-shadow: none;
 }
 
-/* the filled purple button version */
+/* THE FILLED PURPLE BUTTON VERSION */
 .button-dark {
   background: var(--accent);
   border-color: var(--accent);
   color: #ffffff;
 }
 
-/* slightly darker purple on hover */
+/* SLIGHTLY DARKER PURPLE ON HOVER */
 .button-dark:hover {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
 }
 
-/* underlined text links like "More about me →". currentColor = the underline is the same colour as the text */
+/* UNDERLINED TEXT LINKS LIKE "MORE ABOUT ME →". CURRENTCOLOR = THE UNDERLINE IS THE SAME COLOUR AS THE TEXT */
 .text-link {
   display: inline-block;
   margin-top: 24px;
@@ -151,7 +151,7 @@ h3 {
   transition: color 0.2s ease, letter-spacing 0.2s ease, padding 0.2s ease;
 }
 
-/* on hover the link stretches out a tiny bit (extra space on the right and between letters) */
+/* ON HOVER THE LINK STRETCHES OUT A TINY BIT (EXTRA SPACE ON THE RIGHT AND BETWEEN LETTERS) */
 .text-link:hover {
   padding-right: 6px;
   letter-spacing: 0.01em;

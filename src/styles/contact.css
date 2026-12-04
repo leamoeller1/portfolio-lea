@@ -1,18 +1,18 @@
 /*
- * The Contact page (pages/Contact.tsx).
+ * THE CONTACT PAGE (PAGES/CONTACT.TSX).
  */
 
 /* =====================================================
-   contact
+   CONTACT
 ===================================================== */
 
-/* the whole contact page, at least as tall as the screen minus the navbar and footer */
+/* THE WHOLE CONTACT PAGE, AT LEAST AS TALL AS THE SCREEN MINUS THE NAVBAR AND FOOTER */
 .contact-page {
   min-height: calc(100vh - 140px);
   padding: 0 0 120px;
 }
 
-/* the photo banner at the top, 560px tall. overflow: hidden cuts off anything sticking out */
+/* THE PHOTO BANNER AT THE TOP, 560PX TALL. OVERFLOW: HIDDEN CUTS OFF ANYTHING STICKING OUT */
 .contact-banner {
   position: relative;
   height: 560px;
@@ -21,9 +21,9 @@
   color: #ffffff;
 }
 
-/* the photo and the dark shade both cover the whole banner, stacked on top of each other */
+/* THE PHOTO AND THE DARK SHADE BOTH COVER THE WHOLE BANNER, STACKED ON TOP OF EACH OTHER */
 .contact-banner-image,
-/* the dark shade: very dark on the left where the text is, fading to see through on the right */
+/* THE DARK SHADE: VERY DARK ON THE LEFT WHERE THE TEXT IS, FADING TO SEE THROUGH ON THE RIGHT */
 .contact-banner-shade {
   position: absolute;
   inset: 0;
@@ -31,8 +31,8 @@
   height: 100%;
 }
 
-/* the photo fills the banner and is black and white (grayscale).
-   object-position picks which part of the photo stays visible when it gets cropped */
+/* THE PHOTO FILLS THE BANNER AND IS BLACK AND WHITE (GRAYSCALE).
+   OBJECT-POSITION PICKS WHICH PART OF THE PHOTO STAYS VISIBLE WHEN IT GETS CROPPED */
 .contact-banner-image {
   object-fit: cover;
   object-position: 70% 76%;
@@ -43,7 +43,7 @@
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.62) 36%, rgba(0, 0, 0, 0.16) 72%, rgba(0, 0, 0, 0.04) 100%);
 }
 
-/* the text on top of the photo, centred top to bottom */
+/* THE TEXT ON TOP OF THE PHOTO, CENTRED TOP TO BOTTOM */
 .contact-banner-content {
   position: relative;
   display: flex;
@@ -51,23 +51,23 @@
   align-items: center;
 }
 
-/* keeps the text from getting too wide */
+/* KEEPS THE TEXT FROM GETTING TOO WIDE */
 .contact-banner-copy {
   max-width: 500px;
 }
 
-/* lilac label so it shows on the dark photo */
+/* LILAC LABEL SO IT SHOWS ON THE DARK PHOTO */
 .contact-banner .eyebrow {
   color: #d7c7e4;
 }
 
-/* the "Say hi" heading in white */
+/* THE "SAY HI" HEADING IN WHITE */
 .contact-banner .page-title {
   color: #ffffff;
   font-size: 4rem;
 }
 
-/* the intro text under the heading */
+/* THE INTRO TEXT UNDER THE HEADING */
 .contact-introduction {
   max-width: 520px;
   margin-top: 16px;
@@ -77,14 +77,14 @@
   line-height: 1.8;
 }
 
-/* the two contact cards stacked with a gap between them */
+/* THE TWO CONTACT CARDS STACKED WITH A GAP BETWEEN THEM */
 .contact-details {
   margin-top: 44px;
   display: grid;
   gap: 18px;
 }
 
-/* each contact card. same look as the project cards on the Projects page */
+/* EACH CONTACT CARD. SAME LOOK AS THE PROJECT CARDS ON THE PROJECTS PAGE */
 .contact-item {
   padding: 28px 30px;
 
@@ -95,30 +95,30 @@
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
-/* the card lifts up a bit on hover */
+/* THE CARD LIFTS UP A BIT ON HOVER */
 .contact-item:hover {
   transform: translateY(-2px);
   background: rgba(236, 236, 236, 0.8);
   border-color: rgba(75, 46, 101, 0.4);
 }
 
-/* the email and LinkedIn links, big and bold */
+/* THE EMAIL AND LINKEDIN LINKS, BIG AND BOLD */
 .contact-item a {
   font-size: 1.3rem;
   font-weight: 700;
 }
 
-/* purple on hover */
+/* PURPLE ON HOVER */
 .contact-item a:hover {
   color: var(--accent);
 }
 
 
 /* =====================================================
-   contact link hover
+   CONTACT LINK HOVER
 ===================================================== */
 
-/* makes the colour change on hover smooth */
+/* MAKES THE COLOUR CHANGE ON HOVER SMOOTH */
 .contact-item a {
   transition: color 0.2s ease;
 }

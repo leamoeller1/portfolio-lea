@@ -1,12 +1,12 @@
 /*
- * The footer at the bottom of every page (components/layout/Footer.tsx).
+ * THE FOOTER AT THE BOTTOM OF EVERY PAGE (COMPONENTS/LAYOUT/FOOTER.TSX).
  */
 
 /* =====================================================
-   footer
+   FOOTER
 ===================================================== */
 
-/* stacks the copyright line and the icons in the middle, same dark see through look as the navbar */
+/* STACKS THE COPYRIGHT LINE AND THE ICONS IN THE MIDDLE, SAME DARK SEE THROUGH LOOK AS THE NAVBAR */
 .footer {
   display: flex;
   flex-direction: column;
@@ -23,20 +23,20 @@
   font-size: 0.8rem;
 }
 
-/* puts the two icons side by side */
+/* PUTS THE TWO ICONS SIDE BY SIDE */
 .footer-icons {
   display: flex;
   align-items: center;
   gap: 10px;
 }
 
-/* the footer links in light grey */
+/* THE FOOTER LINKS IN LIGHT GREY */
 .footer a {
   color: rgba(255, 255, 255, 0.8);
   font-weight: 600;
 }
 
-/* each icon sits in a little circle. border-radius: 999px makes anything fully round */
+/* EACH ICON SITS IN A LITTLE CIRCLE. BORDER-RADIUS: 999PX MAKES ANYTHING FULLY ROUND */
 .footer-icon {
   display: inline-flex;
   align-items: center;
@@ -48,14 +48,14 @@
   transition: all 0.2s ease;
 }
 
-/* on hover the circle goes lilac and gets a soft glow ring */
+/* ON HOVER THE CIRCLE GOES LILAC AND GETS A SOFT GLOW RING */
 .footer-icon:hover {
   color: #d8c6e8;
   border-color: #d8c6e8;
   box-shadow: 0 0 0 3px rgba(216, 198, 232, 0.14);
 }
 
-/* the tiny lilac dot in front of the copyright text. it's made with ::before, so it's not in the html at all */
+/* THE TINY LILAC DOT IN FRONT OF THE COPYRIGHT TEXT. IT'S MADE WITH ::BEFORE, SO IT'S NOT IN THE HTML AT ALL */
 .footer p::before {
   display: inline-block;
   width: 6px;

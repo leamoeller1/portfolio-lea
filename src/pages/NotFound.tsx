@@ -1,6 +1,6 @@
 /**
- * The 404 page. It shows up when someone goes to a URL that doesn't exist on my site
- * (it's the path="*" route at the bottom of the list in App.tsx).
+ * THE 404 PAGE. IT SHOWS UP WHEN SOMEONE GOES TO A URL THAT DOESN'T EXIST ON MY SITE
+ * (IT'S THE PATH="*" ROUTE AT THE BOTTOM OF THE LIST IN APP.TSX).
  */
 import { Link } from "react-router-dom";
 
@@ -10,7 +10,7 @@ function NotFound() {
       <div className="container narrow-container">
         <p className="eyebrow">404</p>
         <h1 className="page-title">This page doesn't exist.</h1>
-        {/* a way back so people aren't stuck */}
+        {/* A WAY BACK SO PEOPLE AREN'T STUCK */}
         <Link to="/" className="text-link">
           ← Back to home
         </Link>

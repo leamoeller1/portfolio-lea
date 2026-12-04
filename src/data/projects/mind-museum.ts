@@ -1,38 +1,38 @@
 /**
- * Project 02: Mind Museum, my VR study tool idea (still a work in progress).
- * This file is only the content. The layout comes from pages/ProjectDetail.tsx
- * and components/project/ProjectGallery.tsx.
+ * PROJECT 02: MIND MUSEUM, MY VR STUDY TOOL IDEA (STILL A WORK IN PROGRESS).
+ * THIS FILE IS ONLY THE CONTENT. THE LAYOUT COMES FROM PAGES/PROJECTDETAIL.TSX
+ * AND COMPONENTS/PROJECT/PROJECTGALLERY.TSX.
  */
-// importing a file with ?url at the end gives me back the link to that file
-// (Vite copies the file into the finished site and handles the /portfolio-lea/ bit for me).
-// all my images, videos and PDFs for this project live in src/assets/projects/mind-museum/
+// IMPORTING A FILE WITH ?URL AT THE END GIVES ME BACK THE LINK TO THAT FILE
+// (VITE COPIES THE FILE INTO THE FINISHED SITE AND HANDLES THE /PORTFOLIO-LEA/ BIT FOR ME).
+// ALL MY IMAGES, VIDEOS AND PDFS FOR THIS PROJECT LIVE IN SRC/ASSETS/PROJECTS/MIND-MUSEUM/
 import banner from "../../assets/projects/mind-museum/banner.webp?url";
 import brainModel from "../../assets/projects/mind-museum/brain-model.jpg?url";
 import unityBrain from "../../assets/projects/mind-museum/unity-brain.jpg?url";
 
-// the Project type from types/project.ts, makes sure I don't forget anything
+// THE PROJECT TYPE FROM TYPES/PROJECT.TS, MAKES SURE I DON'T FORGET ANYTHING
 import type { Project } from "../../types/project";
 
-// "export" means other files can use this. it gets imported in data/projects/index.ts
+// "EXPORT" MEANS OTHER FILES CAN USE THIS. IT GETS IMPORTED IN DATA/PROJECTS/INDEX.TS
 export const mindMuseum: Project = {
-  // id = what goes in the URL, so this project lives at /projects/2
+  // ID = WHAT GOES IN THE URL, SO THIS PROJECT LIVES AT /PROJECTS/2
   id: "2",
-  // the big number shown on the site
+  // THE BIG NUMBER SHOWN ON THE SITE
   number: "02",
   title: "Mind Museum",
-  // shows the little "Work in progress" pill next to the title
+  // SHOWS THE LITTLE "WORK IN PROGRESS" PILL NEXT TO THE TITLE
   status: "Work in progress",
-  // the wide picture used on the home page (Featured Work)
+  // THE WIDE PICTURE USED ON THE HOME PAGE (FEATURED WORK)
   banner,
-  // the one liner on the Projects list
+  // THE ONE LINER ON THE PROJECTS LIST
   shortDescription: "A VR museum where psychology and neuroscience students can walk around, interact with different parts of the brain, and save their own notes to study later.",
-  // draft: drafted from Lea's explanation; Lea to check and rewrite in her own words.
-  // the "About the project" paragraph on the project page
+  // DRAFT: DRAFTED FROM LEA'S EXPLANATION; LEA TO CHECK AND REWRITE IN HER OWN WORDS.
+  // THE "ABOUT THE PROJECT" PARAGRAPH ON THE PROJECT PAGE
   description: "Mind Museum is an alternative study tool for people in fields like psychology or neuroscience. It is a VR experience where you can walk around a museum and view and interact with different parts of the brain. You can also add your own notes and go back to review them later to keep studying, kind of like virtual flash cards. Initial exploration has included Unity first-person and museum templates alongside downloadable 3D brain models.",
-  // the little tags for the skills and tools I used
+  // THE LITTLE TAGS FOR THE SKILLS AND TOOLS I USED
   technologies: ["Concept development", "Unity", "3D brain model", "VR"],
-  // the photo grid at the top of the page.
-  // wide: true makes a photo stretch across the whole grid instead of sitting side by side
+  // THE PHOTO GRID AT THE TOP OF THE PAGE.
+  // WIDE: TRUE MAKES A PHOTO STRETCH ACROSS THE WHOLE GRID INSTEAD OF SITTING SIDE BY SIDE
   gallery: [
     {
       src: brainModel,

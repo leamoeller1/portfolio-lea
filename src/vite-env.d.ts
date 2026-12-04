@@ -1,4 +1,4 @@
-// this one line tells TypeScript about Vite's extra features,
-// for example that I can import an image or video file and get its url back,
-// and that import.meta.env (like BASE_URL) exists. I don't need to touch it.
+// THIS ONE LINE TELLS TYPESCRIPT ABOUT VITE'S EXTRA FEATURES,
+// FOR EXAMPLE THAT I CAN IMPORT AN IMAGE OR VIDEO FILE AND GET ITS URL BACK,
+// AND THAT IMPORT.META.ENV (LIKE BASE_URL) EXISTS. I DON'T NEED TO TOUCH IT.
 /// <reference types="vite/client" />

@@ -1,25 +1,25 @@
-// This is the settings file for Vite.
-// Vite is the tool that runs my site on my laptop while I work on it (npm run dev)
-// and packs everything into the finished website files in the dist folder (npm run build).
+// THIS IS THE SETTINGS FILE FOR VITE.
+// VITE IS THE TOOL THAT RUNS MY SITE ON MY LAPTOP WHILE I WORK ON IT (NPM RUN DEV)
+// AND PACKS EVERYTHING INTO THE FINISHED WEBSITE FILES IN THE DIST FOLDER (NPM RUN BUILD).
 
 import { defineConfig } from "vite";
-// this plugin teaches Vite how to read React code (the .tsx files)
+// THIS PLUGIN TEACHES VITE HOW TO READ REACT CODE (THE .TSX FILES)
 import react from "@vitejs/plugin-react";
 
 export default defineConfig({
-  // GitHub Pages puts my site at https://leamoeller1.github.io/portfolio-lea/
-  // so it doesn't live at the very top of the domain, it lives in a sub folder.
-  // "base" tells Vite to put /portfolio-lea/ in front of every image, video, css and js link,
-  // otherwise the browser would look in the wrong place and everything would be broken.
-  // that's also why on my laptop I open http://localhost:5173/portfolio-lea/ (npm run dev)
-  // or http://localhost:4173/portfolio-lea/ (npm run preview)
+  // GITHUB PAGES PUTS MY SITE AT HTTPS://LEAMOELLER1.GITHUB.IO/PORTFOLIO-LEA/
+  // SO IT DOESN'T LIVE AT THE VERY TOP OF THE DOMAIN, IT LIVES IN A SUB FOLDER.
+  // "BASE" TELLS VITE TO PUT /PORTFOLIO-LEA/ IN FRONT OF EVERY IMAGE, VIDEO, CSS AND JS LINK,
+  // OTHERWISE THE BROWSER WOULD LOOK IN THE WRONG PLACE AND EVERYTHING WOULD BE BROKEN.
+  // THAT'S ALSO WHY ON MY LAPTOP I OPEN HTTP://LOCALHOST:5173/PORTFOLIO-LEA/ (NPM RUN DEV)
+  // OR HTTP://LOCALHOST:4173/PORTFOLIO-LEA/ (NPM RUN PREVIEW)
   base: "/portfolio-lea/",
 
-  // switch on the React plugin from above
+  // SWITCH ON THE REACT PLUGIN FROM ABOVE
   plugins: [react()],
 
-  // when Vite starts, it scans my code for packages to pre-bundle so dev mode is fast.
-  // start looking from index.html
+  // WHEN VITE STARTS, IT SCANS MY CODE FOR PACKAGES TO PRE-BUNDLE SO DEV MODE IS FAST.
+  // START LOOKING FROM INDEX.HTML
   optimizeDeps: {
     entries: ["index.html"],
   },

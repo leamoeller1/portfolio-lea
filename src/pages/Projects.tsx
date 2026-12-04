@@ -1,6 +1,6 @@
 /**
- * The Projects page: a list of all my projects, each one is a big card that links to its own page.
- * The list comes from data/projects/index.ts, so new projects show up here by themselves.
+ * THE PROJECTS PAGE: A LIST OF ALL MY PROJECTS, EACH ONE IS A BIG CARD THAT LINKS TO ITS OWN PAGE.
+ * THE LIST COMES FROM DATA/PROJECTS/INDEX.TS, SO NEW PROJECTS SHOW UP HERE BY THEMSELVES.
  */
 import { Link } from "react-router-dom";
 import { projects } from "../data/projects";
@@ -17,12 +17,12 @@ function Projects() {
           A few things I've been working on.
         </p>
 
-        {/* one card per project */}
+        {/* ONE CARD PER PROJECT */}
         <div className="all-projects">
 
           {projects.map((project) => (
             <Link
-              // the link goes to that project's own page, like /projects/2
+              // THE LINK GOES TO THAT PROJECT'S OWN PAGE, LIKE /PROJECTS/2
               to={`/projects/${project.id}`}
               className="large-project-card"
               key={project.id}
@@ -32,7 +32,7 @@ function Projects() {
                 {project.number}
               </span>
 
-              {/* left: the number, middle: title and one liner, right: the arrow */}
+              {/* LEFT: THE NUMBER, MIDDLE: TITLE AND ONE LINER, RIGHT: THE ARROW */}
               <div>
                 <h2>{project.title}</h2>
                 <p>{project.shortDescription}</p>

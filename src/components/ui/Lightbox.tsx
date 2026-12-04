@@ -1,63 +1,63 @@
 import { useEffect, useRef } from "react";
 import type { Photo } from "../../types/project";
 
-// the settings (props) the Lightbox needs from whatever page opens it
+// THE SETTINGS (PROPS) THE LIGHTBOX NEEDS FROM WHATEVER PAGE OPENS IT
 type LightboxProps = {
-  /** Shows each photo's `full` version if it has one, otherwise its `src` */
-  photos: Photo[]; // the whole list of photos you can flick through
-  /** Which photo is open, or null when the lightbox is closed */
-  index: number | null; // the position in the list (0 = first photo)
-  onClose: () => void; // what to do when it closes
-  onNavigate: (index: number) => void; // what to do when you go to another photo
+  /** SHOWS EACH PHOTO'S `FULL` VERSION IF IT HAS ONE, OTHERWISE ITS `SRC` */
+  photos: Photo[]; // THE WHOLE LIST OF PHOTOS YOU CAN FLICK THROUGH
+  /** WHICH PHOTO IS OPEN, OR NULL WHEN THE LIGHTBOX IS CLOSED */
+  index: number | null; // THE POSITION IN THE LIST (0 = FIRST PHOTO)
+  onClose: () => void; // WHAT TO DO WHEN IT CLOSES
+  onNavigate: (index: number) => void; // WHAT TO DO WHEN YOU GO TO ANOTHER PHOTO
 };
 
 /**
- * The big image viewer that pops up over the page when you click a photo.
- * It's built on the browser's own <dialog> element, which handles a lot for free.
- * - Esc, the close button, or a click on the dark background closes it.
- * - Left/right arrow keys (or the arrows on screen) move between photos.
- * - When it closes, the browser puts the keyboard focus back on the photo you clicked.
+ * THE BIG IMAGE VIEWER THAT POPS UP OVER THE PAGE WHEN YOU CLICK A PHOTO.
+ * IT'S BUILT ON THE BROWSER'S OWN <DIALOG> ELEMENT, WHICH HANDLES A LOT FOR FREE.
+ * - ESC, THE CLOSE BUTTON, OR A CLICK ON THE DARK BACKGROUND CLOSES IT.
+ * - LEFT/RIGHT ARROW KEYS (OR THE ARROWS ON SCREEN) MOVE BETWEEN PHOTOS.
+ * - WHEN IT CLOSES, THE BROWSER PUTS THE KEYBOARD FOCUS BACK ON THE PHOTO YOU CLICKED.
  */
 function Lightbox({ photos, index, onClose, onNavigate }: LightboxProps) {
-  // a "ref" is a direct handle on the real <dialog> element, so I can call
-  // its own open and close functions
+  // A "REF" IS A DIRECT HANDLE ON THE REAL <DIALOG> ELEMENT, SO I CAN CALL
+  // ITS OWN OPEN AND CLOSE FUNCTIONS
   const dialogRef = useRef<HTMLDialogElement>(null);
-  // it's open whenever a photo is picked (index is a number and not null)
+  // IT'S OPEN WHENEVER A PHOTO IS PICKED (INDEX IS A NUMBER AND NOT NULL)
   const isOpen = index !== null;
-  // only show arrows and the "2 / 5" counter if there's more than one photo
+  // ONLY SHOW ARROWS AND THE "2 / 5" COUNTER IF THERE'S MORE THAN ONE PHOTO
   const hasSeveral = photos.length > 1;
 
-  // Open or close the <dialog> whenever `index` changes between a number and null.
-  // showModal() opens it on top of everything and darkens the page behind it
+  // OPEN OR CLOSE THE <DIALOG> WHENEVER `INDEX` CHANGES BETWEEN A NUMBER AND NULL.
+  // SHOWMODAL() OPENS IT ON TOP OF EVERYTHING AND DARKENS THE PAGE BEHIND IT
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog) return; // not drawn yet, nothing to do
+    if (!dialog) return; // NOT DRAWN YET, NOTHING TO DO
 
     if (isOpen && !dialog.open) dialog.showModal();
     if (!isOpen && dialog.open) dialog.close();
   }, [isOpen]);
 
-  // Arrow keys move to the previous/next photo, wrapping around at the ends
-  // (so after the last photo you're back at the first one)
+  // ARROW KEYS MOVE TO THE PREVIOUS/NEXT PHOTO, WRAPPING AROUND AT THE ENDS
+  // (SO AFTER THE LAST PHOTO YOU'RE BACK AT THE FIRST ONE)
   useEffect(() => {
-    // only listen for arrow keys while it's open and there's somewhere to go
+    // ONLY LISTEN FOR ARROW KEYS WHILE IT'S OPEN AND THERE'S SOMEWHERE TO GO
     if (index === null || !hasSeveral) return;
 
     const handleKey = (event: KeyboardEvent) => {
-      // % (modulo) is the trick for wrapping around: (last + 1) % length = 0
+      // % (MODULO) IS THE TRICK FOR WRAPPING AROUND: (LAST + 1) % LENGTH = 0
       if (event.key === "ArrowRight") onNavigate((index + 1) % photos.length);
-      // adding photos.length first stops it from going negative on the first photo
+      // ADDING PHOTOS.LENGTH FIRST STOPS IT FROM GOING NEGATIVE ON THE FIRST PHOTO
       if (event.key === "ArrowLeft") onNavigate((index - 1 + photos.length) % photos.length);
     };
 
-    // start listening to the keyboard...
+    // START LISTENING TO THE KEYBOARD...
     window.addEventListener("keydown", handleKey);
-    // ...and stop listening when it closes or the photo changes (cleanup),
-    // otherwise the listeners would pile up
+    // ...AND STOP LISTENING WHEN IT CLOSES OR THE PHOTO CHANGES (CLEANUP),
+    // OTHERWISE THE LISTENERS WOULD PILE UP
     return () => window.removeEventListener("keydown", handleKey);
   }, [index, hasSeveral, photos.length, onNavigate]);
 
-  // the photo that's showing right now (or nothing if it's closed)
+  // THE PHOTO THAT'S SHOWING RIGHT NOW (OR NOTHING IF IT'S CLOSED)
   const photo = index === null ? null : photos[index];
 
   return (
@@ -65,24 +65,24 @@ function Lightbox({ photos, index, onClose, onNavigate }: LightboxProps) {
       ref={dialogRef}
       className="lightbox"
       aria-label="Full-size image viewer"
-      // the browser fires onClose when Esc is pressed, so the page knows it's closed
+      // THE BROWSER FIRES ONCLOSE WHEN ESC IS PRESSED, SO THE PAGE KNOWS IT'S CLOSED
       onClose={onClose}
       onClick={(event) => {
-        // A click on the dark background lands on the <dialog> itself, not on the photo
-        // inside it, so if the thing clicked is the dialog itself, close it
+        // A CLICK ON THE DARK BACKGROUND LANDS ON THE <DIALOG> ITSELF, NOT ON THE PHOTO
+        // INSIDE IT, SO IF THE THING CLICKED IS THE DIALOG ITSELF, CLOSE IT
         if (event.target === event.currentTarget) onClose();
       }}
     >
-      {/* only draw the photo when one is actually picked */}
+      {/* ONLY DRAW THE PHOTO WHEN ONE IS ACTUALLY PICKED */}
       {photo && index !== null && (
         <>
           <figure className="lightbox-figure">
-            {/* use the big "full" image if the photo has one, if not just use the normal one.
-                ?? means "if the left side is empty, use the right side" */}
+            {/* USE THE BIG "FULL" IMAGE IF THE PHOTO HAS ONE, IF NOT JUST USE THE NORMAL ONE.
+                ?? MEANS "IF THE LEFT SIDE IS EMPTY, USE THE RIGHT SIDE" */}
             <img src={photo.full ?? photo.src} alt={photo.alt} />
             <figcaption>
               {photo.caption}
-              {/* the "3 / 8" counter */}
+              {/* THE "3 / 8" COUNTER */}
               {hasSeveral && (
                 <span className="lightbox-count">
                   {index + 1} / {photos.length}
@@ -91,7 +91,7 @@ function Lightbox({ photos, index, onClose, onNavigate }: LightboxProps) {
             </figcaption>
           </figure>
 
-          {/* the left and right arrow buttons, same wrap around maths as the arrow keys */}
+          {/* THE LEFT AND RIGHT ARROW BUTTONS, SAME WRAP AROUND MATHS AS THE ARROW KEYS */}
           {hasSeveral && (
             <>
               <button
@@ -115,7 +115,7 @@ function Lightbox({ photos, index, onClose, onNavigate }: LightboxProps) {
         </>
       )}
 
-      {/* the × close button in the corner */}
+      {/* THE × CLOSE BUTTON IN THE CORNER */}
       <button type="button" className="lightbox-close" aria-label="Close image" onClick={onClose}>
         ×
       </button>

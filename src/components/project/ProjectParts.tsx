@@ -1,7 +1,7 @@
 /**
- * The numbered parts of a project (for example Part 1 group work, then Part 2 my own work),
- * each one with a label, a heading, text and maybe some photos.
- * The content comes from the "parts" list in the project's data file.
+ * THE NUMBERED PARTS OF A PROJECT (FOR EXAMPLE PART 1 GROUP WORK, THEN PART 2 MY OWN WORK),
+ * EACH ONE WITH A LABEL, A HEADING, TEXT AND MAYBE SOME PHOTOS.
+ * THE CONTENT COMES FROM THE "PARTS" LIST IN THE PROJECT'S DATA FILE.
  */
 import type { ProjectPart } from "../../types/project";
 import { withItalics } from "../../utils/formatText";
@@ -10,24 +10,24 @@ import StatusTag from "../ui/StatusTag";
 function ProjectParts({ parts }: { parts: ProjectPart[] }) {
   return (
     <>
-      {/* one article block per part */}
+      {/* ONE ARTICLE BLOCK PER PART */}
       {parts.map((part) => (
         <article className="project-blog project-part" key={part.heading}>
-          {/* the small label, like "Part 1 · Group work" */}
+          {/* THE SMALL LABEL, LIKE "PART 1 · GROUP WORK" */}
           <p className="eyebrow">{part.label}</p>
           <h2 className="project-blog-title">
             {part.heading}
-            {/* if this part has a status (like "Work in progress") show the little pill next to the heading.
-                && means "only if the left side exists" */}
+            {/* IF THIS PART HAS A STATUS (LIKE "WORK IN PROGRESS") SHOW THE LITTLE PILL NEXT TO THE HEADING.
+                && MEANS "ONLY IF THE LEFT SIDE EXISTS" */}
             {part.status && <StatusTag label={part.status} />}
           </h2>
 
-          {/* the text paragraphs */}
+          {/* THE TEXT PARAGRAPHS */}
           {part.paragraphs.map((paragraph, index) => (
             <p key={index}>{withItalics(paragraph)}</p>
           ))}
 
-          {/* the photos, if this part has any. these ones aren't clickable, just normal images */}
+          {/* THE PHOTOS, IF THIS PART HAS ANY. THESE ONES AREN'T CLICKABLE, JUST NORMAL IMAGES */}
           {part.photos?.map((photo) => (
             <figure className="photo-blog-figure" key={photo.src}>
               <img src={photo.src} alt={photo.alt} loading="lazy" />
@@ -35,7 +35,7 @@ function ProjectParts({ parts }: { parts: ProjectPart[] }) {
             </figure>
           ))}
 
-          {/* the dashed "coming soon" box for stuff I haven't added yet */}
+          {/* THE DASHED "COMING SOON" BOX FOR STUFF I HAVEN'T ADDED YET */}
           {part.placeholder && (
             <div className="project-part-placeholder">{part.placeholder}</div>
           )}

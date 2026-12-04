@@ -2,21 +2,21 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 /**
- * Jumps back to the top of the page whenever you go to a new page.
- * Without it, if you scroll down on one page and click a link,
- * the next page would open halfway down (React Router keeps the old scroll position).
+ * JUMPS BACK TO THE TOP OF THE PAGE WHENEVER YOU GO TO A NEW PAGE.
+ * WITHOUT IT, IF YOU SCROLL DOWN ON ONE PAGE AND CLICK A LINK,
+ * THE NEXT PAGE WOULD OPEN HALFWAY DOWN (REACT ROUTER KEEPS THE OLD SCROLL POSITION).
  */
 function ScrollToTop() {
-  // the current URL path, like "/about"
+  // THE CURRENT URL PATH, LIKE "/ABOUT"
   const { pathname } = useLocation();
 
-  // useEffect runs this code after the page draws, and runs it again
-  // every time something in the [ ] list changes, so here: every time the page changes
+  // USEEFFECT RUNS THIS CODE AFTER THE PAGE DRAWS, AND RUNS IT AGAIN
+  // EVERY TIME SOMETHING IN THE [ ] LIST CHANGES, SO HERE: EVERY TIME THE PAGE CHANGES
   useEffect(() => {
-    window.scrollTo(0, 0); // 0, 0 = all the way left, all the way up
+    window.scrollTo(0, 0); // 0, 0 = ALL THE WAY LEFT, ALL THE WAY UP
   }, [pathname]);
 
-  // it doesn't show anything on screen, it just does its job in the background
+  // IT DOESN'T SHOW ANYTHING ON SCREEN, IT JUST DOES ITS JOB IN THE BACKGROUND
   return null;
 }
 

@@ -1,34 +1,34 @@
 /**
- * A photo thumbnail you can click to see it big.
- * It's a real <button> (not just a clickable picture) so it also works with
- * the keyboard (tab + enter) and with screen readers.
- * Clicking it runs onOpen, which opens the Lightbox (the big image viewer).
+ * A PHOTO THUMBNAIL YOU CAN CLICK TO SEE IT BIG.
+ * IT'S A REAL <BUTTON> (NOT JUST A CLICKABLE PICTURE) SO IT ALSO WORKS WITH
+ * THE KEYBOARD (TAB + ENTER) AND WITH SCREEN READERS.
+ * CLICKING IT RUNS ONOPEN, WHICH OPENS THE LIGHTBOX (THE BIG IMAGE VIEWER).
  */
-// "import type" = I only need the shape of a Photo here, not any real code
+// "IMPORT TYPE" = I ONLY NEED THE SHAPE OF A PHOTO HERE, NOT ANY REAL CODE
 import type { Photo } from "../../types/project";
 
-// the settings (props) this component takes
+// THE SETTINGS (PROPS) THIS COMPONENT TAKES
 type ZoomablePhotoProps = {
-  photo: Photo; // which photo to show
-  onOpen: () => void; // what to do when it's clicked
-  /** Shows a "View full size" tag on hover */
-  showZoomLabel?: boolean; // the ? means it's optional
+  photo: Photo; // WHICH PHOTO TO SHOW
+  onOpen: () => void; // WHAT TO DO WHEN IT'S CLICKED
+  /** SHOWS A "VIEW FULL SIZE" TAG ON HOVER */
+  showZoomLabel?: boolean; // THE ? MEANS IT'S OPTIONAL
 };
 
-// showZoomLabel = true means: if I don't say anything, show the label
+// SHOWZOOMLABEL = TRUE MEANS: IF I DON'T SAY ANYTHING, SHOW THE LABEL
 function ZoomablePhoto({ photo, onOpen, showZoomLabel = true }: ZoomablePhotoProps) {
   return (
     <button
       type="button"
       className="project-photo-button"
       onClick={onOpen}
-      // what a screen reader says when it lands on the button
+      // WHAT A SCREEN READER SAYS WHEN IT LANDS ON THE BUTTON
       aria-label={`Open full-size image: ${photo.caption}`}
     >
-      {/* loading="lazy" = only load the image when you scroll near it, so pages open faster */}
+      {/* LOADING="LAZY" = ONLY LOAD THE IMAGE WHEN YOU SCROLL NEAR IT, SO PAGES OPEN FASTER */}
       <img src={photo.src} alt={photo.alt} loading="lazy" />
-      {/* the little "View full size" tag that appears on hover (styled in project-detail.css).
-          aria-hidden hides it from screen readers since the button already says it */}
+      {/* THE LITTLE "VIEW FULL SIZE" TAG THAT APPEARS ON HOVER (STYLED IN PROJECT-DETAIL.CSS).
+          ARIA-HIDDEN HIDES IT FROM SCREEN READERS SINCE THE BUTTON ALREADY SAYS IT */}
       {showZoomLabel && (
         <span className="project-photo-zoom" aria-hidden="true">View full size ↗</span>
       )}

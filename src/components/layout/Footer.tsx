@@ -1,10 +1,10 @@
 /**
- * The footer at the bottom of every page:
- * the copyright line on one side and little email + LinkedIn icons on the other.
+ * THE FOOTER AT THE BOTTOM OF EVERY PAGE:
+ * THE COPYRIGHT LINE ON ONE SIDE AND LITTLE EMAIL + LINKEDIN ICONS ON THE OTHER.
  */
-// ready made icons from the react-icons package (Fi = the "Feather icons" set)
+// READY MADE ICONS FROM THE REACT-ICONS PACKAGE (FI = THE "FEATHER ICONS" SET)
 import { FiMail, FiLinkedin } from "react-icons/fi";
-// my name, email and LinkedIn link live in data/site.ts so I only have to change them in one place
+// MY NAME, EMAIL AND LINKEDIN LINK LIVE IN DATA/SITE.TS SO I ONLY HAVE TO CHANGE THEM IN ONE PLACE
 import { site } from "../../data/site";
 
 function Footer() {
@@ -12,13 +12,13 @@ function Footer() {
     <footer className="footer">
       <p>© 2026 {site.name}</p>
       <div className="footer-icons">
-        {/* mailto: opens the visitor's email app with my address already filled in.
-            aria-label is what screen readers read out, since the icon has no text */}
+        {/* MAILTO: OPENS THE VISITOR'S EMAIL APP WITH MY ADDRESS ALREADY FILLED IN.
+            ARIA-LABEL IS WHAT SCREEN READERS READ OUT, SINCE THE ICON HAS NO TEXT */}
         <a href={`mailto:${site.email}`} aria-label={`Email ${site.name}`} className="footer-icon">
           <FiMail size={16} />
         </a>
-        {/* target="_blank" opens LinkedIn in a new tab so people don't leave my site.
-            rel="noreferrer" is a safety thing that always goes with _blank */}
+        {/* TARGET="_BLANK" OPENS LINKEDIN IN A NEW TAB SO PEOPLE DON'T LEAVE MY SITE.
+            REL="NOREFERRER" IS A SAFETY THING THAT ALWAYS GOES WITH _BLANK */}
         <a href={site.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="footer-icon">
           <FiLinkedin size={16} />
         </a>

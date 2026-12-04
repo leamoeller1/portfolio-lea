@@ -1,13 +1,13 @@
 /*
- * Shared styles for the simple pages (About, Projects, 404): page padding and the big page titles.
+ * SHARED STYLES FOR THE SIMPLE PAGES (ABOUT, PROJECTS, 404): PAGE PADDING AND THE BIG PAGE TITLES.
  */
 
 /* =====================================================
-   general pages
+   GENERAL PAGES
 ===================================================== */
 
-/* space around the page content. min-height makes short pages (like the 404) still fill the screen,
-   calc(100vh - 140px) = the screen height minus roughly the navbar and footer */
+/* SPACE AROUND THE PAGE CONTENT. MIN-HEIGHT MAKES SHORT PAGES (LIKE THE 404) STILL FILL THE SCREEN,
+   CALC(100VH - 140PX) = THE SCREEN HEIGHT MINUS ROUGHLY THE NAVBAR AND FOOTER */
 .page-section {
   position: relative;
   min-height: calc(100vh - 140px);
@@ -15,7 +15,7 @@
 }
 
 
-/* the big page headings. clamp makes them grow with the screen, between 3rem and 6rem */
+/* THE BIG PAGE HEADINGS. CLAMP MAKES THEM GROW WITH THE SCREEN, BETWEEN 3REM AND 6REM */
 .page-title {
   max-width: 900px;
 
@@ -23,7 +23,7 @@
   letter-spacing: -0.06em;
 }
 
-/* the grey intro text under a page title */
+/* THE GREY INTRO TEXT UNDER A PAGE TITLE */
 .page-introduction {
   max-width: 650px;
   margin-top: 30px;

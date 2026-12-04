@@ -1,14 +1,14 @@
 /*
- * The navbar at the top of every page (components/layout/Navbar.tsx).
+ * THE NAVBAR AT THE TOP OF EVERY PAGE (COMPONENTS/LAYOUT/NAVBAR.TSX).
  */
 
 /* =====================================================
-   navigation
+   NAVIGATION
 ===================================================== */
 
-/* position: sticky + top: 0 = the navbar sticks to the top of the screen when you scroll.
-   z-index 1000 keeps it on top of everything else.
-   almost black see through background, and backdrop-filter blurs whatever scrolls underneath it */
+/* POSITION: STICKY + TOP: 0 = THE NAVBAR STICKS TO THE TOP OF THE SCREEN WHEN YOU SCROLL.
+   Z-INDEX 1000 KEEPS IT ON TOP OF EVERYTHING ELSE.
+   ALMOST BLACK SEE THROUGH BACKGROUND, AND BACKDROP-FILTER BLURS WHATEVER SCROLLS UNDERNEATH IT */
 .navbar {
   position: sticky;
   top: 0;
@@ -21,7 +21,7 @@
   backdrop-filter: blur(10px);
 }
 
-/* lines up my name on the left and the links on the right (space-between pushes them apart) */
+/* LINES UP MY NAME ON THE LEFT AND THE LINKS ON THE RIGHT (SPACE-BETWEEN PUSHES THEM APART) */
 .nav-container {
   width: min(1120px, calc(100% - 48px));
   min-height: 76px;
@@ -33,7 +33,7 @@
   gap: 40px;
 }
 
-/* my name in the top left */
+/* MY NAME IN THE TOP LEFT */
 .nav-logo {
   color: #f5f1f7;
   font-size: 1.1rem;
@@ -41,14 +41,14 @@
   letter-spacing: -0.03em;
 }
 
-/* the page links, side by side in a row */
+/* THE PAGE LINKS, SIDE BY SIDE IN A ROW */
 .nav-links {
   display: flex;
   align-items: center;
   gap: 32px;
 }
 
-/* each link. position: relative is needed so the underline below can be placed under it */
+/* EACH LINK. POSITION: RELATIVE IS NEEDED SO THE UNDERLINE BELOW CAN BE PLACED UNDER IT */
 .nav-links a {
   position: relative;
   color: rgba(255, 255, 255, 0.8);
@@ -57,19 +57,19 @@
   transition: color 0.2s ease;
 }
 
-/* links go lilac on hover */
+/* LINKS GO LILAC ON HOVER */
 .nav-links a:hover {
   color: #d8c6e8;
 }
 
-/* the link of the page you're on is brighter (NavLink adds aria-current="page" for me) */
+/* THE LINK OF THE PAGE YOU'RE ON IS BRIGHTER (NAVLINK ADDS ARIA-CURRENT="PAGE" FOR ME) */
 .nav-links a[aria-current="page"] {
   color: #f5f1f7;
 }
 
-/* Underline grows in from the left on hover; stays full on the active page */
-/* the underline is an extra layer (::after) under the link.
-   scaleX(0) squishes it to nothing, and transform-origin: left makes it grow from the left side */
+/* UNDERLINE GROWS IN FROM THE LEFT ON HOVER; STAYS FULL ON THE ACTIVE PAGE */
+/* THE UNDERLINE IS AN EXTRA LAYER (::AFTER) UNDER THE LINK.
+   SCALEX(0) SQUISHES IT TO NOTHING, AND TRANSFORM-ORIGIN: LEFT MAKES IT GROW FROM THE LEFT SIDE */
 .nav-links a::after {
   position: absolute;
   right: 0;
@@ -83,12 +83,12 @@
   transition: transform 0.25s ease;
 }
 
-/* on hover the underline grows to full width */
+/* ON HOVER THE UNDERLINE GROWS TO FULL WIDTH */
 .nav-links a:hover::after {
   transform: scaleX(1);
 }
 
-/* and on the page you're on it's always full width */
+/* AND ON THE PAGE YOU'RE ON IT'S ALWAYS FULL WIDTH */
 .nav-links a[aria-current="page"]::after {
   transform: scaleX(1);
 }

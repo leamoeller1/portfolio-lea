@@ -1,18 +1,18 @@
 /*
- * The page for one project (pages/ProjectDetail.tsx): video, photo gallery, description,
- * tags, PDF links, and the blog and parts sections underneath.
+ * THE PAGE FOR ONE PROJECT (PAGES/PROJECTDETAIL.TSX): VIDEO, PHOTO GALLERY, DESCRIPTION,
+ * TAGS, PDF LINKS, AND THE BLOG AND PARTS SECTIONS UNDERNEATH.
  */
 
 /* =====================================================
-   project detail
+   PROJECT DETAIL
 ===================================================== */
 
-/* space at the top and bottom of the project page */
+/* SPACE AT THE TOP AND BOTTOM OF THE PROJECT PAGE */
 .project-detail {
   padding: 80px 0 120px;
 }
 
-/* the "← Back to projects" link */
+/* THE "← BACK TO PROJECTS" LINK */
 .back-link {
   display: inline-block;
   margin-bottom: 70px;
@@ -23,13 +23,13 @@
   font-weight: 700;
 }
 
-/* on hover it turns purple and nudges left, like it's pointing back */
+/* ON HOVER IT TURNS PURPLE AND NUDGES LEFT, LIKE IT'S POINTING BACK */
 .back-link:hover {
   color: var(--accent);
   transform: translateX(-4px);
 }
 
-/* the video player: full width, always 16:9 (normal video shape), black behind it */
+/* THE VIDEO PLAYER: FULL WIDTH, ALWAYS 16:9 (NORMAL VIDEO SHAPE), BLACK BEHIND IT */
 .project-detail-video {
   display: block;
   width: 100%;
@@ -39,7 +39,7 @@
   object-fit: contain;
 }
 
-/* the photo grid: 2 equal columns. minmax(0, 1fr) stops big photos from stretching a column */
+/* THE PHOTO GRID: 2 EQUAL COLUMNS. MINMAX(0, 1FR) STOPS BIG PHOTOS FROM STRETCHING A COLUMN */
 .project-photo-gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -48,14 +48,14 @@
   margin: 70px 0;
 }
 
-/* each photo in the grid */
+/* EACH PHOTO IN THE GRID */
 .project-photo-item {
   min-width: 0;
   margin: 0;
 }
 
-/* the clickable photo button (ZoomablePhoto.tsx). I removed all the normal button styling
-   so it just looks like a photo. cursor: zoom-in shows the magnifying glass cursor */
+/* THE CLICKABLE PHOTO BUTTON (ZOOMABLEPHOTO.TSX). I REMOVED ALL THE NORMAL BUTTON STYLING
+   SO IT JUST LOOKS LIKE A PHOTO. CURSOR: ZOOM-IN SHOWS THE MAGNIFYING GLASS CURSOR */
 .project-photo-button {
   position: relative;
   display: block;
@@ -67,18 +67,18 @@
   overflow: hidden;
 }
 
-/* smooth zoom on hover */
+/* SMOOTH ZOOM ON HOVER */
 .project-photo-button img {
   transition: transform 0.35s ease, filter 0.35s ease;
 }
 
-/* on hover the photo zooms in a tiny bit and gets darker */
+/* ON HOVER THE PHOTO ZOOMS IN A TINY BIT AND GETS DARKER */
 .project-photo-button:hover img {
   transform: scale(1.03);
   filter: brightness(0.85);
 }
 
-/* the "View full size ↗" tag, hidden until you hover */
+/* THE "VIEW FULL SIZE ↗" TAG, HIDDEN UNTIL YOU HOVER */
 .project-photo-zoom {
   position: absolute;
   right: 12px;
@@ -93,15 +93,15 @@
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-/* show the tag on hover or when you tab to the photo with the keyboard */
+/* SHOW THE TAG ON HOVER OR WHEN YOU TAB TO THE PHOTO WITH THE KEYBOARD */
 .project-photo-button:hover .project-photo-zoom,
 .project-photo-button:focus-visible .project-photo-zoom {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* gallery photos: never taller than 58% of the screen or 560px.
-   object-fit: contain = the whole photo fits, nothing cut off, with a light grey background around it */
+/* GALLERY PHOTOS: NEVER TALLER THAN 58% OF THE SCREEN OR 560PX.
+   OBJECT-FIT: CONTAIN = THE WHOLE PHOTO FITS, NOTHING CUT OFF, WITH A LIGHT GREY BACKGROUND AROUND IT */
 .project-photo-item img {
   width: 100%;
   height: min(58vh, 560px);
@@ -109,7 +109,7 @@
   object-fit: contain;
 }
 
-/* the caption under each gallery photo */
+/* THE CAPTION UNDER EACH GALLERY PHOTO */
 .project-photo-item figcaption {
   margin-top: 12px;
   color: #555555;
@@ -117,17 +117,17 @@
   font-weight: 600;
 }
 
-/* wide photos stretch across both columns (1 / -1 = from the first line to the last) */
+/* WIDE PHOTOS STRETCH ACROSS BOTH COLUMNS (1 / -1 = FROM THE FIRST LINE TO THE LAST) */
 .project-photo-item-wide {
   grid-column: 1 / -1;
 }
 
-/* and they're a bit less tall */
+/* AND THEY'RE A BIT LESS TALL */
 .project-photo-item-wide img {
   height: min(38vh, 340px);
 }
 
-/* the "About the project" section: label on the left, text on the right (0.7 vs 1.3 = right side is wider) */
+/* THE "ABOUT THE PROJECT" SECTION: LABEL ON THE LEFT, TEXT ON THE RIGHT (0.7 VS 1.3 = RIGHT SIDE IS WIDER) */
 .project-detail-content {
   display: grid;
   grid-template-columns: 0.7fr 1.3fr;
@@ -137,7 +137,7 @@
   padding-top: 50px;
 }
 
-/* the description text */
+/* THE DESCRIPTION TEXT */
 .project-detail-content p {
   margin-bottom: 25px;
 
@@ -146,7 +146,7 @@
   line-height: 1.8;
 }
 
-/* the skill tags in a row that wraps. their look comes from about.css */
+/* THE SKILL TAGS IN A ROW THAT WRAPS. THEIR LOOK COMES FROM ABOUT.CSS */
 .detail-tags {
   display: flex;
   flex-wrap: wrap;
@@ -155,7 +155,7 @@
   margin-top: 40px;
 }
 
-/* the PDF links in a row that wraps */
+/* THE PDF LINKS IN A ROW THAT WRAPS */
 .project-documents {
   display: flex;
   flex-wrap: wrap;
@@ -163,7 +163,7 @@
   margin-top: 32px;
 }
 
-/* each PDF link looks like a rounded pill with a purple outline */
+/* EACH PDF LINK LOOKS LIKE A ROUNDED PILL WITH A PURPLE OUTLINE */
 .project-documents a {
   padding: 10px 16px;
   border: 1px solid rgba(75, 46, 101, 0.35);
@@ -178,10 +178,10 @@
 
 
 /* =====================================================
-   document link hover
+   DOCUMENT LINK HOVER
 ===================================================== */
 
-/* on hover the pill fills in purple with white text and lifts up */
+/* ON HOVER THE PILL FILLS IN PURPLE WITH WHITE TEXT AND LIFTS UP */
 .project-documents a:hover {
   background: var(--accent);
   color: #ffffff;
@@ -190,23 +190,23 @@
 
 
 /* =====================================================
-   project blogs and parts
+   PROJECT BLOGS AND PARTS
 ===================================================== */
 
-/* each blog or part starts with a thin line and lots of space above it */
+/* EACH BLOG OR PART STARTS WITH A THIN LINE AND LOTS OF SPACE ABOVE IT */
 .project-blog {
   margin-top: 80px;
   padding-top: 50px;
   border-top: 1px solid #dddddd;
 }
 
-/* the blog title */
+/* THE BLOG TITLE */
 .project-blog-title {
   font-size: clamp(2rem, 4vw, 3rem);
   margin-bottom: 8px;
 }
 
-/* the "By Lea Moeller" line */
+/* THE "BY LEA MOELLER" LINE */
 .project-blog-author {
   margin-bottom: 36px;
   color: #777777;
@@ -214,8 +214,8 @@
   font-weight: 600;
 }
 
-/* the normal blog paragraphs (every p in the blog except the label and the author line).
-   68ch = about 68 letters per line, which is the comfy width for reading */
+/* THE NORMAL BLOG PARAGRAPHS (EVERY P IN THE BLOG EXCEPT THE LABEL AND THE AUTHOR LINE).
+   68CH = ABOUT 68 LETTERS PER LINE, WHICH IS THE COMFY WIDTH FOR READING */
 .project-blog > p:not(.eyebrow):not(.project-blog-author) {
   max-width: 68ch;
   margin-bottom: 22px;
@@ -224,13 +224,13 @@
   line-height: 1.85;
 }
 
-/* smaller headings inside the blogs, like "Behind the scenes" */
+/* SMALLER HEADINGS INSIDE THE BLOGS, LIKE "BEHIND THE SCENES" */
 .project-blog-subtitle {
   margin: 56px 0 24px;
   font-size: 1.8rem;
 }
 
-/* the behind the scenes photos: 3 in a row */
+/* THE BEHIND THE SCENES PHOTOS: 3 IN A ROW */
 .project-blog-photos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -238,19 +238,19 @@
   margin-bottom: 36px;
 }
 
-/* no extra space around each photo */
+/* NO EXTRA SPACE AROUND EACH PHOTO */
 .project-blog-photos figure {
   margin: 0;
 }
 
-/* all the same 4:3 shape, cropped to fill */
+/* ALL THE SAME 4:3 SHAPE, CROPPED TO FILL */
 .project-blog-photos img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
-/* captions under them */
+/* CAPTIONS UNDER THEM */
 .project-blog-photos figcaption {
   margin-top: 8px;
   color: #555555;
@@ -258,7 +258,7 @@
   font-weight: 600;
 }
 
-/* on smaller screens they stack in one column instead */
+/* ON SMALLER SCREENS THEY STACK IN ONE COLUMN INSTEAD */
 @media (max-width: 700px) {
   .project-blog-photos {
     grid-template-columns: 1fr;
@@ -266,24 +266,24 @@
 }
 
 
-/* Photography blog entry: heading, photo, then text for each image */
+/* PHOTOGRAPHY BLOG ENTRY: HEADING, PHOTO, THEN TEXT FOR EACH IMAGE */
 
-/* space between each photo section */
+/* SPACE BETWEEN EACH PHOTO SECTION */
 .photo-blog-entry {
   margin-bottom: 56px;
 }
 
-/* no extra space above the heading of each section */
+/* NO EXTRA SPACE ABOVE THE HEADING OF EACH SECTION */
 .photo-blog-entry .project-blog-subtitle {
   margin-top: 0;
 }
 
-/* space under each blog photo */
+/* SPACE UNDER EACH BLOG PHOTO */
 .photo-blog-figure {
   margin: 0 0 28px;
 }
 
-/* blog photos: full width but max 520px tall, the whole photo always fits */
+/* BLOG PHOTOS: FULL WIDTH BUT MAX 520PX TALL, THE WHOLE PHOTO ALWAYS FITS */
 .photo-blog-figure img {
   width: 100%;
   max-height: 520px;
@@ -291,7 +291,7 @@
   background: #f0eeec;
 }
 
-/* the caption under each blog photo */
+/* THE CAPTION UNDER EACH BLOG PHOTO */
 .photo-blog-figure figcaption {
   margin-top: 10px;
   color: #555555;
@@ -299,7 +299,7 @@
   font-weight: 600;
 }
 
-/* the text in the photo blog, same comfy reading style as the other blogs */
+/* THE TEXT IN THE PHOTO BLOG, SAME COMFY READING STYLE AS THE OTHER BLOGS */
 .photo-blog-entry p,
 .project-blog .photo-blog-outro {
   max-width: 68ch;
@@ -309,21 +309,21 @@
   line-height: 1.85;
 }
 
-/* the closing paragraph gets a line above it to separate it from the photos */
+/* THE CLOSING PARAGRAPH GETS A LINE ABOVE IT TO SEPARATE IT FROM THE PHOTOS */
 .photo-blog-outro {
   padding-top: 32px;
   border-top: 1px solid #dddddd;
 }
 
 
-/* Project parts (group work / individual direction) */
+/* PROJECT PARTS (GROUP WORK / INDIVIDUAL DIRECTION) */
 
-/* photos in the project parts get some space above them */
+/* PHOTOS IN THE PROJECT PARTS GET SOME SPACE ABOVE THEM */
 .project-part .photo-blog-figure {
   margin-top: 28px;
 }
 
-/* the little "Work in progress" pill (StatusTag.tsx). it uses Manrope even inside the serif headings */
+/* THE LITTLE "WORK IN PROGRESS" PILL (STATUSTAG.TSX). IT USES MANROPE EVEN INSIDE THE SERIF HEADINGS */
 .status-tag {
   display: inline-block;
   margin-left: 14px;
@@ -338,7 +338,7 @@
   vertical-align: middle;
 }
 
-/* the dashed "coming soon" box for things I haven't added yet */
+/* THE DASHED "COMING SOON" BOX FOR THINGS I HAVEN'T ADDED YET */
 .project-part-placeholder {
   display: flex;
   align-items: center;
@@ -350,7 +350,7 @@
   font-weight: 600;
 }
 
-/* the text in the project parts, same reading style again */
+/* THE TEXT IN THE PROJECT PARTS, SAME READING STYLE AGAIN */
 .project-part > p:not(.eyebrow) {
   max-width: 68ch;
   margin-bottom: 22px;

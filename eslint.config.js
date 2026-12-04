@@ -1,20 +1,20 @@
-// ESLint checks my code for common mistakes. run it with: npm run lint
+// ESLINT CHECKS MY CODE FOR COMMON MISTAKES. RUN IT WITH: NPM RUN LINT
 
-// these are the rule packs I'm using
-import js from "@eslint/js"; // basic JavaScript rules
-import globals from "globals"; // a list of built in browser names (window, document...)
-import reactHooks from "eslint-plugin-react-hooks"; // rules for React hooks (useState, useEffect...)
-import reactRefresh from "eslint-plugin-react-refresh"; // keeps live reloading in dev mode working
-import tseslint from "typescript-eslint"; // rules for TypeScript
+// THESE ARE THE RULE PACKS I'M USING
+import js from "@eslint/js"; // BASIC JAVASCRIPT RULES
+import globals from "globals"; // A LIST OF BUILT IN BROWSER NAMES (WINDOW, DOCUMENT...)
+import reactHooks from "eslint-plugin-react-hooks"; // RULES FOR REACT HOOKS (USESTATE, USEEFFECT...)
+import reactRefresh from "eslint-plugin-react-refresh"; // KEEPS LIVE RELOADING IN DEV MODE WORKING
+import tseslint from "typescript-eslint"; // RULES FOR TYPESCRIPT
 import { defineConfig, globalIgnores } from "eslint/config";
 
 export default defineConfig([
-  // skip the dist folder, that's the built site, not code I write
+  // SKIP THE DIST FOLDER, THAT'S THE BUILT SITE, NOT CODE I WRITE
   globalIgnores(["dist"]),
   {
-    // check all my .ts and .tsx files
+    // CHECK ALL MY .TS AND .TSX FILES
     files: ["**/*.{ts,tsx}"],
-    // use the recommended rules from each pack above
+    // USE THE RECOMMENDED RULES FROM EACH PACK ABOVE
     extends: [
       js.configs.recommended,
       tseslint.configs.recommended,
@@ -22,9 +22,9 @@ export default defineConfig([
       reactRefresh.configs.vite,
     ],
     languageOptions: {
-      // understand modern JavaScript
+      // UNDERSTAND MODERN JAVASCRIPT
       ecmaVersion: 2022,
-      // the code runs in a browser, so things like window and document are fine to use
+      // THE CODE RUNS IN A BROWSER, SO THINGS LIKE WINDOW AND DOCUMENT ARE FINE TO USE
       globals: globals.browser,
     },
   },

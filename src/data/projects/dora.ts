@@ -1,43 +1,43 @@
 /**
- * Project 04: Design Explorations.
- * It has two parts: the group prototype (part 1) and DORA, my own direction (part 2).
- * This file is only the content (words, images, PDFs). The layout comes from pages/ProjectDetail.tsx
- * and components/project/ProjectParts.tsx.
+ * PROJECT 04: DESIGN EXPLORATIONS.
+ * IT HAS TWO PARTS: THE GROUP PROTOTYPE (PART 1) AND DORA, MY OWN DIRECTION (PART 2).
+ * THIS FILE IS ONLY THE CONTENT (WORDS, IMAGES, PDFS). THE LAYOUT COMES FROM PAGES/PROJECTDETAIL.TSX
+ * AND COMPONENTS/PROJECT/PROJECTPARTS.TSX.
  */
-// importing a file with ?url at the end gives me back the link to that file
-// (Vite copies the file into the finished site and handles the /portfolio-lea/ bit for me).
-// all my images, videos and PDFs for this project live in src/assets/projects/dora/
+// IMPORTING A FILE WITH ?URL AT THE END GIVES ME BACK THE LINK TO THAT FILE
+// (VITE COPIES THE FILE INTO THE FINISHED SITE AND HANDLES THE /PORTFOLIO-LEA/ BIT FOR ME).
+// ALL MY IMAGES, VIDEOS AND PDFS FOR THIS PROJECT LIVE IN SRC/ASSETS/PROJECTS/DORA/
 import banner from "../../assets/projects/dora/banner.webp?url";
 import assignment3GroupEssay from "../../assets/projects/dora/assignment3-group-essay.pdf?url";
 import prototype from "../../assets/projects/dora/prototype.jpg?url";
 
-// the Project type from types/project.ts, makes sure I don't forget anything
+// THE PROJECT TYPE FROM TYPES/PROJECT.TS, MAKES SURE I DON'T FORGET ANYTHING
 import type { Project } from "../../types/project";
 
-// "export" means other files can use this. it gets imported in data/projects/index.ts
+// "EXPORT" MEANS OTHER FILES CAN USE THIS. IT GETS IMPORTED IN DATA/PROJECTS/INDEX.TS
 export const dora: Project = {
-  // id = what goes in the URL, so this project lives at /projects/4
+  // ID = WHAT GOES IN THE URL, SO THIS PROJECT LIVES AT /PROJECTS/4
   id: "4",
-  // the big number shown on the site
+  // THE BIG NUMBER SHOWN ON THE SITE
   number: "04",
   title: "Design Explorations and Prototyping",
-  // the wide picture used on the home page (Featured Work)
+  // THE WIDE PICTURE USED ON THE HOME PAGE (FEATURED WORK)
   banner,
-  // the one liner on the Projects list
+  // THE ONE LINER ON THE PROJECTS LIST
   shortDescription: "A group low-fidelity prototype, followed by my own direction: DORA, an app that makes a shared dish dryer more roommate friendly.",
-  // draft: the description and part 2 were drafted from Lea's explanation; Lea to check and rewrite in her own words.
-  // the "About the project" paragraph on the project page
+  // DRAFT: THE DESCRIPTION AND PART 2 WERE DRAFTED FROM LEA'S EXPLANATION; LEA TO CHECK AND REWRITE IN HER OWN WORDS.
+  // THE "ABOUT THE PROJECT" PARAGRAPH ON THE PROJECT PAGE
   description: "This project has two parts. First, our group created a low-fidelity prototype together. For the final assignment, each group member branched off in a different direction. I chose to design DORA, an app for a dish dryer that makes it more roommate friendly.",
-  // the little tags for the skills and tools I used
+  // THE LITTLE TAGS FOR THE SKILLS AND TOOLS I USED
   technologies: ["Group design", "Ideation", "Low-fidelity prototyping", "User research", "App design"],
-  // the PDF download buttons under the description
+  // THE PDF DOWNLOAD BUTTONS UNDER THE DESCRIPTION
   documents: [
     { title: "Assignment 3 group essay (PDF)", href: assignment3GroupEssay },
   ],
-  // the numbered parts, each one becomes its own block on the page (see ProjectParts.tsx)
+  // THE NUMBERED PARTS, EACH ONE BECOMES ITS OWN BLOCK ON THE PAGE (SEE PROJECTPARTS.TSX)
   parts: [
     {
-      // part 1: what we did as a group
+      // PART 1: WHAT WE DID AS A GROUP
       label: "PART 1 · GROUP WORK",
       heading: "Low-fidelity prototype",
       paragraphs: [
@@ -52,10 +52,10 @@ export const dora: Project = {
       ],
     },
     {
-      // part 2: my own idea, DORA
+      // PART 2: MY OWN IDEA, DORA
       label: "PART 2 · MY DIRECTION",
       heading: "DORA: a roommate-friendly dish dryer",
-      // shows the little "Work in progress" pill next to the heading
+      // SHOWS THE LITTLE "WORK IN PROGRESS" PILL NEXT TO THE HEADING
       status: "Work in progress",
       paragraphs: [
         "After getting lots of feedback that students often feel like their and their roommates' dishes fill up the drying rack too quickly, and there is never any room, I chose to make an app for the dish dryer to make it more roommate friendly.",
@@ -69,8 +69,8 @@ export const dora: Project = {
           caption: "DORA concept: sketches and early app screens",
         },
       ],
-      // to do: replace with my concept drawings once I add them.
-      // until then this shows a dashed "coming soon" box
+      // TO DO: REPLACE WITH MY CONCEPT DRAWINGS ONCE I ADD THEM.
+      // UNTIL THEN THIS SHOWS A DASHED "COMING SOON" BOX
       placeholder: "Concept drawings coming soon",
     },
   ],

@@ -1,32 +1,32 @@
 /*
- * Global defaults for the whole site: my colour variables, a little css "reset" and the body font.
- * The fonts themselves are loaded in index.html.
+ * GLOBAL DEFAULTS FOR THE WHOLE SITE: MY COLOUR VARIABLES, A LITTLE CSS "RESET" AND THE BODY FONT.
+ * THE FONTS THEMSELVES ARE LOADED IN INDEX.HTML.
  */
 
-/* my colours, saved as variables so I can reuse them everywhere with var(--accent).
-   if I change a colour here it changes on the whole site.
-   accent = my main purple, accent-hover = darker purple for hover, accent-light = soft lilac for dark backgrounds */
+/* MY COLOURS, SAVED AS VARIABLES SO I CAN REUSE THEM EVERYWHERE WITH VAR(--ACCENT).
+   IF I CHANGE A COLOUR HERE IT CHANGES ON THE WHOLE SITE.
+   ACCENT = MY MAIN PURPLE, ACCENT-HOVER = DARKER PURPLE FOR HOVER, ACCENT-LIGHT = SOFT LILAC FOR DARK BACKGROUNDS */
 :root {
   --accent: #4b2e65;
   --accent-hover: #382147;
   --accent-light: #c7b4da;
 }
 
-/* the reset: browsers add their own random spacing to things, this removes it so I start from zero.
-   box-sizing: border-box means padding and borders count inside the width I set (way easier to work with) */
+/* THE RESET: BROWSERS ADD THEIR OWN RANDOM SPACING TO THINGS, THIS REMOVES IT SO I START FROM ZERO.
+   BOX-SIZING: BORDER-BOX MEANS PADDING AND BORDERS COUNT INSIDE THE WIDTH I SET (WAY EASIER TO WORK WITH) */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-/* when you click a link to somewhere on the same page it scrolls smoothly instead of jumping */
+/* WHEN YOU CLICK A LINK TO SOMEWHERE ON THE SAME PAGE IT SCROLLS SMOOTHLY INSTEAD OF JUMPING */
 html {
   scroll-behavior: smooth;
 }
 
-/* the basics for all text: font, weight, colours and line spacing.
-   min-width stops the layout from squishing on super tiny screens, min-height makes the page at least as tall as the screen */
+/* THE BASICS FOR ALL TEXT: FONT, WEIGHT, COLOURS AND LINE SPACING.
+   MIN-WIDTH STOPS THE LAYOUT FROM SQUISHING ON SUPER TINY SCREENS, MIN-HEIGHT MAKES THE PAGE AT LEAST AS TALL AS THE SCREEN */
 body {
   min-width: 320px;
   min-height: 100vh;
@@ -40,32 +40,32 @@ body {
   line-height: 1.6;
 }
 
-/* links take the colour of the text around them and have no underline by default */
+/* LINKS TAKE THE COLOUR OF THE TEXT AROUND THEM AND HAVE NO UNDERLINE BY DEFAULT */
 a {
   color: inherit;
   text-decoration: none;
 }
 
-/* buttons and form fields use my font instead of the browser's default one */
+/* BUTTONS AND FORM FIELDS USE MY FONT INSTEAD OF THE BROWSER'S DEFAULT ONE */
 button,
 input,
 textarea {
   font: inherit;
 }
 
-/* images never get wider than their box, and display: block removes the weird little gap under them */
+/* IMAGES NEVER GET WIDER THAN THEIR BOX, AND DISPLAY: BLOCK REMOVES THE WEIRD LITTLE GAP UNDER THEM */
 img {
   display: block;
   max-width: 100%;
 }
 
-/* when you highlight text with your mouse it goes purple */
+/* WHEN YOU HIGHLIGHT TEXT WITH YOUR MOUSE IT GOES PURPLE */
 ::selection {
   background: var(--accent);
   color: #ffffff;
 }
 
-/* the purple outline you see when you tab through the site with a keyboard (accessibility) */
+/* THE PURPLE OUTLINE YOU SEE WHEN YOU TAB THROUGH THE SITE WITH A KEYBOARD (ACCESSIBILITY) */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;

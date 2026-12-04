@@ -1,16 +1,16 @@
 /**
- * My About page: a short intro about me, my areas of interest, my experience,
- * and a button to download my resume.
- * The background image is set in styles/about.css, not here.
+ * MY ABOUT PAGE: A SHORT INTRO ABOUT ME, MY AREAS OF INTEREST, MY EXPERIENCE,
+ * AND A BUTTON TO DOWNLOAD MY RESUME.
+ * THE BACKGROUND IMAGE IS SET IN STYLES/ABOUT.CSS, NOT HERE.
  */
-// ?url gives me the link to my resume PDF so the download button can point to it
+// ?URL GIVES ME THE LINK TO MY RESUME PDF SO THE DOWNLOAD BUTTON CAN POINT TO IT
 import resumePdf from "../assets/site/Lea_Moeller_Resume.pdf?url";
 
 /**
- * Short summaries of my work and project experience, shown in the Experience section.
- * Each { } is one job or experience. To add one, copy a block and change the text.
- * title = the bold heading, meta = the small grey line (where + when), text = the description.
- * They show up on the page in this same order.
+ * SHORT SUMMARIES OF MY WORK AND PROJECT EXPERIENCE, SHOWN IN THE EXPERIENCE SECTION.
+ * EACH { } IS ONE JOB OR EXPERIENCE. TO ADD ONE, COPY A BLOCK AND CHANGE THE TEXT.
+ * TITLE = THE BOLD HEADING, META = THE SMALL GREY LINE (WHERE + WHEN), TEXT = THE DESCRIPTION.
+ * THEY SHOW UP ON THE PAGE IN THIS SAME ORDER.
  */
 const experience = [
   {
@@ -39,7 +39,7 @@ const experience = [
   },
 ];
 
-// the page itself
+// THE PAGE ITSELF
 function About() {
   return (
     <section className="page-section about-page">
@@ -51,7 +51,7 @@ function About() {
           A little bit about me.
         </h1>
 
-        {/* my intro paragraphs */}
+        {/* MY INTRO PARAGRAPHS */}
         <div className="about-text">
 
           <p>
@@ -75,7 +75,7 @@ function About() {
 
         </div>
 
-        {/* areas of interest, shown as little pills (styled in about.css) */}
+        {/* AREAS OF INTEREST, SHOWN AS LITTLE PILLS (STYLED IN ABOUT.CSS) */}
         <div className="skills-section">
           <p className="eyebrow">AREAS OF INTEREST</p>
 
@@ -89,7 +89,7 @@ function About() {
           </div>
         </div>
 
-        {/* experience: draws one block for every item in the experience list at the top of this file */}
+        {/* EXPERIENCE: DRAWS ONE BLOCK FOR EVERY ITEM IN THE EXPERIENCE LIST AT THE TOP OF THIS FILE */}
         <div className="experience-section">
           <p className="eyebrow">EXPERIENCE</p>
 
@@ -103,8 +103,8 @@ function About() {
             ))}
           </div>
 
-          {/* the resume button. "download" makes the browser save the file
-              (with this file name) instead of just opening it */}
+          {/* THE RESUME BUTTON. "DOWNLOAD" MAKES THE BROWSER SAVE THE FILE
+              (WITH THIS FILE NAME) INSTEAD OF JUST OPENING IT */}
           <a
             className="button button-dark resume-button"
             href={resumePdf}

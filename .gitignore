@@ -1,10 +1,10 @@
-# files and folders git should ignore (never upload to GitHub)
+# FILES AND FOLDERS GIT SHOULD IGNORE (NEVER UPLOAD TO GITHUB)
 
-# all the downloaded packages. they're huge and npm install can always get them back
+# ALL THE DOWNLOADED PACKAGES. THEY'RE HUGE AND NPM INSTALL CAN ALWAYS GET THEM BACK
 node_modules/
-# the built site. GitHub builds its own copy when it deploys, so no need to upload mine
+# THE BUILT SITE. GITHUB BUILDS ITS OWN COPY WHEN IT DEPLOYS, SO NO NEED TO UPLOAD MINE
 dist/
-# little cache files TypeScript makes to check things faster
+# LITTLE CACHE FILES TYPESCRIPT MAKES TO CHECK THINGS FASTER
 *.tsbuildinfo
-# hidden files macOS makes in every folder, nobody needs those
+# HIDDEN FILES MACOS MAKES IN EVERY FOLDER, NOBODY NEEDS THOSE
 .DS_Store

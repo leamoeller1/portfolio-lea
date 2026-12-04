@@ -1,16 +1,16 @@
 /**
- * The main layout of my site and the list of all the pages.
- * Every page shares the same navbar at the top and footer at the bottom,
- * only the bit in the middle changes depending on the URL (see the <Routes> list below).
+ * THE MAIN LAYOUT OF MY SITE AND THE LIST OF ALL THE PAGES.
+ * EVERY PAGE SHARES THE SAME NAVBAR AT THE TOP AND FOOTER AT THE BOTTOM,
+ * ONLY THE BIT IN THE MIDDLE CHANGES DEPENDING ON THE URL (SEE THE <ROUTES> LIST BELOW).
  */
 import { Routes, Route, useLocation } from "react-router-dom";
 
-// the bits that are on every page
+// THE BITS THAT ARE ON EVERY PAGE
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import ScrollToTop from "./components/layout/ScrollToTop";
 
-// the pages themselves (each one is a file in the pages folder)
+// THE PAGES THEMSELVES (EACH ONE IS A FILE IN THE PAGES FOLDER)
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Projects from "./pages/Projects";
@@ -19,34 +19,34 @@ import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
 function App() {
-  // pathname = the part of the URL after the domain, like "/about" or "/projects/dora"
+  // PATHNAME = THE PART OF THE URL AFTER THE DOMAIN, LIKE "/ABOUT" OR "/PROJECTS/DORA"
   const { pathname } = useLocation();
 
-  // am I on the projects list or on one of the project pages?
-  // if yes, I hide the faded background photo (see .site-projects in styles/base.css)
+  // AM I ON THE PROJECTS LIST OR ON ONE OF THE PROJECT PAGES?
+  // IF YES, I HIDE THE FADED BACKGROUND PHOTO (SEE .SITE-PROJECTS IN STYLES/BASE.CSS)
   const isProjectPage = pathname === "/projects" || pathname.startsWith("/projects/");
 
   return (
-    // the outer box of the whole site. on project pages it also gets the
-    // extra class "site-projects" so the css knows to hide the background photo
+    // THE OUTER BOX OF THE WHOLE SITE. ON PROJECT PAGES IT ALSO GETS THE
+    // EXTRA CLASS "SITE-PROJECTS" SO THE CSS KNOWS TO HIDE THE BACKGROUND PHOTO
     <div className={`site${isProjectPage ? " site-projects" : ""}`}>
-      {/* jumps back to the top of the page whenever I go to a new page */}
+      {/* JUMPS BACK TO THE TOP OF THE PAGE WHENEVER I GO TO A NEW PAGE */}
       <ScrollToTop />
       <Navbar />
 
-      {/* key={pathname} makes React redraw this box on every page change,
-          which replays the fade in animation (page-fade in styles/animations.css) */}
+      {/* KEY={PATHNAME} MAKES REACT REDRAW THIS BOX ON EVERY PAGE CHANGE,
+          WHICH REPLAYS THE FADE IN ANIMATION (PAGE-FADE IN STYLES/ANIMATIONS.CSS) */}
       <main key={pathname} className="page-fade">
-        {/* the list of pages: "if the URL is this, show that page" */}
+        {/* THE LIST OF PAGES: "IF THE URL IS THIS, SHOW THAT PAGE" */}
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
           <Route path="/projects" element={<Projects />} />
-          {/* :id is a placeholder, so /projects/dora, /projects/easypix etc. all use
-              the same ProjectDetail page, which then looks up the right project */}
+          {/* :ID IS A PLACEHOLDER, SO /PROJECTS/DORA, /PROJECTS/EASYPIX ETC. ALL USE
+              THE SAME PROJECTDETAIL PAGE, WHICH THEN LOOKS UP THE RIGHT PROJECT */}
           <Route path="/projects/:id" element={<ProjectDetail />} />
           <Route path="/contact" element={<Contact />} />
-          {/* * = anything else. if someone types a URL that doesn't exist they get the 404 page */}
+          {/* * = ANYTHING ELSE. IF SOMEONE TYPES A URL THAT DOESN'T EXIST THEY GET THE 404 PAGE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>

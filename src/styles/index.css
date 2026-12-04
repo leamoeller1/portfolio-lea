@@ -1,7 +1,7 @@
 /*
- * This file pulls in all my other css files, and main.tsx imports just this one.
- * The order matters! if two files style the same thing, the one further down wins,
- * that's why responsive.css (the phone and tablet fixes) comes last.
+ * THIS FILE PULLS IN ALL MY OTHER CSS FILES, AND MAIN.TSX IMPORTS JUST THIS ONE.
+ * THE ORDER MATTERS! IF TWO FILES STYLE THE SAME THING, THE ONE FURTHER DOWN WINS,
+ * THAT'S WHY RESPONSIVE.CSS (THE PHONE AND TABLET FIXES) COMES LAST.
  */
 @import "./global.css";
 @import "./base.css";

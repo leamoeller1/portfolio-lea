@@ -1,33 +1,33 @@
 <!doctype html>
 <!--
-  the only html page on the site. it's mostly empty, React fills in <div id="root"> with my code from src.
-  (single page app = browser loads this once, React swaps the content when you click around)
+  THE ONLY HTML PAGE ON THE SITE. IT'S MOSTLY EMPTY, REACT FILLS IN <DIV ID="ROOT"> WITH MY CODE FROM SRC.
+  (SINGLE PAGE APP = BROWSER LOADS THIS ONCE, REACT SWAPS THE CONTENT WHEN YOU CLICK AROUND)
 -->
 <html lang="en">
   <head>
-    <!-- use normal text encoding so special characters like é and — show up properly -->
+    <!-- USE NORMAL TEXT ENCODING SO SPECIAL CHARACTERS LIKE É AND — SHOW UP PROPERLY -->
     <meta charset="UTF-8" />
 
-    <!-- makes the site fit the screen on phones instead of showing a tiny zoomed out desktop version -->
+    <!-- MAKES THE SITE FIT THE SCREEN ON PHONES INSTEAD OF SHOWING A TINY ZOOMED OUT DESKTOP VERSION -->
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0"
     />
 
-    <!-- the short description Google and link previews can show -->
+    <!-- THE SHORT DESCRIPTION GOOGLE AND LINK PREVIEWS CAN SHOW -->
     <meta
       name="description"
       content="Lea Moeller — MSc Design portfolio"
     />
 
-    <!-- the text on the browser tab -->
+    <!-- THE TEXT ON THE BROWSER TAB -->
     <title>Lea Moeller | Portfolio</title>
 
-    <!-- Fonts from Google Fonts: Manrope (body text) and Cormorant Garamond (headings) -->
-    <!-- preconnect = connect to google early so fonts load faster -->
+    <!-- FONTS FROM GOOGLE FONTS: MANROPE (BODY TEXT) AND CORMORANT GARAMOND (HEADINGS) -->
+    <!-- PRECONNECT = CONNECT TO GOOGLE EARLY SO FONTS LOAD FASTER -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- this one actually loads the fonts. display=swap shows a normal font first and swaps when mine is ready -->
+    <!-- THIS ONE ACTUALLY LOADS THE FONTS. DISPLAY=SWAP SHOWS A NORMAL FONT FIRST AND SWAPS WHEN MINE IS READY -->
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap"
@@ -35,10 +35,10 @@
   </head>
 
   <body>
-    <!-- the empty box React puts my whole site into -->
+    <!-- THE EMPTY BOX REACT PUTS MY WHOLE SITE INTO -->
     <div id="root"></div>
 
-    <!-- this loads my code. main.tsx is where everything starts -->
+    <!-- THIS LOADS MY CODE. MAIN.TSX IS WHERE EVERYTHING STARTS -->
     <script
       type="module"
       src="/src/main.tsx"

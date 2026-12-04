@@ -1,88 +1,88 @@
 /**
- * types for my project data. they list what info a project needs and what's optional.
- * every project file in src/data/projects/ has to match the Project type at the bottom,
- * if I forget something or misspell a field TypeScript tells me
+ * TYPES FOR MY PROJECT DATA. THEY LIST WHAT INFO A PROJECT NEEDS AND WHAT'S OPTIONAL.
+ * EVERY PROJECT FILE IN SRC/DATA/PROJECTS/ HAS TO MATCH THE PROJECT TYPE AT THE BOTTOM,
+ * IF I FORGET SOMETHING OR MISSPELL A FIELD TYPESCRIPT TELLS ME
  *
- * Quick key: a ? after a name means it's optional.
- * string = text, boolean = true or false, string[] = a list of texts.
+ * QUICK KEY: A ? AFTER A NAME MEANS IT'S OPTIONAL.
+ * STRING = TEXT, BOOLEAN = TRUE OR FALSE, STRING[] = A LIST OF TEXTS.
  */
 
-/** One image. `src` is shown on the page; clicking opens `full` (if given) in the lightbox. */
+/** ONE IMAGE. `SRC` IS SHOWN ON THE PAGE; CLICKING OPENS `FULL` (IF GIVEN) IN THE LIGHTBOX. */
 export type Photo = {
-  src: string; // the image file shown on the page
-  full?: string; // optional bigger version for the lightbox
-  alt: string; // a description of the image for screen readers (and if the image fails to load)
-  caption: string; // the little text under the image
-  /** Spans the full width of the gallery grid */
+  src: string; // THE IMAGE FILE SHOWN ON THE PAGE
+  full?: string; // OPTIONAL BIGGER VERSION FOR THE LIGHTBOX
+  alt: string; // A DESCRIPTION OF THE IMAGE FOR SCREEN READERS (AND IF THE IMAGE FAILS TO LOAD)
+  caption: string; // THE LITTLE TEXT UNDER THE IMAGE
+  /** SPANS THE FULL WIDTH OF THE GALLERY GRID */
   wide?: boolean;
 };
 
-/** A downloadable document (PDF) shown as a button under the project description. */
+/** A DOWNLOADABLE DOCUMENT (PDF) SHOWN AS A BUTTON UNDER THE PROJECT DESCRIPTION. */
 export type ProjectDocument = {
-  title: string; // the text on the button
-  href: string; // the link to the PDF file
+  title: string; // THE TEXT ON THE BUTTON
+  href: string; // THE LINK TO THE PDF FILE
 };
 
-/** One section of a photo blog: a heading, one photo, then text about it. */
+/** ONE SECTION OF A PHOTO BLOG: A HEADING, ONE PHOTO, THEN TEXT ABOUT IT. */
 export type PhotoBlogEntry = {
   heading: string;
   photo: Photo;
-  paragraphs: string[]; // each item in the list becomes its own paragraph
+  paragraphs: string[]; // EACH ITEM IN THE LIST BECOMES ITS OWN PARAGRAPH
 };
 
-/** A numbered part of a project, e.g. "Part 1 · Group work". */
+/** A NUMBERED PART OF A PROJECT, E.G. "PART 1 · GROUP WORK". */
 export type ProjectPart = {
-  label: string; // the small text above the heading
+  label: string; // THE SMALL TEXT ABOVE THE HEADING
   heading: string;
-  status?: string; // optional pill like "Work in progress"
+  status?: string; // OPTIONAL PILL LIKE "WORK IN PROGRESS"
   paragraphs: string[];
   photos?: Photo[];
-  /** Shows a dashed "coming soon" box with this text, for content not added yet */
+  /** SHOWS A DASHED "COMING SOON" BOX WITH THIS TEXT, FOR CONTENT NOT ADDED YET */
   placeholder?: string;
 };
 
-/** A written blog about making a video, with behind-the-scenes photos. */
+/** A WRITTEN BLOG ABOUT MAKING A VIDEO, WITH BEHIND-THE-SCENES PHOTOS. */
 export type VideoBlog = {
   title: string;
   author: string;
   paragraphs: string[];
   behindTheScenes: {
     photos: Photo[];
-    paragraphs: string[]; // the text that goes under the photos
+    paragraphs: string[]; // THE TEXT THAT GOES UNDER THE PHOTOS
   };
 };
 
-/** Everything one project can have. */
+/** EVERYTHING ONE PROJECT CAN HAVE. */
 export type Project = {
-  /** Used in the URL: /projects/:id */
+  /** USED IN THE URL: /PROJECTS/:ID */
   id: string;
-  /** Display number, e.g. "01" */
+  /** DISPLAY NUMBER, E.G. "01" */
   number: string;
   title: string;
-  /** Shown as a tag next to the title, e.g. "Work in progress" */
+  /** SHOWN AS A TAG NEXT TO THE TITLE, E.G. "WORK IN PROGRESS" */
   status?: string;
-  /** Wide 2:1 banner shown in the home page's Featured Work section */
+  /** WIDE 2:1 BANNER SHOWN IN THE HOME PAGE'S FEATURED WORK SECTION */
   banner: string;
-  /** One line shown on the Projects list */
+  /** ONE LINE SHOWN ON THE PROJECTS LIST */
   shortDescription: string;
-  /** "About the project" paragraph on the project page */
+  /** "ABOUT THE PROJECT" PARAGRAPH ON THE PROJECT PAGE */
   description: string;
-  technologies: string[]; // the tools I used, shown as little tags
+  technologies: string[]; // THE TOOLS I USED, SHOWN AS LITTLE TAGS
   documents?: ProjectDocument[];
 
-  // Optional content blocks. A project uses whichever ones it needs,
-  // and the project page (pages/ProjectDetail.tsx) only shows the ones that are filled in.
-  /** Video shown at the top of the page */
+  // OPTIONAL CONTENT BLOCKS. A PROJECT USES WHICHEVER ONES IT NEEDS,
+  // AND THE PROJECT PAGE (PAGES/PROJECTDETAIL.TSX) ONLY SHOWS THE ONES THAT ARE FILLED IN.
+  /** VIDEO SHOWN AT THE TOP OF THE PAGE */
   video?: string;
-  /** Grid of photos at the top of the page */
+  /** GRID OF PHOTOS AT THE TOP OF THE PAGE */
   gallery?: Photo[];
-  /** Blog entry with one section per photo, below the description */
+  /** BLOG ENTRY WITH ONE SECTION PER PHOTO, BELOW THE DESCRIPTION */
   photoBlog?: {
     entries: PhotoBlogEntry[];
-    outro?: string[]; // optional closing paragraphs at the very end
+    outro?: string[]; // OPTIONAL CLOSING PARAGRAPHS AT THE VERY END
   };
-  /** Numbered parts below the description */
+  /** NUMBERED PARTS BELOW THE DESCRIPTION */
   parts?: ProjectPart[];
-  /** Video blog below the description */
+  /** VIDEO BLOG BELOW THE DESCRIPTION */
   videoBlog?: VideoBlog;
 };

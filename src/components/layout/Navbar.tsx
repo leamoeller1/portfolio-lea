@@ -1,8 +1,8 @@
 /**
- * The navbar at the top of every page: my name on the left, the page links on the right.
+ * THE NAVBAR AT THE TOP OF EVERY PAGE: MY NAME ON THE LEFT, THE PAGE LINKS ON THE RIGHT.
  */
-// Link and NavLink are like normal <a> links, but they change the page
-// without reloading the whole site (so it feels quick)
+// LINK AND NAVLINK ARE LIKE NORMAL <A> LINKS, BUT THEY CHANGE THE PAGE
+// WITHOUT RELOADING THE WHOLE SITE (SO IT FEELS QUICK)
 import { Link, NavLink } from "react-router-dom";
 import { site } from "../../data/site";
 
@@ -11,15 +11,15 @@ function Navbar() {
     <header className="navbar">
       <div className="nav-container">
 
-        {/* my name, which also takes you back to the home page */}
+        {/* MY NAME, WHICH ALSO TAKES YOU BACK TO THE HOME PAGE */}
         <Link to="/" className="nav-logo">
           {site.name}
         </Link>
 
-        {/* NavLink knows which page you're on and adds aria-current="page" to that link,
-            and my css (navbar.css) uses that to underline it.
-            "end" on Home means it only counts as active on exactly "/",
-            otherwise it would be underlined on every page since every URL starts with / */}
+        {/* NAVLINK KNOWS WHICH PAGE YOU'RE ON AND ADDS ARIA-CURRENT="PAGE" TO THAT LINK,
+            AND MY CSS (NAVBAR.CSS) USES THAT TO UNDERLINE IT.
+            "END" ON HOME MEANS IT ONLY COUNTS AS ACTIVE ON EXACTLY "/",
+            OTHERWISE IT WOULD BE UNDERLINED ON EVERY PAGE SINCE EVERY URL STARTS WITH / */}
         <nav className="nav-links" aria-label="Main">
           <NavLink to="/" end>Home</NavLink>
           <NavLink to="/about">About</NavLink>

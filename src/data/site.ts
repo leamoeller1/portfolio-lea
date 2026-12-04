@@ -1,6 +1,6 @@
 /**
- * My contact details. The footer and the Contact page both read them from here,
- * so if my email or LinkedIn ever changes I only need to change it in this one place.
+ * MY CONTACT DETAILS. THE FOOTER AND THE CONTACT PAGE BOTH READ THEM FROM HERE,
+ * SO IF MY EMAIL OR LINKEDIN EVER CHANGES I ONLY NEED TO CHANGE IT IN THIS ONE PLACE.
  */
 export const site = {
   name: "Lea Moeller",

@@ -1,15 +1,15 @@
 /*
- * The About page (pages/About.tsx).
+ * THE ABOUT PAGE (PAGES/ABOUT.TSX).
  */
 
 /* =====================================================
-   background
+   BACKGROUND
 ===================================================== */
 
-/* Faded, extra-saturated photo behind the About text */
-/* a white see through layer (the gradient) on top of my photo so the text stays readable.
-   background-size: cover = the photo fills the whole page, cropping the edges if needed.
-   saturate(2.5) makes the colours of the photo stronger */
+/* FADED, EXTRA-SATURATED PHOTO BEHIND THE ABOUT TEXT */
+/* A WHITE SEE THROUGH LAYER (THE GRADIENT) ON TOP OF MY PHOTO SO THE TEXT STAYS READABLE.
+   BACKGROUND-SIZE: COVER = THE PHOTO FILLS THE WHOLE PAGE, CROPPING THE EDGES IF NEEDED.
+   SATURATE(2.5) MAKES THE COLOURS OF THE PHOTO STRONGER */
 .about-page {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.75)),
@@ -22,15 +22,15 @@
 
 
 /* =====================================================
-   about
+   ABOUT
 ===================================================== */
 
-/* space above my intro paragraphs */
+/* SPACE ABOVE MY INTRO PARAGRAPHS */
 .about-text {
   margin-top: 60px;
 }
 
-/* my intro paragraphs: a bit bigger than normal text with lots of line spacing so it's easy to read */
+/* MY INTRO PARAGRAPHS: A BIT BIGGER THAN NORMAL TEXT WITH LOTS OF LINE SPACING SO IT'S EASY TO READ */
 .about-text p {
   max-width: 750px;
   margin-bottom: 28px;
@@ -40,19 +40,19 @@
   line-height: 1.9;
 }
 
-/* space above the areas of interest */
+/* SPACE ABOVE THE AREAS OF INTEREST */
 .skills-section {
   margin-top: 90px;
 }
 
-/* the interest pills sit in a row and wrap onto a new line when there's no more space */
+/* THE INTEREST PILLS SIT IN A ROW AND WRAP ONTO A NEW LINE WHEN THERE'S NO MORE SPACE */
 .skills {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
-/* the pills themselves. this also styles the project tags on the project pages (.detail-tags) */
+/* THE PILLS THEMSELVES. THIS ALSO STYLES THE PROJECT TAGS ON THE PROJECT PAGES (.DETAIL-TAGS) */
 .skills span,
 .detail-tags span {
   padding: 9px 14px;
@@ -65,7 +65,7 @@
   font-weight: 600;
 }
 
-/* they go purple on hover */
+/* THEY GO PURPLE ON HOVER */
 .skills span:hover,
 .detail-tags span:hover {
   border-color: var(--accent);
@@ -75,37 +75,37 @@
 
 
 /* =====================================================
-   experience
+   EXPERIENCE
 ===================================================== */
 
-/* space above the experience section */
+/* SPACE ABOVE THE EXPERIENCE SECTION */
 .experience-section {
   margin-top: 90px;
 }
 
-/* keeps the experience list from getting too wide */
+/* KEEPS THE EXPERIENCE LIST FROM GETTING TOO WIDE */
 .experience-list {
   max-width: 750px;
 }
 
-/* each job gets a thin line on top */
+/* EACH JOB GETS A THIN LINE ON TOP */
 .experience-item {
   padding: 26px 0;
   border-top: 1px solid #cccccc;
 }
 
-/* and the last one also gets a line at the bottom to close the list */
+/* AND THE LAST ONE ALSO GETS A LINE AT THE BOTTOM TO CLOSE THE LIST */
 .experience-item:last-child {
   border-bottom: 1px solid #cccccc;
 }
 
-/* the job title */
+/* THE JOB TITLE */
 .experience-item h3 {
   margin-bottom: 6px;
   font-size: 1.7rem;
 }
 
-/* the small purple line with where and when */
+/* THE SMALL PURPLE LINE WITH WHERE AND WHEN */
 .experience-item .experience-meta {
   margin-bottom: 12px;
   color: var(--accent);
@@ -114,7 +114,7 @@
   letter-spacing: 0.05em;
 }
 
-/* the description text */
+/* THE DESCRIPTION TEXT */
 .experience-item p {
   margin-bottom: 0;
   color: #444444;
@@ -122,7 +122,7 @@
   line-height: 1.8;
 }
 
-/* space above the download resume button */
+/* SPACE ABOVE THE DOWNLOAD RESUME BUTTON */
 .resume-button {
   margin-top: 40px;
 }

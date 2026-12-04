@@ -1,46 +1,46 @@
 /**
- * Project 03: my Photography Series, shown as a blog entry with one section per photo.
- * This file is only the content. The layout comes from pages/ProjectDetail.tsx
- * and components/project/PhotoBlog.tsx.
+ * PROJECT 03: MY PHOTOGRAPHY SERIES, SHOWN AS A BLOG ENTRY WITH ONE SECTION PER PHOTO.
+ * THIS FILE IS ONLY THE CONTENT. THE LAYOUT COMES FROM PAGES/PROJECTDETAIL.TSX
+ * AND COMPONENTS/PROJECT/PHOTOBLOG.TSX.
  */
-// importing a file with ?url at the end gives me back the link to that file
-// (Vite copies the file into the finished site and handles the /portfolio-lea/ bit for me).
-// all my images, videos and PDFs for this project live in src/assets/projects/photography/
+// IMPORTING A FILE WITH ?URL AT THE END GIVES ME BACK THE LINK TO THAT FILE
+// (VITE COPIES THE FILE INTO THE FINISHED SITE AND HANDLES THE /PORTFOLIO-LEA/ BIT FOR ME).
+// ALL MY IMAGES, VIDEOS AND PDFS FOR THIS PROJECT LIVE IN SRC/ASSETS/PROJECTS/PHOTOGRAPHY/
 import banner from "../../assets/projects/photography/banner.webp?url";
 import photographySeries from "../../assets/projects/photography/photography-series.pdf?url";
 import headshot from "../../assets/projects/photography/headshot.jpg?url";
-// "thumb" = a smaller version that loads fast on the page, the big one opens in the lightbox
+// "THUMB" = A SMALLER VERSION THAT LOADS FAST ON THE PAGE, THE BIG ONE OPENS IN THE LIGHTBOX
 import aestheticThumb from "../../assets/projects/photography/aesthetic-thumb.jpg?url";
 import aesthetic from "../../assets/projects/photography/aesthetic.jpg?url";
 import reading from "../../assets/projects/photography/reading.jpg?url";
 
-// the Project type from types/project.ts, makes sure I don't forget anything
+// THE PROJECT TYPE FROM TYPES/PROJECT.TS, MAKES SURE I DON'T FORGET ANYTHING
 import type { Project } from "../../types/project";
 
-// "export" means other files can use this. it gets imported in data/projects/index.ts
+// "EXPORT" MEANS OTHER FILES CAN USE THIS. IT GETS IMPORTED IN DATA/PROJECTS/INDEX.TS
 export const photography: Project = {
-  // id = what goes in the URL, so this project lives at /projects/3
+  // ID = WHAT GOES IN THE URL, SO THIS PROJECT LIVES AT /PROJECTS/3
   id: "3",
-  // the big number shown on the site
+  // THE BIG NUMBER SHOWN ON THE SITE
   number: "03",
   title: "Photography Series",
-  // the wide picture used on the home page (Featured Work)
+  // THE WIDE PICTURE USED ON THE HOME PAGE (FEATURED WORK)
   banner,
-  // the one liner on the Projects list
+  // THE ONE LINER ON THE PROJECTS LIST
   shortDescription: "Three final images exploring portraiture, visual atmosphere, and the personal meaning of reading.",
-  // the "About the project" paragraph on the project page
+  // THE "ABOUT THE PROJECT" PARAGRAPH ON THE PROJECT PAGE
   description: "This photography assignment brings together three final images: an approachable professional headshot, a church tower framed by trees and textured sky, and a bookshelf that represents a personal love of reading. The accompanying essay reflects on how composition, available light, aperture, shutter speed, and ISO shape each image, then explains the crops and tonal and colour edits used to guide attention while keeping the photographs natural and recognizable.",
-  // the little tags for the skills and tools I used
+  // THE LITTLE TAGS FOR THE SKILLS AND TOOLS I USED
   technologies: ["Photography", "Portraiture", "Visual composition", "Image editing"],
-  // the PDF download buttons under the description
+  // THE PDF DOWNLOAD BUTTONS UNDER THE DESCRIPTION
   documents: [
     { title: "Photography series essay (PDF)", href: photographySeries },
   ],
-  // my own text, copied word for word from my Photographic Series essay.
-  // each entry = one heading + one photo + the paragraphs about it
+  // MY OWN TEXT, COPIED WORD FOR WORD FROM MY PHOTOGRAPHIC SERIES ESSAY.
+  // EACH ENTRY = ONE HEADING + ONE PHOTO + THE PARAGRAPHS ABOUT IT
   photoBlog: {
     entries: [
-      // to do: add the full-sized edited image and set `full` on this photo
+      // TO DO: ADD THE FULL-SIZED EDITED IMAGE AND SET `FULL` ON THIS PHOTO
       {
         heading: "1. Professional headshot",
         photo: {
@@ -58,7 +58,7 @@ export const photography: Project = {
         heading: "2. Aesthetic shot",
         photo: {
           src: aestheticThumb,
-          // the big version that opens when you click
+          // THE BIG VERSION THAT OPENS WHEN YOU CLICK
           full: aesthetic,
           alt: "Church tower framed by leafy trees beneath a textured blue sky",
           caption: "Aesthetic photograph",
@@ -70,7 +70,7 @@ export const photography: Project = {
           "I increased Saturation to +12 and Vibrance to +3 to strengthen the blue and green colors. Warmth +8 and Tint +6 adjusted the overall color balance. Definition +12 emphasized the textures of the clouds, stone and foliage, while Vignette +16 slightly darkened the edges to draw attention towards the center. These edits made the photograph more striking while preserving the original scene. No composite was created.",
         ],
       },
-      // to do: add the full-sized edited image and set `full` on this photo
+      // TO DO: ADD THE FULL-SIZED EDITED IMAGE AND SET `FULL` ON THIS PHOTO
       {
         heading: "3. Passion",
         photo: {
@@ -87,7 +87,7 @@ export const photography: Project = {
         ],
       },
     ],
-    // the closing paragraph at the very end of the blog
+    // THE CLOSING PARAGRAPH AT THE VERY END OF THE BLOG
     outro: [
       "For delivery, I kept separate pre-edit and post-edit versions and created a thumbnail of each edited photograph below 500 KB. The Image Editing Theory slides explain how JPEG compression reduces file size. Smaller thumbnails are useful for the portfolio because they load more quickly, while visitors can open the larger versions to see more detail.",
     ],

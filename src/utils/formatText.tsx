@@ -1,13 +1,13 @@
 /**
- * Turns *text between asterisks* into italics.
- * I use it for titles inside my blog text, like "We went with *The Trip*",
- * so I can write plain text in the data files and still get italics on the page.
+ * TURNS *TEXT BETWEEN ASTERISKS* INTO ITALICS.
+ * I USE IT FOR TITLES INSIDE MY BLOG TEXT, LIKE "WE WENT WITH *THE TRIP*",
+ * SO I CAN WRITE PLAIN TEXT IN THE DATA FILES AND STILL GET ITALICS ON THE PAGE.
  */
 export function withItalics(text: string) {
-  // split cuts the text up at every *...* bit. because of the ( ) in the pattern,
-  // the words that were between the stars are kept in the list too, and they always
-  // end up in the odd spots (1, 3, 5...). so: odd spot = make it italic (<em>), even spot = leave it normal.
-  // "We went with *The Trip* yay" -> ["We went with ", "The Trip", " yay"]
+  // SPLIT CUTS THE TEXT UP AT EVERY *...* BIT. BECAUSE OF THE ( ) IN THE PATTERN,
+  // THE WORDS THAT WERE BETWEEN THE STARS ARE KEPT IN THE LIST TOO, AND THEY ALWAYS
+  // END UP IN THE ODD SPOTS (1, 3, 5...). SO: ODD SPOT = MAKE IT ITALIC (<EM>), EVEN SPOT = LEAVE IT NORMAL.
+  // "WE WENT WITH *THE TRIP* YAY" -> ["WE WENT WITH ", "THE TRIP", " YAY"]
   return text.split(/\*([^*]+)\*/).map((part, index) =>
     index % 2 === 1 ? <em key={index}>{part}</em> : part
   );

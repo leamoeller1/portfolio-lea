@@ -1,26 +1,26 @@
 /**
- * This is where my whole site starts!
- * index.html loads this file, and this file puts my React app
- * into the empty <div id="root"> box in index.html.
+ * THIS IS WHERE MY WHOLE SITE STARTS!
+ * INDEX.HTML LOADS THIS FILE, AND THIS FILE PUTS MY REACT APP
+ * INTO THE EMPTY <DIV ID="ROOT"> BOX IN INDEX.HTML.
  */
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-// BrowserRouter is what lets the site have different pages (/about, /projects...)
-// without actually loading new html files
+// BROWSERROUTER IS WHAT LETS THE SITE HAVE DIFFERENT PAGES (/ABOUT, /PROJECTS...)
+// WITHOUT ACTUALLY LOADING NEW HTML FILES
 import { BrowserRouter } from "react-router-dom";
-// all my styling. index.css pulls in every other css file
+// ALL MY STYLING. INDEX.CSS PULLS IN EVERY OTHER CSS FILE
 import "./styles/index.css";
-// App is the main layout with all the pages (see App.tsx)
+// APP IS THE MAIN LAYOUT WITH ALL THE PAGES (SEE APP.TSX)
 import App from "./App";
 
-// find the root box in index.html (the ! means "trust me, it's there")
-// and draw the app inside it
+// FIND THE ROOT BOX IN INDEX.HTML (THE ! MEANS "TRUST ME, IT'S THERE")
+// AND DRAW THE APP INSIDE IT
 createRoot(document.getElementById("root")!).render(
-  // StrictMode only does something while I'm working locally:
-  // it double checks my components and warns me about problems. visitors never see it
+  // STRICTMODE ONLY DOES SOMETHING WHILE I'M WORKING LOCALLY:
+  // IT DOUBLE CHECKS MY COMPONENTS AND WARNS ME ABOUT PROBLEMS. VISITORS NEVER SEE IT
   <StrictMode>
-    {/* basename makes the page links work under /portfolio-lea/ on GitHub Pages.
-        BASE_URL comes from the "base" setting in vite.config.ts */}
+    {/* BASENAME MAKES THE PAGE LINKS WORK UNDER /PORTFOLIO-LEA/ ON GITHUB PAGES.
+        BASE_URL COMES FROM THE "BASE" SETTING IN VITE.CONFIG.TS */}
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <App />
     </BrowserRouter>

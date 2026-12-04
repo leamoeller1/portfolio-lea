@@ -1,26 +1,26 @@
 /**
- * My Contact page: a big photo banner with a "say hi" message on top,
- * then my email and LinkedIn links underneath.
+ * MY CONTACT PAGE: A BIG PHOTO BANNER WITH A "SAY HI" MESSAGE ON TOP,
+ * THEN MY EMAIL AND LINKEDIN LINKS UNDERNEATH.
  */
 import contactImage from "../assets/site/contact.jpg";
-// my email and LinkedIn come from data/site.ts (same place the footer gets them)
+// MY EMAIL AND LINKEDIN COME FROM DATA/SITE.TS (SAME PLACE THE FOOTER GETS THEM)
 import { site } from "../data/site";
 
 function Contact() {
   return (
     <section className="contact-page">
-      {/* the photo banner */}
+      {/* THE PHOTO BANNER */}
       <div className="contact-banner">
         <img
           className="contact-banner-image"
           src={contactImage}
           alt="Lea in a phone booth on a city street"
         />
-        {/* a dark see through layer over the photo so the white text on top is easy to read.
-            aria-hidden because it's only decoration */}
+        {/* A DARK SEE THROUGH LAYER OVER THE PHOTO SO THE WHITE TEXT ON TOP IS EASY TO READ.
+            ARIA-HIDDEN BECAUSE IT'S ONLY DECORATION */}
         <div className="contact-banner-shade" aria-hidden="true" />
 
-        {/* the text that sits on top of the photo */}
+        {/* THE TEXT THAT SITS ON TOP OF THE PHOTO */}
         <div className="container contact-banner-content">
           <div className="contact-banner-copy">
             <p className="eyebrow">GET IN TOUCH</p>
@@ -37,12 +37,12 @@ function Contact() {
         </div>
       </div>
 
-      {/* the two contact links under the banner */}
+      {/* THE TWO CONTACT LINKS UNDER THE BANNER */}
       <div className="container contact-details">
         <div className="contact-item">
           <p className="eyebrow">EMAIL</p>
 
-          {/* mailto: opens the visitor's email app with my address filled in */}
+          {/* MAILTO: OPENS THE VISITOR'S EMAIL APP WITH MY ADDRESS FILLED IN */}
           <a href={`mailto:${site.email}`}>
             {site.email}
           </a>
@@ -51,7 +51,7 @@ function Contact() {
         <div className="contact-item">
           <p className="eyebrow">LINKEDIN</p>
 
-          {/* opens LinkedIn in a new tab */}
+          {/* OPENS LINKEDIN IN A NEW TAB */}
           <a href={site.linkedin} target="_blank" rel="noreferrer">
             LinkedIn →
           </a>

@@ -1,21 +1,21 @@
 /*
- * The home page (pages/Home.tsx): the big banner at the top, the welcome intro,
- * and the stacked Featured Projects banners.
+ * THE HOME PAGE (PAGES/HOME.TSX): THE BIG BANNER AT THE TOP, THE WELCOME INTRO,
+ * AND THE STACKED FEATURED PROJECTS BANNERS.
  */
 
 /* =====================================================
-   hero / home
+   HERO / HOME
 ===================================================== */
 
-/* stacks the home page sections on top of each other with a 24px gap */
+/* STACKS THE HOME PAGE SECTIONS ON TOP OF EACH OTHER WITH A 24PX GAP */
 .home {
   display: flex;
   flex-direction: column;
   gap: 24px;
 }
 
-/* the hero banner box. position: relative so the invisible links can be placed on top of it.
-   line-height: 0 removes a tiny gap under the image */
+/* THE HERO BANNER BOX. POSITION: RELATIVE SO THE INVISIBLE LINKS CAN BE PLACED ON TOP OF IT.
+   LINE-HEIGHT: 0 REMOVES A TINY GAP UNDER THE IMAGE */
 .home-banner {
   position: relative;
   width: 100%;
@@ -24,16 +24,16 @@
   line-height: 0;
 }
 
-/* the banner image always fills the full width and keeps its shape */
+/* THE BANNER IMAGE ALWAYS FILLS THE FULL WIDTH AND KEEPS ITS SHAPE */
 .home-banner > img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-/* the two invisible links on top of the buttons drawn in the banner image.
-   I used percentages so they stay on top of the drawn buttons no matter how wide the screen is
-   (74.9% down from the top, 7.2% of the banner tall) */
+/* THE TWO INVISIBLE LINKS ON TOP OF THE BUTTONS DRAWN IN THE BANNER IMAGE.
+   I USED PERCENTAGES SO THEY STAY ON TOP OF THE DRAWN BUTTONS NO MATTER HOW WIDE THE SCREEN IS
+   (74.9% DOWN FROM THE TOP, 7.2% OF THE BANNER TALL) */
 .home-banner-action {
   position: absolute;
   top: 74.9%;
@@ -41,44 +41,44 @@
   display: block;
 }
 
-/* sits over "View My Work" */
+/* SITS OVER "VIEW MY WORK" */
 .home-banner-work {
   left: 5.3%;
   width: 12.1%;
 }
 
-/* sits over "Get In Touch" */
+/* SITS OVER "GET IN TOUCH" */
 .home-banner-contact {
   left: 18.7%;
   width: 11.1%;
 }
 
-/* slightly rounded corners and a smooth hover */
+/* SLIGHTLY ROUNDED CORNERS AND A SMOOTH HOVER */
 .home-banner-action {
   border-radius: 2px;
   transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-/* on hover: a light see through layer, a shadow and a lilac ring, so it looks like the drawn button lifts up */
+/* ON HOVER: A LIGHT SEE THROUGH LAYER, A SHADOW AND A LILAC RING, SO IT LOOKS LIKE THE DRAWN BUTTON LIFTS UP */
 .home-banner-action:hover {
   background: rgba(255, 255, 255, 0.12);
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45), 0 0 0 2px rgba(216, 198, 232, 0.7);
   transform: translateY(-2px);
 }
 
-/* back down while clicking */
+/* BACK DOWN WHILE CLICKING */
 .home-banner-action:active {
   transform: translateY(0);
 }
 
-/* white outline for keyboard users, since purple wouldn't show up on the dark banner */
+/* WHITE OUTLINE FOR KEYBOARD USERS, SINCE PURPLE WOULDN'T SHOW UP ON THE DARK BANNER */
 .home-banner-action:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 3px;
 }
 
-/* on phones the drawn buttons get really small, so the links get a minimum size of 44px
-   (the smallest size that's comfortable to tap with a finger) */
+/* ON PHONES THE DRAWN BUTTONS GET REALLY SMALL, SO THE LINKS GET A MINIMUM SIZE OF 44PX
+   (THE SMALLEST SIZE THAT'S COMFORTABLE TO TAP WITH A FINGER) */
 @media (max-width: 600px) {
   .home-banner-action {
     top: 73%;
@@ -98,16 +98,16 @@
 
 
 /* =====================================================
-   intro
+   INTRO
 ===================================================== */
 
-/* the welcome section: black background, white text */
+/* THE WELCOME SECTION: BLACK BACKGROUND, WHITE TEXT */
 .intro {
   background: #111111;
   color: #ffffff;
 }
 
-/* two columns side by side (1fr 1fr = equal halves). on tablets it turns into one column, see responsive.css */
+/* TWO COLUMNS SIDE BY SIDE (1FR 1FR = EQUAL HALVES). ON TABLETS IT TURNS INTO ONE COLUMN, SEE RESPONSIVE.CSS */
 .intro-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -115,7 +115,7 @@
   align-items: start;
 }
 
-/* the "A Work In Progress" heading */
+/* THE "A WORK IN PROGRESS" HEADING */
 .intro h2 {
   max-width: 600px;
 
@@ -123,13 +123,13 @@
   letter-spacing: -0.04em;
 }
 
-/* the second line of the heading goes on its own line (display: block) */
+/* THE SECOND LINE OF THE HEADING GOES ON ITS OWN LINE (DISPLAY: BLOCK) */
 .intro h2 span {
   display: block;
   color: #888888;
 }
 
-/* the paragraph in the right column (> div:last-child = the last box in the grid) */
+/* THE PARAGRAPH IN THE RIGHT COLUMN (> DIV:LAST-CHILD = THE LAST BOX IN THE GRID) */
 .intro-grid > div:last-child p {
   max-width: 520px;
 
@@ -138,12 +138,12 @@
   line-height: 1.8;
 }
 
-/* the "More about me" link in lilac so it shows up on black */
+/* THE "MORE ABOUT ME" LINK IN LILAC SO IT SHOWS UP ON BLACK */
 .intro .text-link {
   color: var(--accent-light);
 }
 
-/* the "welcome" label and the second heading line in lilac too */
+/* THE "WELCOME" LABEL AND THE SECOND HEADING LINE IN LILAC TOO */
 .intro .eyebrow,
 .intro h2 span {
   color: var(--accent-light);
@@ -151,15 +151,15 @@
 
 
 /* =====================================================
-   section headings
+   SECTION HEADINGS
 ===================================================== */
 
-/* space under section headings like "Featured Projects" */
+/* SPACE UNDER SECTION HEADINGS LIKE "FEATURED PROJECTS" */
 .section-heading {
   margin-bottom: 50px;
 }
 
-/* size of those headings, grows with the screen */
+/* SIZE OF THOSE HEADINGS, GROWS WITH THE SCREEN */
 .section-heading h2 {
   font-size: clamp(2.3rem, 4vw, 3.8rem);
   letter-spacing: -0.04em;
@@ -167,15 +167,15 @@
 
 
 /* =====================================================
-   featured projects section
+   FEATURED PROJECTS SECTION
 ===================================================== */
 
-/* light grey background for the featured projects section */
+/* LIGHT GREY BACKGROUND FOR THE FEATURED PROJECTS SECTION */
 .featured {
   background: #f5f5f5;
 }
 
-/* puts the "View All Projects" button in the middle */
+/* PUTS THE "VIEW ALL PROJECTS" BUTTON IN THE MIDDLE */
 .center-button {
   display: flex;
   justify-content: center;
@@ -184,18 +184,18 @@
 
 
 /* =====================================================
-   featured project banners
+   FEATURED PROJECT BANNERS
 ===================================================== */
 
-/* stacks the project banners on top of each other */
+/* STACKS THE PROJECT BANNERS ON TOP OF EACH OTHER */
 .featured-banners {
   display: flex;
   flex-direction: column;
   gap: 28px;
 }
 
-/* each banner link. aspect-ratio 2 / 1 = always twice as wide as it's tall.
-   overflow: hidden cuts off the image when it zooms in on hover */
+/* EACH BANNER LINK. ASPECT-RATIO 2 / 1 = ALWAYS TWICE AS WIDE AS IT'S TALL.
+   OVERFLOW: HIDDEN CUTS OFF THE IMAGE WHEN IT ZOOMS IN ON HOVER */
 .featured-banner {
   position: relative;
   display: block;
@@ -206,7 +206,7 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* the banner image fills the whole box. object-fit: cover = fill it, crop the edges if needed */
+/* THE BANNER IMAGE FILLS THE WHOLE BOX. OBJECT-FIT: COVER = FILL IT, CROP THE EDGES IF NEEDED */
 .featured-banner img {
   width: 100%;
   height: 100%;
@@ -214,19 +214,19 @@
   transition: transform 0.6s ease, filter 0.3s ease;
 }
 
-/* on hover the whole banner lifts up and gets a bigger shadow */
+/* ON HOVER THE WHOLE BANNER LIFTS UP AND GETS A BIGGER SHADOW */
 .featured-banner:hover {
   transform: translateY(-4px);
   box-shadow: 0 18px 40px rgba(17, 17, 17, 0.22);
 }
 
-/* and the image zooms in a little and gets slightly darker */
+/* AND THE IMAGE ZOOMS IN A LITTLE AND GETS SLIGHTLY DARKER */
 .featured-banner:hover img {
   transform: scale(1.03);
   filter: brightness(0.88);
 }
 
-/* the purple "View project →" label in the bottom right. it's invisible (opacity 0) until you hover */
+/* THE PURPLE "VIEW PROJECT →" LABEL IN THE BOTTOM RIGHT. IT'S INVISIBLE (OPACITY 0) UNTIL YOU HOVER */
 .featured-banner-cta {
   position: absolute;
   right: 20px;
@@ -241,14 +241,14 @@
   transition: opacity 0.3s ease, transform 0.3s ease;
 }
 
-/* show the label on hover, or when you tab to the banner with the keyboard */
+/* SHOW THE LABEL ON HOVER, OR WHEN YOU TAB TO THE BANNER WITH THE KEYBOARD */
 .featured-banner:hover .featured-banner-cta,
 .featured-banner:focus-visible .featured-banner-cta {
   opacity: 1;
   transform: translateY(0);
 }
 
-/* Touch screens can't hover, so always show the label there */
+/* TOUCH SCREENS CAN'T HOVER, SO ALWAYS SHOW THE LABEL THERE */
 @media (hover: none) {
   .featured-banner-cta {
     opacity: 1;
