@@ -1,28 +1,46 @@
-/** Project 03: Photography Series, shown as a blog entry (one section per photo). */
+/**
+ * Project 03: my Photography Series, shown as a blog entry with one section per photo.
+ * This file is only the content. The layout comes from pages/ProjectDetail.tsx
+ * and components/project/PhotoBlog.tsx.
+ */
+// importing a file with ?url at the end gives me back the link to that file
+// (Vite copies the file into the finished site and handles the /portfolio-lea/ bit for me).
+// all my images, videos and PDFs for this project live in src/assets/projects/photography/
 import banner from "../../assets/projects/photography/banner.webp?url";
 import photographySeries from "../../assets/projects/photography/photography-series.pdf?url";
 import headshot from "../../assets/projects/photography/headshot.jpg?url";
+// "thumb" = a smaller version that loads fast on the page, the big one opens in the lightbox
 import aestheticThumb from "../../assets/projects/photography/aesthetic-thumb.jpg?url";
 import aesthetic from "../../assets/projects/photography/aesthetic.jpg?url";
 import reading from "../../assets/projects/photography/reading.jpg?url";
 
+// the Project template from types/project.ts. it makes sure I don't forget anything
 import type { Project } from "../../types/project";
 
+// "export" means other files can use this. it gets imported in data/projects/index.ts
 export const photography: Project = {
+  // id = what goes in the URL, so this project lives at /projects/3
   id: "3",
+  // the big number shown on the site
   number: "03",
   title: "Photography Series",
+  // the wide picture used on the home page (Featured Work)
   banner,
+  // the one liner on the Projects list
   shortDescription: "Three final images exploring portraiture, visual atmosphere, and the personal meaning of reading.",
+  // the "About the project" paragraph on the project page
   description: "This photography assignment brings together three final images: an approachable professional headshot, a church tower framed by trees and textured sky, and a bookshelf that represents a personal love of reading. The accompanying essay reflects on how composition, available light, aperture, shutter speed, and ISO shape each image, then explains the crops and tonal and colour edits used to guide attention while keeping the photographs natural and recognizable.",
+  // the little tags for the skills and tools I used
   technologies: ["Photography", "Portraiture", "Visual composition", "Image editing"],
+  // the PDF download buttons under the description
   documents: [
     { title: "Photography series essay (PDF)", href: photographySeries },
   ],
-  // Lea's own text, copied word for word from her Photographic Series essay.
+  // my own text, copied word for word from my Photographic Series essay.
+  // each entry = one heading + one photo + the paragraphs about it
   photoBlog: {
     entries: [
-      // TODO: add the full-sized edited image and set `full` on this photo
+      // to do: add the full-sized edited image and set `full` on this photo
       {
         heading: "1. Professional headshot",
         photo: {
@@ -40,6 +58,7 @@ export const photography: Project = {
         heading: "2. Aesthetic shot",
         photo: {
           src: aestheticThumb,
+          // the big version that opens when you click
           full: aesthetic,
           alt: "Church tower framed by leafy trees beneath a textured blue sky",
           caption: "Aesthetic photograph",
@@ -51,7 +70,7 @@ export const photography: Project = {
           "I increased Saturation to +12 and Vibrance to +3 to strengthen the blue and green colors. Warmth +8 and Tint +6 adjusted the overall color balance. Definition +12 emphasized the textures of the clouds, stone and foliage, while Vignette +16 slightly darkened the edges to draw attention towards the center. These edits made the photograph more striking while preserving the original scene. No composite was created.",
         ],
       },
-      // TODO: add the full-sized edited image and set `full` on this photo
+      // to do: add the full-sized edited image and set `full` on this photo
       {
         heading: "3. Passion",
         photo: {
@@ -68,6 +87,7 @@ export const photography: Project = {
         ],
       },
     ],
+    // the closing paragraph at the very end of the blog
     outro: [
       "For delivery, I kept separate pre-edit and post-edit versions and created a thumbnail of each edited photograph below 500 KB. The Image Editing Theory slides explain how JPEG compression reduces file size. Smaller thumbnails are useful for the portfolio because they load more quickly, while visitors can open the larger versions to see more detail.",
     ],

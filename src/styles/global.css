@@ -1,21 +1,32 @@
-/* Global defaults: colour variables, CSS reset, body font. Fonts are loaded in index.html. */
+/*
+ * Global defaults for the whole site: my colour variables, a little css "reset" and the body font.
+ * The fonts themselves are loaded in index.html.
+ */
 
+/* my colours, saved as variables so I can reuse them everywhere with var(--accent).
+   if I change a colour here it changes on the whole site.
+   accent = my main purple, accent-hover = darker purple for hover, accent-light = soft lilac for dark backgrounds */
 :root {
   --accent: #4b2e65;
   --accent-hover: #382147;
   --accent-light: #c7b4da;
 }
 
+/* the reset: browsers add their own random spacing to things, this removes it so I start from zero.
+   box-sizing: border-box means padding and borders count inside the width I set (way easier to work with) */
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
+/* when you click a link to somewhere on the same page it scrolls smoothly instead of jumping */
 html {
   scroll-behavior: smooth;
 }
 
+/* the basics for all text: font, weight, colours and line spacing.
+   min-width stops the layout from squishing on super tiny screens, min-height makes the page at least as tall as the screen */
 body {
   min-width: 320px;
   min-height: 100vh;
@@ -29,27 +40,32 @@ body {
   line-height: 1.6;
 }
 
+/* links take the colour of the text around them and have no underline by default */
 a {
   color: inherit;
   text-decoration: none;
 }
 
+/* buttons and form fields use my font instead of the browser's default one */
 button,
 input,
 textarea {
   font: inherit;
 }
 
+/* images never get wider than their box, and display: block removes the weird little gap under them */
 img {
   display: block;
   max-width: 100%;
 }
 
+/* when you highlight text with your mouse it goes purple */
 ::selection {
   background: var(--accent);
   color: #ffffff;
 }
 
+/* the purple outline you see when you tab through the site with a keyboard (accessibility) */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;

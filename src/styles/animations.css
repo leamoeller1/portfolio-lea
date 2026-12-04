@@ -1,13 +1,17 @@
-/* Page fade-in, and switching animations off for people who prefer reduced motion. */
+/*
+ * The fade in when you change pages, and switching animations off for people who prefer less motion.
+ */
 
 /* =====================================================
-   PAGE TRANSITION
+   page transition
 ===================================================== */
 
+/* every page fades in when it opens (App.tsx puts this class on <main>). 0.45s = how long it takes */
 .page-fade {
   animation: page-fade-in 0.45s ease both;
 }
 
+/* the animation itself: starts invisible and 10px lower, ends fully visible in its normal spot */
 @keyframes page-fade-in {
   from {
     opacity: 0;
@@ -22,9 +26,12 @@
 
 
 /* =====================================================
-   REDUCED MOTION (accessibility)
+   reduced motion (accessibility)
 ===================================================== */
 
+/* some people turn on "reduce motion" in their phone or computer settings because animations make
+   them feel sick or distract them. for them I make every animation basically instant.
+   !important means "this wins over every other rule" */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

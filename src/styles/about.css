@@ -1,10 +1,15 @@
-/* About page. */
+/*
+ * The About page (pages/About.tsx).
+ */
 
 /* =====================================================
-   BACKGROUND
+   background
 ===================================================== */
 
 /* Faded, extra-saturated photo behind the About text */
+/* a white see through layer (the gradient) on top of my photo so the text stays readable.
+   background-size: cover = the photo fills the whole page, cropping the edges if needed.
+   saturate(2.5) makes the colours of the photo stronger */
 .about-page {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.75)),
@@ -17,13 +22,15 @@
 
 
 /* =====================================================
-   ABOUT
+   about
 ===================================================== */
 
+/* space above my intro paragraphs */
 .about-text {
   margin-top: 60px;
 }
 
+/* my intro paragraphs: a bit bigger than normal text with lots of line spacing so it's easy to read */
 .about-text p {
   max-width: 750px;
   margin-bottom: 28px;
@@ -33,16 +40,19 @@
   line-height: 1.9;
 }
 
+/* space above the areas of interest */
 .skills-section {
   margin-top: 90px;
 }
 
+/* the interest pills sit in a row and wrap onto a new line when there's no more space */
 .skills {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
 }
 
+/* the pills themselves. this also styles the project tags on the project pages (.detail-tags) */
 .skills span,
 .detail-tags span {
   padding: 9px 14px;
@@ -55,6 +65,7 @@
   font-weight: 600;
 }
 
+/* they go purple on hover */
 .skills span:hover,
 .detail-tags span:hover {
   border-color: var(--accent);
@@ -64,31 +75,37 @@
 
 
 /* =====================================================
-   EXPERIENCE
+   experience
 ===================================================== */
 
+/* space above the experience section */
 .experience-section {
   margin-top: 90px;
 }
 
+/* keeps the experience list from getting too wide */
 .experience-list {
   max-width: 750px;
 }
 
+/* each job gets a thin line on top */
 .experience-item {
   padding: 26px 0;
   border-top: 1px solid #cccccc;
 }
 
+/* and the last one also gets a line at the bottom to close the list */
 .experience-item:last-child {
   border-bottom: 1px solid #cccccc;
 }
 
+/* the job title */
 .experience-item h3 {
   margin-bottom: 6px;
   font-size: 1.7rem;
 }
 
+/* the small purple line with where and when */
 .experience-item .experience-meta {
   margin-bottom: 12px;
   color: var(--accent);
@@ -97,6 +114,7 @@
   letter-spacing: 0.05em;
 }
 
+/* the description text */
 .experience-item p {
   margin-bottom: 0;
   color: #444444;
@@ -104,6 +122,7 @@
   line-height: 1.8;
 }
 
+/* space above the download resume button */
 .resume-button {
   margin-top: 40px;
 }

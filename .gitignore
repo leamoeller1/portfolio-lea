@@ -1,4 +1,10 @@
+# files and folders git should ignore (never upload to GitHub)
+
+# all the downloaded packages. they're huge and npm install can always get them back
 node_modules/
+# the built site. GitHub builds its own copy when it deploys, so no need to upload mine
 dist/
+# little cache files TypeScript makes to check things faster
 *.tsbuildinfo
+# hidden files macOS makes in every folder, nobody needs those
 .DS_Store

@@ -1,4 +1,11 @@
-/** Project 01: Easypix promotional film, with Lea's video blog. */
+/**
+ * Project 01: the Easypix promotional film, plus my video blog about making it.
+ * This file is only the content (words, video, photos, PDFs). The layout comes from
+ * pages/ProjectDetail.tsx and components/project/VideoBlog.tsx.
+ */
+// importing a file with ?url at the end gives me back the link to that file
+// (Vite copies the file into the finished site and handles the /portfolio-lea/ bit for me).
+// all my images, videos and PDFs for this project live in src/assets/projects/easypix/
 import banner from "../../assets/projects/easypix/banner.webp?url";
 import screenplay from "../../assets/projects/easypix/screenplay.pdf?url";
 import videoProductionReport from "../../assets/projects/easypix/video-production-report.pdf?url";
@@ -7,25 +14,38 @@ import btsTripod from "../../assets/projects/easypix/bts-tripod.jpg?url";
 import btsBRoll from "../../assets/projects/easypix/bts-b-roll.jpg?url";
 import btsTransition from "../../assets/projects/easypix/bts-transition.jpg?url";
 
+// the Project template from types/project.ts. it makes sure I don't forget anything
 import type { Project } from "../../types/project";
 
+// "export" means other files can use this. it gets imported in data/projects/index.ts
 export const easypix: Project = {
+  // id = what goes in the URL, so this project lives at /projects/1
   id: "1",
+  // the big number shown on the site
   number: "01",
   title: "Easypix: Click Into the Moment",
+  // the wide picture used on the home page (Featured Work)
   banner,
+  // the one liner on the Projects list
   shortDescription: "A story-led Easypix 35mm ad about friendship, nostalgia, and the moments worth keeping.",
+  // the "About the project" paragraph on the project page
   description: "Click Into the Moment is a short promotional film for the Easypix 35mm camera. As Lea packs to leave Limerick, finding her camera brings back a final day exploring the city with friends, captured in 35mm photographs. Lens-zoom transitions move between the present and memory, while music, candid performances, and a stop-motion product reveal tell the story without dialogue. Rather than list camera features, the film frames photography as a way to hold onto the people and places that matter.",
+  // the little tags for the skills and tools I used
   technologies: ["Promotional video", "Storytelling", "Cinematography", "Video editing"],
+  // the PDF download buttons under the description
   documents: [
     { title: "Screenplay (PDF)", href: screenplay },
     { title: "Video production report (PDF)", href: videoProductionReport },
   ],
+  // the ad itself, shown at the top of the project page
   video: easypixAd,
-  // Lea's video blog, copied word for word from VideoBlog-Moeller.docx. *asterisks* mark italics.
+  // my video blog, copied word for word from VideoBlog-Moeller.docx.
+  // *asterisks* around words make them italic (see utils/formatText.tsx).
+  // \" inside the text is just how you write a normal " quote mark inside a text that's already in quotes
   videoBlog: {
     title: "Making *Click into the Moment*",
     author: "Lea Moeller",
+    // each text in this list is one paragraph
     paragraphs: [
       "For our video project, we made a short advertisement for the Easypix 35mm film camera. The idea was that I played a student getting ready to leave Limerick after spending a year here, and while I was packing up my room, I found my camera. Finding it takes me back to my \"last day in Limerick,\" when we spent the day doing all of our favorite things around the city and taking pictures of everything. We wanted it to feel like when you find an old photo and suddenly remember a bunch of little things about that day that you hadn't thought about in a while. I could relate to the story because I've moved far away for school before, and I know how looking back at photos can bring those memories to life. It was easy for me to imagine looking back on a day out with my friends and realizing later how much I missed it.",
       "I acted as the main character, and I also filmed some of the footage from my own point of view. Since there was no dialogue, most of my acting was just doing normal things like packing my bag, finding the camera and taking pictures with my friends. I wanted it to look like I was actually getting ready to leave, because packing is such a normal thing to do and it would feel a bit weird if I made a huge deal out of every little thing I picked up. Not pictured was another large suitcase of mine in the background, which I thought might have added emphasis on the finality of my leaving, but picking up my last few items to finding the film camera was our main goal.",
@@ -36,6 +56,7 @@ export const easypix: Project = {
       "One thing I might have changed was how we used the zoom shots to move between my room and the flashback. I filmed the last zoom from my own point of view and tried to match it as closely as I could, but it was hard to line up the two shots. Watching it back, I felt like that could take you out of the story a bit, right when you're supposed to be following her into a memory. If I could film it again, I'd start with the shot of me picking up the camera in the bedroom and cut halfway through that movement to me finishing it in the city. Then I'd keep lifting the camera and take a photo of my friends. I think the movement would make the cut feel more natural because your eye would already be following the camera as the room changes around it.",
       "One thing I took away from making this was how different it feels to be in a shot and then see it in the finished video. When we were filming, zipping the suitcase or walking away were such quick, simple things to do. Once I saw those shots with the music and the footage of us all together, I realized that the parts that felt the most ordinary while we were filming were some of the parts that made the goodbye feel real.",
     ],
+    // the behind the scenes photos and the text that goes under them
     behindTheScenes: {
       photos: [
         {

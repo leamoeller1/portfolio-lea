@@ -1,13 +1,18 @@
-/* Individual project page: video, gallery, description, tags, documents, and the blog / parts sections. */
+/*
+ * The page for one project (pages/ProjectDetail.tsx): video, photo gallery, description,
+ * tags, PDF links, and the blog and parts sections underneath.
+ */
 
 /* =====================================================
-   PROJECT DETAIL
+   project detail
 ===================================================== */
 
+/* space at the top and bottom of the project page */
 .project-detail {
   padding: 80px 0 120px;
 }
 
+/* the "← Back to projects" link */
 .back-link {
   display: inline-block;
   margin-bottom: 70px;
@@ -18,11 +23,13 @@
   font-weight: 700;
 }
 
+/* on hover it turns purple and nudges left, like it's pointing back */
 .back-link:hover {
   color: var(--accent);
   transform: translateX(-4px);
 }
 
+/* the video player: full width, always 16:9 (normal video shape), black behind it */
 .project-detail-video {
   display: block;
   width: 100%;
@@ -32,6 +39,7 @@
   object-fit: contain;
 }
 
+/* the photo grid: 2 equal columns. minmax(0, 1fr) stops big photos from stretching a column */
 .project-photo-gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -40,11 +48,14 @@
   margin: 70px 0;
 }
 
+/* each photo in the grid */
 .project-photo-item {
   min-width: 0;
   margin: 0;
 }
 
+/* the clickable photo button (ZoomablePhoto.tsx). I removed all the normal button styling
+   so it just looks like a photo. cursor: zoom-in shows the magnifying glass cursor */
 .project-photo-button {
   position: relative;
   display: block;
@@ -56,15 +67,18 @@
   overflow: hidden;
 }
 
+/* smooth zoom on hover */
 .project-photo-button img {
   transition: transform 0.35s ease, filter 0.35s ease;
 }
 
+/* on hover the photo zooms in a tiny bit and gets darker */
 .project-photo-button:hover img {
   transform: scale(1.03);
   filter: brightness(0.85);
 }
 
+/* the "View full size ↗" tag, hidden until you hover */
 .project-photo-zoom {
   position: absolute;
   right: 12px;
@@ -79,12 +93,15 @@
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
+/* show the tag on hover or when you tab to the photo with the keyboard */
 .project-photo-button:hover .project-photo-zoom,
 .project-photo-button:focus-visible .project-photo-zoom {
   opacity: 1;
   transform: translateY(0);
 }
 
+/* gallery photos: never taller than 58% of the screen or 560px.
+   object-fit: contain = the whole photo fits, nothing cut off, with a light grey background around it */
 .project-photo-item img {
   width: 100%;
   height: min(58vh, 560px);
@@ -92,6 +109,7 @@
   object-fit: contain;
 }
 
+/* the caption under each gallery photo */
 .project-photo-item figcaption {
   margin-top: 12px;
   color: #555555;
@@ -99,14 +117,17 @@
   font-weight: 600;
 }
 
+/* wide photos stretch across both columns (1 / -1 = from the first line to the last) */
 .project-photo-item-wide {
   grid-column: 1 / -1;
 }
 
+/* and they're a bit less tall */
 .project-photo-item-wide img {
   height: min(38vh, 340px);
 }
 
+/* the "About the project" section: label on the left, text on the right (0.7 vs 1.3 = right side is wider) */
 .project-detail-content {
   display: grid;
   grid-template-columns: 0.7fr 1.3fr;
@@ -116,6 +137,7 @@
   padding-top: 50px;
 }
 
+/* the description text */
 .project-detail-content p {
   margin-bottom: 25px;
 
@@ -124,6 +146,7 @@
   line-height: 1.8;
 }
 
+/* the skill tags in a row that wraps. their look comes from about.css */
 .detail-tags {
   display: flex;
   flex-wrap: wrap;
@@ -132,6 +155,7 @@
   margin-top: 40px;
 }
 
+/* the PDF links in a row that wraps */
 .project-documents {
   display: flex;
   flex-wrap: wrap;
@@ -139,6 +163,7 @@
   margin-top: 32px;
 }
 
+/* each PDF link looks like a rounded pill with a purple outline */
 .project-documents a {
   padding: 10px 16px;
   border: 1px solid rgba(75, 46, 101, 0.35);
@@ -153,9 +178,10 @@
 
 
 /* =====================================================
-   DOCUMENT LINK HOVER
+   document link hover
 ===================================================== */
 
+/* on hover the pill fills in purple with white text and lifts up */
 .project-documents a:hover {
   background: var(--accent);
   color: #ffffff;
@@ -164,20 +190,23 @@
 
 
 /* =====================================================
-   PROJECT BLOGS AND PARTS
+   project blogs and parts
 ===================================================== */
 
+/* each blog or part starts with a thin line and lots of space above it */
 .project-blog {
   margin-top: 80px;
   padding-top: 50px;
   border-top: 1px solid #dddddd;
 }
 
+/* the blog title */
 .project-blog-title {
   font-size: clamp(2rem, 4vw, 3rem);
   margin-bottom: 8px;
 }
 
+/* the "By Lea Moeller" line */
 .project-blog-author {
   margin-bottom: 36px;
   color: #777777;
@@ -185,6 +214,8 @@
   font-weight: 600;
 }
 
+/* the normal blog paragraphs (every p in the blog except the label and the author line).
+   68ch = about 68 letters per line, which is the comfy width for reading */
 .project-blog > p:not(.eyebrow):not(.project-blog-author) {
   max-width: 68ch;
   margin-bottom: 22px;
@@ -193,11 +224,13 @@
   line-height: 1.85;
 }
 
+/* smaller headings inside the blogs, like "Behind the scenes" */
 .project-blog-subtitle {
   margin: 56px 0 24px;
   font-size: 1.8rem;
 }
 
+/* the behind the scenes photos: 3 in a row */
 .project-blog-photos {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -205,16 +238,19 @@
   margin-bottom: 36px;
 }
 
+/* no extra space around each photo */
 .project-blog-photos figure {
   margin: 0;
 }
 
+/* all the same 4:3 shape, cropped to fill */
 .project-blog-photos img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
 }
 
+/* captions under them */
 .project-blog-photos figcaption {
   margin-top: 8px;
   color: #555555;
@@ -222,6 +258,7 @@
   font-weight: 600;
 }
 
+/* on smaller screens they stack in one column instead */
 @media (max-width: 700px) {
   .project-blog-photos {
     grid-template-columns: 1fr;
@@ -231,18 +268,22 @@
 
 /* Photography blog entry: heading, photo, then text for each image */
 
+/* space between each photo section */
 .photo-blog-entry {
   margin-bottom: 56px;
 }
 
+/* no extra space above the heading of each section */
 .photo-blog-entry .project-blog-subtitle {
   margin-top: 0;
 }
 
+/* space under each blog photo */
 .photo-blog-figure {
   margin: 0 0 28px;
 }
 
+/* blog photos: full width but max 520px tall, the whole photo always fits */
 .photo-blog-figure img {
   width: 100%;
   max-height: 520px;
@@ -250,6 +291,7 @@
   background: #f0eeec;
 }
 
+/* the caption under each blog photo */
 .photo-blog-figure figcaption {
   margin-top: 10px;
   color: #555555;
@@ -257,6 +299,7 @@
   font-weight: 600;
 }
 
+/* the text in the photo blog, same comfy reading style as the other blogs */
 .photo-blog-entry p,
 .project-blog .photo-blog-outro {
   max-width: 68ch;
@@ -266,6 +309,7 @@
   line-height: 1.85;
 }
 
+/* the closing paragraph gets a line above it to separate it from the photos */
 .photo-blog-outro {
   padding-top: 32px;
   border-top: 1px solid #dddddd;
@@ -274,10 +318,12 @@
 
 /* Project parts (group work / individual direction) */
 
+/* photos in the project parts get some space above them */
 .project-part .photo-blog-figure {
   margin-top: 28px;
 }
 
+/* the little "Work in progress" pill (StatusTag.tsx). it uses Manrope even inside the serif headings */
 .status-tag {
   display: inline-block;
   margin-left: 14px;
@@ -292,6 +338,7 @@
   vertical-align: middle;
 }
 
+/* the dashed "coming soon" box for things I haven't added yet */
 .project-part-placeholder {
   display: flex;
   align-items: center;
@@ -303,6 +350,7 @@
   font-weight: 600;
 }
 
+/* the text in the project parts, same reading style again */
 .project-part > p:not(.eyebrow) {
   max-width: 68ch;
   margin-bottom: 22px;

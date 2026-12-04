@@ -1,9 +1,14 @@
-/* Base layout shared by every page: page background, containers, section spacing, headings, eyebrow labels, buttons and links. */
+/*
+ * The base layout that every page shares: the background, the containers that keep content
+ * in the middle, spacing between sections, headings, the small "eyebrow" labels, buttons and text links.
+ */
 
 /* =====================================================
-   GENERAL
+   general
 ===================================================== */
 
+/* the box around the whole site (from App.tsx). warm off white background.
+   isolation: isolate keeps the background photo below stuck behind this box and not behind the whole page */
 .site {
   position: relative;
   min-height: 100vh;
@@ -12,6 +17,9 @@
   isolation: isolate;
 }
 
+/* the faded background photo. ::before makes an extra invisible layer I can style without adding html.
+   position: fixed + inset: 0 = it covers the whole screen and stays put when you scroll.
+   z-index: -1 puts it behind everything, opacity 0.35 fades it, pointer-events: none means it can't be clicked */
 .site::before {
   content: "";
   position: fixed;
@@ -22,29 +30,36 @@
   pointer-events: none;
 }
 
+/* on the project pages the background photo is hidden (App.tsx adds site-projects there) */
 .site-projects::before {
   display: none;
 }
 
+/* makes sure everything inside the site sits on top of the background photo */
 .site > * {
   position: relative;
   z-index: 1;
 }
 
+/* keeps content in the middle of the page. it's 1120px wide max, and on smaller screens
+   it's the screen width minus 48px so there's always some space at the sides */
 .container {
   width: min(1120px, calc(100% - 48px));
   margin: 0 auto;
 }
 
+/* same idea but narrower, for pages that are mostly text (easier to read) */
 .narrow-container {
   width: min(850px, calc(100% - 48px));
   margin: 0 auto;
 }
 
+/* space above and below each big section */
 .section {
   padding: 110px 0;
 }
 
+/* the small purple label above headings, like "welcome" or "about me" (they show up in capitals on the site). letter-spacing spreads the letters out */
 .eyebrow {
   margin-bottom: 18px;
   color: var(--accent);
@@ -53,6 +68,7 @@
   letter-spacing: 0.15em;
 }
 
+/* headings and paragraphs don't get extra space on top */
 h1,
 h2,
 h3,
@@ -60,6 +76,8 @@ p {
   margin-top: 0;
 }
 
+/* all headings use Cormorant Garamond (my serif font). Georgia is the backup if it hasn't loaded.
+   the negative letter-spacing pulls the letters a bit closer which looks nicer at big sizes */
 h1,
 h2,
 h3 {
@@ -71,9 +89,12 @@ h3 {
 
 
 /* =====================================================
-   BUTTONS AND TEXT LINKS
+   buttons and text links
 ===================================================== */
 
+/* the basic button look. inline-flex + align/justify puts the text right in the middle.
+   min-height 48px makes it big enough to tap easily on a phone.
+   transition makes the hover changes fade in smoothly instead of snapping */
 .button {
   display: inline-flex;
   align-items: center;
@@ -94,27 +115,32 @@ h3 {
     box-shadow 0.2s ease;
 }
 
+/* on hover the button lifts up 2px and gets a soft purple shadow */
 .button:hover {
   transform: translateY(-2px);
   box-shadow: 0 8px 20px rgba(75, 46, 101, 0.25);
 }
 
+/* while you're clicking it goes back down, so it feels like pressing a real button */
 .button:active {
   transform: translateY(0);
   box-shadow: none;
 }
 
+/* the filled purple button version */
 .button-dark {
   background: var(--accent);
   border-color: var(--accent);
   color: #ffffff;
 }
 
+/* slightly darker purple on hover */
 .button-dark:hover {
   background: var(--accent-hover);
   border-color: var(--accent-hover);
 }
 
+/* underlined text links like "More about me →". currentColor = the underline is the same colour as the text */
 .text-link {
   display: inline-block;
   margin-top: 24px;
@@ -125,6 +151,7 @@ h3 {
   transition: color 0.2s ease, letter-spacing 0.2s ease, padding 0.2s ease;
 }
 
+/* on hover the link stretches out a tiny bit (extra space on the right and between letters) */
 .text-link:hover {
   padding-right: 6px;
   letter-spacing: 0.01em;

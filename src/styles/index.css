@@ -1,6 +1,7 @@
 /*
- * All site styles, imported once in main.tsx. Order matters:
- * later files can override earlier ones, so responsive.css comes last.
+ * This file pulls in all my other css files, and main.tsx imports just this one.
+ * The order matters! if two files style the same thing, the one further down wins,
+ * that's why responsive.css (the phone and tablet fixes) comes last.
  */
 @import "./global.css";
 @import "./base.css";

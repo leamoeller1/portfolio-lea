@@ -1,16 +1,21 @@
-/* Tablet and phone adjustments. Kept last so these rules override the ones above. */
+/*
+ * Fixes for tablets and phones. It's the last css file loaded on purpose so these rules win over the ones before.
+ * @media (max-width: 900px) means "only use these rules when the screen is 900px wide or smaller".
+ */
 
 /* =====================================================
-   TABLET
+   tablet
 ===================================================== */
 
 @media (max-width: 900px) {
 
+  /* the home welcome section goes from two columns to one */
   .intro-grid {
     grid-template-columns: 1fr;
     gap: 50px;
   }
 
+  /* the "About the project" label goes above the text instead of next to it */
   .project-detail-content {
     grid-template-columns: 1fr;
     gap: 30px;
@@ -19,17 +24,20 @@
 
 
 /* =====================================================
-   IPHONE / MOBILE
+   iPhone / mobile
 ===================================================== */
 
 @media (max-width: 600px) {
 
+  /* a bit less space at the sides on phones (16px each side instead of 24px) */
   .container,
   .narrow-container,
+  /* my name goes on top and the links go underneath it */
   .nav-container {
     width: min(100% - 32px, 1120px);
   }
 
+  /* keep the navbar stuck to the top on phones too */
   .navbar {
     position: sticky;
   }
@@ -45,6 +53,7 @@
     gap: 15px;
   }
 
+  /* the links spread out across the full width */
   .nav-links {
     width: 100%;
 
@@ -53,86 +62,105 @@
     gap: 10px;
   }
 
+  /* smaller link text so they all fit */
   .nav-links a {
     font-size: 0.75rem;
   }
 
+  /* buttons go full width so they're easy to tap */
   .button {
     width: 100%;
   }
 
+  /* the contact banner gets a bit taller */
   .contact-banner {
     height: 620px;
   }
 
+  /* move the photo a little so I'm still in the visible part */
   .contact-banner-image {
     object-position: 70% 72%;
   }
 
+  /* the dark shade now goes from the bottom up, because the text moves to the bottom */
   .contact-banner-shade {
     background: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.58) 48%, rgba(0, 0, 0, 0.12) 100%);
   }
 
+  /* text sits at the bottom of the banner */
   .contact-banner-content {
     align-items: flex-end;
     padding-bottom: 52px;
   }
 
+  /* slightly narrower text */
   .contact-banner-copy {
     max-width: 440px;
   }
 
+  /* smaller heading */
   .contact-banner .page-title {
     font-size: 2.5rem;
   }
 
+  /* less space above and below sections */
   .section,
   .page-section {
     padding: 80px 0;
   }
 
+  /* less space at the bottom of the contact page */
   .contact-page {
     padding: 0 0 80px;
   }
 
+  /* smaller headings on the home page */
   .intro h2,
   .section-heading h2 {
     font-size: 2.7rem;
   }
 
+  /* the project cards get narrower columns and less padding */
   .large-project-card {
     grid-template-columns: 45px 1fr 25px;
     gap: 15px;
     padding: 25px 0;
   }
 
+  /* smaller project titles */
   .large-project-card h2 {
     font-size: 1.4rem;
   }
 
+  /* smaller description text */
   .large-project-card p {
     font-size: 0.9rem;
   }
 
+  /* less space on the project pages */
   .project-detail {
     padding: 60px 0 80px;
   }
 
+  /* the gallery goes to one photo per row */
   .project-photo-gallery {
     grid-template-columns: 1fr;
     gap: 24px;
     margin: 50px 0;
   }
 
+  /* and the photos can be taller since they have the whole width */
   .project-photo-item img,
   .project-photo-item-wide img {
     height: min(68vh, 560px);
   }
 
+  /* less gap in the about section */
   .project-detail-content {
     gap: 20px;
   }
 
+  /* smaller contact links, and long emails can break onto a new line instead of sticking out */
   .contact-item a {
     font-size: 1rem;
     overflow-wrap: anywhere;
@@ -141,15 +169,17 @@
 
 
 /* =====================================================
-   VERY SMALL PHONES
+   very small phones
 ===================================================== */
 
 @media (max-width: 380px) {
 
+  /* on really small phones: even less space between the links */
   .nav-links {
     gap: 6px;
   }
 
+  /* and even smaller link text */
   .nav-links a {
     font-size: 0.7rem;
   }

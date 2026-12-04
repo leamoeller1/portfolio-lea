@@ -1,23 +1,34 @@
 <!doctype html>
+<!--
+  This is the front door of my site. It's the only real html page there is!
+  It's basically empty: React fills in everything inside <div id="root"> using my code in src.
+  (that's called a "single page app": the browser loads this once and React swaps the content when you click around)
+-->
 <html lang="en">
   <head>
+    <!-- use normal text encoding so special characters like é and — show up properly -->
     <meta charset="UTF-8" />
 
+    <!-- makes the site fit the screen on phones instead of showing a tiny zoomed out desktop version -->
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0"
     />
 
+    <!-- the short description Google and link previews can show -->
     <meta
       name="description"
       content="Lea Moeller — MSc Design portfolio"
     />
 
+    <!-- the text on the browser tab -->
     <title>Lea Moeller | Portfolio</title>
 
-    <!-- Fonts: Manrope (body text) and Cormorant Garamond (headings) -->
+    <!-- Fonts from Google Fonts: Manrope (body text) and Cormorant Garamond (headings) -->
+    <!-- the two "preconnect" lines say hi to Google's servers early so the fonts load faster -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- this one actually loads the fonts. display=swap shows a normal font first and swaps when mine is ready -->
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Cormorant+Garamond:wght@300;400;500;600;700&display=swap"
@@ -25,8 +36,10 @@
   </head>
 
   <body>
+    <!-- the empty box React puts my whole site into -->
     <div id="root"></div>
 
+    <!-- this loads my code. main.tsx is where everything starts -->
     <script
       type="module"
       src="/src/main.tsx"

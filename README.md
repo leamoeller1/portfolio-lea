@@ -101,6 +101,10 @@ Two settings make GitHub Pages work with a single-page React app:
 
 In the repository settings, **Pages → Source** must be set to **GitHub Actions**.
 
+## Notes for future me
+
+Every code file has comments in it explaining what each part does and why. `package.json` can't have comments (JSON doesn't allow them), so it's explained in [CODE-NOTES.md](CODE-NOTES.md) instead.
+
 ## Accessibility notes
 
 - All images have alt text; the gallery thumbnails are real buttons with labels.

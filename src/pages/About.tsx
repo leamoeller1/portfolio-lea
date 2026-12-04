@@ -1,6 +1,17 @@
+/**
+ * My About page: a short intro about me, my areas of interest, my experience,
+ * and a button to download my resume.
+ * The background image is set in styles/about.css, not here.
+ */
+// ?url gives me the link to my resume PDF so the download button can point to it
 import resumePdf from "../assets/site/Lea_Moeller_Resume.pdf?url";
 
-/** Short summaries of work and project experience shown in the Experience section. */
+/**
+ * Short summaries of my work and project experience, shown in the Experience section.
+ * Each { } is one job or experience. To add one, copy a block and change the text.
+ * title = the bold heading, meta = the small grey line (where + when), text = the description.
+ * They show up on the page in this same order.
+ */
 const experience = [
   {
     title: "Design projects",
@@ -28,7 +39,7 @@ const experience = [
   },
 ];
 
-/** About page: short introduction, areas of interest, experience and a resume download. Background image is set in styles/about.css. */
+// the page itself
 function About() {
   return (
     <section className="page-section about-page">
@@ -40,6 +51,7 @@ function About() {
           A little bit about me.
         </h1>
 
+        {/* my intro paragraphs */}
         <div className="about-text">
 
           <p>
@@ -63,6 +75,7 @@ function About() {
 
         </div>
 
+        {/* areas of interest, shown as little pills (styled in about.css) */}
         <div className="skills-section">
           <p className="eyebrow">AREAS OF INTEREST</p>
 
@@ -76,6 +89,7 @@ function About() {
           </div>
         </div>
 
+        {/* experience: draws one block for every item in the experience list at the top of this file */}
         <div className="experience-section">
           <p className="eyebrow">EXPERIENCE</p>
 
@@ -89,6 +103,8 @@ function About() {
             ))}
           </div>
 
+          {/* the resume button. "download" makes the browser save the file
+              (with this file name) instead of just opening it */}
           <a
             className="button button-dark resume-button"
             href={resumePdf}

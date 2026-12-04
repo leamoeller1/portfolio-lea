@@ -1,14 +1,18 @@
-/* Contact page. */
+/*
+ * The Contact page (pages/Contact.tsx).
+ */
 
 /* =====================================================
-   CONTACT
+   contact
 ===================================================== */
 
+/* the whole contact page, at least as tall as the screen minus the navbar and footer */
 .contact-page {
   min-height: calc(100vh - 140px);
   padding: 0 0 120px;
 }
 
+/* the photo banner at the top, 560px tall. overflow: hidden cuts off anything sticking out */
 .contact-banner {
   position: relative;
   height: 560px;
@@ -17,7 +21,9 @@
   color: #ffffff;
 }
 
+/* the photo and the dark shade both cover the whole banner, stacked on top of each other */
 .contact-banner-image,
+/* the dark shade: very dark on the left where the text is, fading to see through on the right */
 .contact-banner-shade {
   position: absolute;
   inset: 0;
@@ -25,6 +31,8 @@
   height: 100%;
 }
 
+/* the photo fills the banner and is black and white (grayscale).
+   object-position picks which part of the photo stays visible when it gets cropped */
 .contact-banner-image {
   object-fit: cover;
   object-position: 70% 76%;
@@ -35,6 +43,7 @@
   background: linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.62) 36%, rgba(0, 0, 0, 0.16) 72%, rgba(0, 0, 0, 0.04) 100%);
 }
 
+/* the text on top of the photo, centred top to bottom */
 .contact-banner-content {
   position: relative;
   display: flex;
@@ -42,19 +51,23 @@
   align-items: center;
 }
 
+/* keeps the text from getting too wide */
 .contact-banner-copy {
   max-width: 500px;
 }
 
+/* lilac label so it shows on the dark photo */
 .contact-banner .eyebrow {
   color: #d7c7e4;
 }
 
+/* the "Say hi" heading in white */
 .contact-banner .page-title {
   color: #ffffff;
   font-size: 4rem;
 }
 
+/* the intro text under the heading */
 .contact-introduction {
   max-width: 520px;
   margin-top: 16px;
@@ -64,12 +77,14 @@
   line-height: 1.8;
 }
 
+/* the two contact cards stacked with a gap between them */
 .contact-details {
   margin-top: 44px;
   display: grid;
   gap: 18px;
 }
 
+/* each contact card. same look as the project cards on the Projects page */
 .contact-item {
   padding: 28px 30px;
 
@@ -80,26 +95,30 @@
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
 }
 
+/* the card lifts up a bit on hover */
 .contact-item:hover {
   transform: translateY(-2px);
   background: rgba(236, 236, 236, 0.8);
   border-color: rgba(75, 46, 101, 0.4);
 }
 
+/* the email and LinkedIn links, big and bold */
 .contact-item a {
   font-size: 1.3rem;
   font-weight: 700;
 }
 
+/* purple on hover */
 .contact-item a:hover {
   color: var(--accent);
 }
 
 
 /* =====================================================
-   CONTACT LINK HOVER
+   contact link hover
 ===================================================== */
 
+/* makes the colour change on hover smooth */
 .contact-item a {
   transition: color 0.2s ease;
 }

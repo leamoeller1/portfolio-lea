@@ -1,41 +1,64 @@
+# This file is the little robot that puts my site online.
+# Every time I push to the main branch on GitHub, GitHub Actions reads this file,
+# builds my site on one of their computers and publishes it to GitHub Pages
+# (https://leamoeller1.github.io/portfolio-lea/). I never have to upload anything by hand.
+
 name: Deploy to GitHub Pages
 
+# "on" = when should this run?
 on:
+  # 1) automatically whenever I push to main
   push:
     branches: [main]
+  # 2) or manually, with the "Run workflow" button in the Actions tab on GitHub
   workflow_dispatch:
 
+# what the robot is allowed to do: read my code, write to Pages,
+# and get a special token (id-token) that proves to Pages it's really my repo
 permissions:
   contents: read
   pages: write
   id-token: write
 
+# if I push twice really fast, only one deploy runs at a time
+# and the older one gets cancelled so the newest version wins
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
+  # job 1: turn my code into the finished website files (the dist folder)
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-latest # a fresh linux computer from GitHub
     steps:
+      # download my code onto that computer
       - uses: actions/checkout@v5
+      # install Node (the thing that runs JavaScript tools) and remember
+      # downloaded packages so the next run is quicker
       - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
+      # install all the packages listed in package.json
       - run: npm install
+      # build the site (same as running npm run build on my laptop)
       - run: npm run build
+      # get GitHub Pages ready
       - uses: actions/configure-pages@v5
+      # pack up the dist folder so the deploy job can grab it
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
+  # job 2: actually publish it. "needs: build" means it waits for job 1 to finish ok
   deploy:
     needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
+      # the live link shows up on the run page in the Actions tab
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # this is the step that makes the new version go live
       - id: deployment
         uses: actions/deploy-pages@v5
