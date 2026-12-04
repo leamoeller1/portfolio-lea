@@ -1,6 +1,7 @@
+/** About page: short introduction and areas of interest. Background image is set in styles/about.css. */
 function About() {
   return (
-    <section className="page-section">
+    <section className="page-section about-page">
       <div className="container narrow-container">
 
         <p className="eyebrow">ABOUT ME</p>

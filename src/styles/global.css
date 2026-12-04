@@ -1,4 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+/* Global defaults: colour variables, CSS reset, body font. Fonts are loaded in index.html. */
+
+:root {
+  --accent: #4b2e65;
+  --accent-hover: #382147;
+  --accent-light: #c7b4da;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -13,8 +20,8 @@ body {
   min-width: 320px;
   min-height: 100vh;
 
-font-family: "Manrope", sans-serif;
-font-weight: 300;
+  font-family: "Manrope", sans-serif;
+  font-weight: 300;
 
   background: #ffffff;
   color: #111111;
@@ -39,6 +46,11 @@ img {
 }
 
 ::selection {
-  background: #111111;
+  background: var(--accent);
   color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }

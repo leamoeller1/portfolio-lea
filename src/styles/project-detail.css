@@ -1,0 +1,312 @@
+/* Individual project page: video, gallery, description, tags, documents, and the blog / parts sections. */
+
+/* =====================================================
+   PROJECT DETAIL
+===================================================== */
+
+.project-detail {
+  padding: 80px 0 120px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 70px;
+  transition: color 0.2s ease, transform 0.2s ease;
+
+  color: #777777;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.back-link:hover {
+  color: var(--accent);
+  transform: translateX(-4px);
+}
+
+.project-detail-video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 70px 0;
+  background: #111111;
+  object-fit: contain;
+}
+
+.project-photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 28px 24px;
+  margin: 70px 0;
+}
+
+.project-photo-item {
+  min-width: 0;
+  margin: 0;
+}
+
+.project-photo-button {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.project-photo-button img {
+  transition: transform 0.35s ease, filter 0.35s ease;
+}
+
+.project-photo-button:hover img {
+  transform: scale(1.03);
+  filter: brightness(0.85);
+}
+
+.project-photo-zoom {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  padding: 6px 12px;
+  background: rgba(17, 17, 17, 0.75);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.project-photo-button:hover .project-photo-zoom,
+.project-photo-button:focus-visible .project-photo-zoom {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-photo-item img {
+  width: 100%;
+  height: min(58vh, 560px);
+  background: #f0eeec;
+  object-fit: contain;
+}
+
+.project-photo-item figcaption {
+  margin-top: 12px;
+  color: #555555;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.project-photo-item-wide {
+  grid-column: 1 / -1;
+}
+
+.project-photo-item-wide img {
+  height: min(38vh, 340px);
+}
+
+.project-detail-content {
+  display: grid;
+  grid-template-columns: 0.7fr 1.3fr;
+  gap: 80px;
+
+  border-top: 1px solid #dddddd;
+  padding-top: 50px;
+}
+
+.project-detail-content p {
+  margin-bottom: 25px;
+
+  color: #555555;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  margin-top: 40px;
+}
+
+.project-documents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-top: 32px;
+}
+
+.project-documents a {
+  padding: 10px 16px;
+  border: 1px solid rgba(75, 46, 101, 0.35);
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+
+/* =====================================================
+   DOCUMENT LINK HOVER
+===================================================== */
+
+.project-documents a:hover {
+  background: var(--accent);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+
+/* =====================================================
+   PROJECT BLOGS AND PARTS
+===================================================== */
+
+.project-blog {
+  margin-top: 80px;
+  padding-top: 50px;
+  border-top: 1px solid #dddddd;
+}
+
+.project-blog-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  margin-bottom: 8px;
+}
+
+.project-blog-author {
+  margin-bottom: 36px;
+  color: #777777;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.project-blog > p:not(.eyebrow):not(.project-blog-author) {
+  max-width: 68ch;
+  margin-bottom: 22px;
+  color: #333333;
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.project-blog-subtitle {
+  margin: 56px 0 24px;
+  font-size: 1.8rem;
+}
+
+.project-blog-photos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 36px;
+}
+
+.project-blog-photos figure {
+  margin: 0;
+}
+
+.project-blog-photos img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.project-blog-photos figcaption {
+  margin-top: 8px;
+  color: #555555;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
+  .project-blog-photos {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Photography blog entry: heading, photo, then text for each image */
+
+.photo-blog-entry {
+  margin-bottom: 56px;
+}
+
+.photo-blog-entry .project-blog-subtitle {
+  margin-top: 0;
+}
+
+.photo-blog-figure {
+  margin: 0 0 28px;
+}
+
+.photo-blog-figure img {
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  background: #f0eeec;
+}
+
+.photo-blog-figure figcaption {
+  margin-top: 10px;
+  color: #555555;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.photo-blog-entry p,
+.project-blog .photo-blog-outro {
+  max-width: 68ch;
+  margin-bottom: 22px;
+  color: #333333;
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+
+.photo-blog-outro {
+  padding-top: 32px;
+  border-top: 1px solid #dddddd;
+}
+
+
+/* Project parts (group work / individual direction) */
+
+.project-part .photo-blog-figure {
+  margin-top: 28px;
+}
+
+.status-tag {
+  display: inline-block;
+  margin-left: 14px;
+  padding: 4px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-family: "Manrope", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+
+.project-part-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  margin-top: 8px;
+  border: 2px dashed #c9bdd4;
+  color: #7a6a88;
+  font-weight: 600;
+}
+
+.project-part > p:not(.eyebrow) {
+  max-width: 68ch;
+  margin-bottom: 22px;
+  color: #333333;
+  font-size: 1.05rem;
+  line-height: 1.85;
+}

@@ -1,0 +1,63 @@
+/* About page. */
+
+/* =====================================================
+   BACKGROUND
+===================================================== */
+
+/* Faded, extra-saturated photo behind the About text */
+.about-page {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.75)),
+    url("../assets/site/about-me.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: saturate(2.5);
+}
+
+
+/* =====================================================
+   ABOUT
+===================================================== */
+
+.about-text {
+  margin-top: 60px;
+}
+
+.about-text p {
+  max-width: 750px;
+  margin-bottom: 28px;
+
+  color: #444444;
+  font-size: 1.15rem;
+  line-height: 1.9;
+}
+
+.skills-section {
+  margin-top: 90px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skills span,
+.detail-tags span {
+  padding: 9px 14px;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+
+  border: 1px solid #cccccc;
+
+  color: #555555;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.skills span:hover,
+.detail-tags span:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #f3eff6;
+}

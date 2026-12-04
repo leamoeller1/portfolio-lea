@@ -1,0 +1,131 @@
+/* Base layout shared by every page: page background, containers, section spacing, headings, eyebrow labels, buttons and links. */
+
+/* =====================================================
+   GENERAL
+===================================================== */
+
+.site {
+  position: relative;
+  min-height: 100vh;
+  background: #f7f4f1;
+  color: #111111;
+  isolation: isolate;
+}
+
+.site::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/site/background.jpg") center/cover no-repeat;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.site-projects::before {
+  display: none;
+}
+
+.site > * {
+  position: relative;
+  z-index: 1;
+}
+
+.container {
+  width: min(1120px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.narrow-container {
+  width: min(850px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.section {
+  padding: 110px 0;
+}
+
+.eyebrow {
+  margin-bottom: 18px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+}
+
+
+/* =====================================================
+   BUTTONS AND TEXT LINKS
+===================================================== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 48px;
+  padding: 0 24px;
+
+  border: 1px solid #111111;
+
+  font-size: 0.85rem;
+  font-weight: 700;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(75, 46, 101, 0.25);
+}
+
+.button:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.button-dark {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.button-dark:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 24px;
+
+  border-bottom: 1px solid currentColor;
+
+  font-weight: 700;
+  transition: color 0.2s ease, letter-spacing 0.2s ease, padding 0.2s ease;
+}
+
+.text-link:hover {
+  padding-right: 6px;
+  letter-spacing: 0.01em;
+}

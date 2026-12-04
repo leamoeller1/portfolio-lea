@@ -1,40 +1,50 @@
+/** Contact page: photo banner, then email and LinkedIn links. */
+import contactImage from "../assets/site/contact.jpg";
+import { site } from "../data/site";
+
 function Contact() {
   return (
     <section className="contact-page">
-      <div className="container narrow-container">
+      <div className="contact-banner">
+        <img
+          className="contact-banner-image"
+          src={contactImage}
+          alt="Lea in a phone booth on a city street"
+        />
+        <div className="contact-banner-shade" aria-hidden="true" />
 
-        <p className="eyebrow">GET IN TOUCH</p>
+        <div className="container contact-banner-content">
+          <div className="contact-banner-copy">
+            <p className="eyebrow">GET IN TOUCH</p>
 
-        <h1 className="page-title">
-          You've made it this far. Say hi.
-        </h1>
+            <h1 className="page-title">
+              You've made it this far. Say hi.
+            </h1>
 
-        <p className="contact-introduction">
-          for any questions at all, you can reach me through
-          either of the following links below.
-        </p>
-
-        <div className="contact-details">
-
-          <div className="contact-item">
-            <p className="eyebrow">EMAIL</p>
-
-            <a href="mailto:26314045@studentmail.ul.ie">
-              26314045@studentmail.ul.ie
-            </a>
+            <p className="contact-introduction">
+              For any questions at all, you can reach me through
+              either of the links below.
+            </p>
           </div>
+        </div>
+      </div>
 
-          <div className="contact-item">
-            <p className="eyebrow">LINKEDIN</p>
+      <div className="container contact-details">
+        <div className="contact-item">
+          <p className="eyebrow">EMAIL</p>
 
-            <a href="https://www.linkedin.com/in/lea-moeller-17726a2b2/" target="_blank" rel="noreferrer">
-              LinkedIn →
-            </a>
-          </div>
-
-
+          <a href={`mailto:${site.email}`}>
+            {site.email}
+          </a>
         </div>
 
+        <div className="contact-item">
+          <p className="eyebrow">LINKEDIN</p>
+
+          <a href={site.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn →
+          </a>
+        </div>
       </div>
     </section>
   );

@@ -1,0 +1,59 @@
+/* Projects list page. */
+
+/* =====================================================
+   ALL PROJECTS
+===================================================== */
+
+.all-projects {
+  margin-top: 70px;
+}
+
+.large-project-card {
+  display: grid;
+  grid-template-columns: 80px 1fr 50px;
+  align-items: center;
+  gap: 30px;
+
+  margin-bottom: 18px;
+  padding: 28px 30px;
+
+  background: rgba(228, 228, 228, 0.72);
+  border: 1px solid rgba(120, 120, 120, 0.35);
+  border-radius: 18px;
+
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.large-project-card:hover {
+  transform: translateY(-2px);
+  background: rgba(236, 236, 236, 0.78);
+  border-color: rgba(75, 46, 101, 0.4);
+}
+
+.large-project-number {
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.large-project-card h2 {
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  letter-spacing: -0.04em;
+}
+
+.large-project-card p {
+  max-width: 650px;
+  margin-top: 8px;
+
+  color: #777777;
+}
+
+.large-project-arrow {
+  color: var(--accent);
+  font-size: 1.5rem;
+  transition: transform 0.25s ease;
+}
+
+.large-project-card:hover .large-project-arrow {
+  transform: translateX(8px);
+}

@@ -1,5 +1,10 @@
+/**
+ * Home page: hero banner, short welcome, and the stacked project banners (Featured Projects).
+ * The hero's "View My Work" / "Get In Touch" buttons are drawn into the banner image,
+ * so two invisible links are positioned over them (see .home-banner-action in styles/home.css).
+ */
 import { Link } from "react-router-dom";
-import portraitgradImage from "../portraitgrad.jpg";
+import homeBanner from "../assets/site/home-banner.webp";
 import { projects } from "../data/projects";
 
 function Home() {
@@ -8,40 +13,21 @@ function Home() {
 
       {/* HERO */}
 
-      <section className="hero">
-        <div className="container hero-grid">
-
-          <div className="hero-text">
-            <p className="eyebrow">HELLO, I'M</p>
-
-            <h1>
-              Lea Moeller
-              <span>MSc Candidate for UIUX Design.</span>
-            </h1>
-
-            <p className="hero-description">
-            Psychology brain. Designer in progress.
-            </p>
-
-            <div className="hero-buttons">
-              <Link to="/projects" className="button button-dark">
-                View My Work
-              </Link>
-
-              <Link to="/contact" className="button button-outline">
-                Get In Touch
-              </Link>
-            </div>
-          </div>
-
-          <div className="hero-image">
-            <img
-              src={portraitgradImage}
-              alt="Lea Moeller"
-            />
-          </div>
-
-        </div>
+      <section className="home-banner" aria-label="Lea Moeller portfolio banner">
+        <img
+          src={homeBanner}
+          alt="Lea Moeller, Interaction and Experience Design. Designing with people in mind."
+        />
+        <Link
+          to="/projects"
+          className="home-banner-action home-banner-work"
+          aria-label="View my work"
+        />
+        <Link
+          to="/contact"
+          className="home-banner-action home-banner-contact"
+          aria-label="Get in touch"
+        />
       </section>
 
 
@@ -83,22 +69,24 @@ function Home() {
             <h2>Featured Projects</h2>
           </div>
 
-          <div className="project-grid">
-            {projects.slice(0, 3).map((project) => (
+          {/* Each banner has its title designed into the image, so the link's
+              aria-label gives screen readers the project name. */}
+          <div className="featured-banners">
+            {projects.map((project) => (
               <Link
                 to={`/projects/${project.id}`}
-                className="project-card"
+                className="featured-banner"
                 key={project.id}
+                aria-label={`${project.title}: view project`}
               >
-                <div className="project-number">
-                  {project.number}
-                </div>
-
-                <h3>{project.title}</h3>
-
-                <p>{project.shortDescription}</p>
-
-                <span className="project-link">
+                <img
+                  src={project.banner}
+                  alt=""
+                  loading="lazy"
+                  width={2240}
+                  height={1120}
+                />
+                <span className="featured-banner-cta" aria-hidden="true">
                   View project →
                 </span>
               </Link>

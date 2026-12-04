@@ -1,0 +1,157 @@
+/* Tablet and phone adjustments. Kept last so these rules override the ones above. */
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 900px) {
+
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 50px;
+  }
+
+  .project-detail-content {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+}
+
+
+/* =====================================================
+   IPHONE / MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .container,
+  .narrow-container,
+  .nav-container {
+    width: min(100% - 32px, 1120px);
+  }
+
+  .navbar {
+    position: sticky;
+  }
+
+  .nav-container {
+    min-height: auto;
+
+    padding: 20px 0;
+
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 15px;
+  }
+
+  .nav-links {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .nav-links a {
+    font-size: 0.75rem;
+  }
+
+  .button {
+    width: 100%;
+  }
+
+  .contact-banner {
+    height: 620px;
+  }
+
+  .contact-banner-image {
+    object-position: 70% 72%;
+  }
+
+  .contact-banner-shade {
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.58) 48%, rgba(0, 0, 0, 0.12) 100%);
+  }
+
+  .contact-banner-content {
+    align-items: flex-end;
+    padding-bottom: 52px;
+  }
+
+  .contact-banner-copy {
+    max-width: 440px;
+  }
+
+  .contact-banner .page-title {
+    font-size: 2.5rem;
+  }
+
+  .section,
+  .page-section {
+    padding: 80px 0;
+  }
+
+  .contact-page {
+    padding: 0 0 80px;
+  }
+
+  .intro h2,
+  .section-heading h2 {
+    font-size: 2.7rem;
+  }
+
+  .large-project-card {
+    grid-template-columns: 45px 1fr 25px;
+    gap: 15px;
+    padding: 25px 0;
+  }
+
+  .large-project-card h2 {
+    font-size: 1.4rem;
+  }
+
+  .large-project-card p {
+    font-size: 0.9rem;
+  }
+
+  .project-detail {
+    padding: 60px 0 80px;
+  }
+
+  .project-photo-gallery {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin: 50px 0;
+  }
+
+  .project-photo-item img,
+  .project-photo-item-wide img {
+    height: min(68vh, 560px);
+  }
+
+  .project-detail-content {
+    gap: 20px;
+  }
+
+  .contact-item a {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+}
+
+
+/* =====================================================
+   VERY SMALL PHONES
+===================================================== */
+
+@media (max-width: 380px) {
+
+  .nav-links {
+    gap: 6px;
+  }
+
+  .nav-links a {
+    font-size: 0.7rem;
+  }
+
+}

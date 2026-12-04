@@ -1,0 +1,28 @@
+/* Shared styles for simple pages (About, Projects, 404): page padding and big page titles. */
+
+/* =====================================================
+   GENERAL PAGES
+===================================================== */
+
+.page-section {
+  position: relative;
+  min-height: calc(100vh - 140px);
+  padding: 120px 0;
+}
+
+
+.page-title {
+  max-width: 900px;
+
+  font-size: clamp(3rem, 7vw, 6rem);
+  letter-spacing: -0.06em;
+}
+
+.page-introduction {
+  max-width: 650px;
+  margin-top: 30px;
+
+  color: #666666;
+  font-size: 1.1rem;
+  line-height: 1.8;
+}

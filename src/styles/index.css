@@ -1,0 +1,17 @@
+/*
+ * All site styles, imported once in main.tsx. Order matters:
+ * later files can override earlier ones, so responsive.css comes last.
+ */
+@import "./global.css";
+@import "./base.css";
+@import "./navbar.css";
+@import "./home.css";
+@import "./pages.css";
+@import "./about.css";
+@import "./projects.css";
+@import "./project-detail.css";
+@import "./contact.css";
+@import "./footer.css";
+@import "./lightbox.css";
+@import "./animations.css";
+@import "./responsive.css";

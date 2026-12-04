@@ -1,3 +1,4 @@
+/** Projects page: a list of every project, each linking to its own page. */
 import { Link } from "react-router-dom";
 import { projects } from "../data/projects";
 
@@ -6,12 +7,12 @@ function Projects() {
     <section className="page-section">
       <div className="container">
 
-<p className="eyebrow">MY WORK</p>
-<h1 className="page-title">Projects</h1>
+        <p className="eyebrow">MY WORK</p>
+        <h1 className="page-title">Projects</h1>
 
-<p className="page-introduction">
-  A few things I've been working on.
-</p>
+        <p className="page-introduction">
+          A few things I've been working on.
+        </p>
 
         <div className="all-projects">
 

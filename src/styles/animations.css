@@ -1,0 +1,36 @@
+/* Page fade-in, and switching animations off for people who prefer reduced motion. */
+
+/* =====================================================
+   PAGE TRANSITION
+===================================================== */
+
+.page-fade {
+  animation: page-fade-in 0.45s ease both;
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* =====================================================
+   REDUCED MOTION (accessibility)
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
